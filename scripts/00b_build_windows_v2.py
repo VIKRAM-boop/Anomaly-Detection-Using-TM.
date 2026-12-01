@@ -73,7 +73,7 @@ def source_dir():
         return Path(override)
     return find_dir("data") / "temporal"
 
-@numba.njit(cache=True)
+@numba.njit(cache=False)  # Phase 6: a shared cache broke under importlib names
 def window_kernel(gid, st, lt, dur, byt, pkt, rtt, fail, dst, port, proto, gap,
                   w, completed_only, n_dst, n_port, n_proto):
     n = len(gid)

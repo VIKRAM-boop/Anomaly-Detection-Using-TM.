@@ -123,6 +123,10 @@ class TMModel:
             M[F + f, gi[group_of(n)]] = 1
         self.M = M
     def scores(self, X):
+        # Phase 6, Task 2: TM_SCORE=unclipped explains the unclipped vote sums,
+        # which the clause attributions add up to exactly
+        if os.environ.get("TM_SCORE") == "unclipped":
+            return tm_fast.class_votes(self.m, X).astype(np.float64)
         return tm_fast.class_sums(self.m, X).astype(np.float64)
     def clause_contrib(self, X, c):
         """(n, J) signed clause contributions to class c's (unclipped) sum."""
@@ -428,6 +432,8 @@ def main():
     a = ap.parse_args()
     data = find_dir("data")
     path = data / "phase5" / "explain_compare.json"
+    if os.environ.get("TM_SCORE") == "unclipped":
+        path = data / "phase6" / "explain_tm_unclipped.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     out = json.load(open(path)) if path.exists() else {}
     for fold in a.folds.split(","):

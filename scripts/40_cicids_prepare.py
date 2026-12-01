@@ -199,6 +199,14 @@ def main():
         keep = ~((y_all == h) & np.isin(part, ["fit", "val"]))
         win = windows(df, keep)
         W = win.to_numpy(np.float32)
+        if os.environ.get("CIC_WINDOWS") == "phase6":
+            # Phase 6: the per-class split interleaves partitions in time, so
+            # fit/validation rows' windows exclude every test-partition flow
+            # and every flow of F; test rows keep the windows above
+            tr_side = np.isin(part, ["fit", "val"])
+            W6 = windows(df, (y_all != h) & (part != "test")).to_numpy(np.float32)
+            W[tr_side] = W6[tr_side]
+            del W6
         fit = (part == "fit") & (y_all >= 0) & (y_all != h)
         val = (part == "val") & (y_all >= 0) & (y_all != h)
         test = (part == "test") & (y_all >= 0)
@@ -252,7 +260,7 @@ def main():
                        "n_fit": int(len(yb)), "n_val": int(val.sum()), "n_test": int(test.sum()),
                        "n_val_heldout": int(vh.sum()), "n_literals": int(Xb.shape[1]),
                        "strategy": strategy, "quantile_levels": QUANTILE_LEVELS,
-                       "val_split_time": val_time, "scale": "medium", "windows": "excluding held-out",
+                       "val_split_time": val_time, "scale": "medium", "windows": "phase6 (train side: no test-partition or held-out flows)" if os.environ.get("CIC_WINDOWS") == "phase6" else "excluding held-out",
                        "split": "per-class chronological 72/8/20", "feature_names": feat_names},
                       open(out / "meta.json", "w"), indent=1)
         print(f"{fam}: fit {X_fit.shape} -> {Xb.shape} val {X_val.shape} test {X_test.shape} "

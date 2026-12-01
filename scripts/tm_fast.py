@@ -93,6 +93,27 @@ def class_sums(model, X, chunk=20000):
             sums[s:s + chunk, i] = np.clip(np.rint(fires.astype(np.float32) @ ws[i]), -T, T)
     return sums
 
+def class_votes(model, X, chunk=20000):
+    """(N, n_classes) UNCLIPPED signed clause-vote sums (int32). Clipping
+    these to [-T, T] gives class_sums exactly (Phase 6, Task 2)."""
+    n_cls = len(model["include"])
+    out = np.empty((X.shape[0], n_cls), dtype=np.int32)
+    ops = [_ops(model, i) for i in range(n_cls)]
+    ws = [w.astype(np.float32) for w in model["weights"]]
+    for s in range(0, X.shape[0], chunk):
+        x = np.asarray(X[s:s + chunk], dtype=np.float32)
+        for i in range(n_cls):
+            D, npos, nonempty = ops[i]
+            fires = ((x @ D) == -npos) & nonempty
+            out[s:s + chunk, i] = np.rint(fires.astype(np.float32) @ ws[i]).astype(np.int32)
+    return out
+
+def active_weight(model):
+    """Per class: sum of |weight| over non-empty clauses (the largest
+    attainable |vote|), the normaliser of Phase 6's normalised scores."""
+    return np.array([float(np.abs(w[inc.any(axis=1)]).sum())
+                     for inc, w in zip(model["include"], model["weights"])])
+
 def binary_margin(model, X, chunk=50000):
     """Positive-class minus negative-class score for a two-class bank."""
     s = class_sums(model, X, chunk)

@@ -136,8 +136,11 @@ class Calibrated:
             nov = -margin
         elif strat == "classcond":
             tau_k = thr["tau_k"]
-            own = f[np.arange(len(b)), f.argmax(1)]
-            nov = np.array([tau_k[k] for k in best]) - own if len(b) else own
+            j = f.argmax(1)
+            own = f[np.arange(len(b)), j]
+            # vectorised lookup of tau_k[best] (Phase 6: same values, no Python loop)
+            tau_arr = np.array([tau_k[c] for c in self.fams])
+            nov = tau_arr[j] - own if len(b) else own
         elif strat == "combined":
             pb, pa = self.pB(b), self.pA(s_known)
             nov = 1.0 - np.maximum(pb, pa)
@@ -176,9 +179,10 @@ class Calibrated:
         for j, c in enumerate(self.fams):
             sel = gated & (vy == c)
             per[c] = vf[sel, j] if sel.sum() >= MIN_ROWS_CLASSCOND else pooled
+        jbest = vf.argmax(1)
         def rate(q):
             tau_k = {c: np.quantile(v, q) for c, v in per.items()}
-            nov = np.array([tau_k[c] for c in best]) - own
+            nov = np.array([tau_k[c] for c in self.fams])[jbest] - own
             return float((gated & (nov > 0)).mean()), tau_k
         lo, hi = 0.0, 1.0
         for _ in range(40):
