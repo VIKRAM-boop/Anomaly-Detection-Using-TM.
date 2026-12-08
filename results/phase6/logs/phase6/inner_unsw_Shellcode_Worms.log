@@ -1,0 +1,8 @@
+  medium: 1.7s
+  medium: 0.9s
+  medium: 0.9s
+unsw {Shellcode,Worms}: fit (1827719, 425) val (95697, 425) pu [19, 157] prep 20s
+  TM trained in 287s
+  TM scored in 329s
+  trees in 653s
+  done in 1289s -> /Users/vikram/tm_scratch/phase6/unsw/pair_shellcode__worms

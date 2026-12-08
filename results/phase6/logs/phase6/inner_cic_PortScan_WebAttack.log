@@ -1,0 +1,8 @@
+  medium: 4.0s
+  medium: 3.3s
+  medium: 3.6s
+cic {PortScan,WebAttack}: fit (1391243, 443) val (71968, 443) pu [16, 12732] prep 30s
+  TM trained in 135s
+  TM scored in 196s
+  trees in 258s
+  done in 618s -> /Users/vikram/tm_scratch/phase6/cic/pair_portscan__webattack

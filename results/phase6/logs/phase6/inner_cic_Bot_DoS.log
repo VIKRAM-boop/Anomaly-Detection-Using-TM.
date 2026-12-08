@@ -1,0 +1,8 @@
+  medium: 8.4s
+  medium: 7.6s
+  medium: 7.4s
+cic {Bot,DoS}: fit (1381756, 443) val (70914, 443) pu [13743, 59] prep 39s
+  TM trained in 132s
+  TM scored in 191s
+  trees in 204s
+  done in 566s -> /Users/vikram/tm_scratch/phase6/cic/pair_bot__dos

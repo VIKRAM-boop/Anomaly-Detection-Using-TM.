@@ -1,0 +1,3 @@
+tm              dos            known_correct: fid@5 0.99 kmin 1 faith 0.99/0.20 seedJ 0.63  known_rejected: fid@5 0.91 kmin 1 faith 0.56/0.15 seedJ 0.58  unknown_rejected: fid@5 1.00 kmin 1 faith 0.04/0.01 seedJ 0.46  unknown_missed: fid@5 0.99 kmin 1 faith 0.98/0.40 seedJ 0.59  (140s)
+tm              fuzzers        known_correct: fid@5 1.00 kmin 1 faith 1.00/0.10 seedJ 0.59  known_rejected: fid@5 0.45 kmin 19 faith 0.84/0.28 seedJ 0.60  unknown_rejected: fid@5 0.96 kmin 1 faith 0.23/0.04 seedJ 0.44  unknown_missed: fid@5 0.95 kmin 1 faith 0.89/0.26 seedJ 0.50  (139s)
+written to /Users/vikram/tm_scratch/data_v2/phase6/explain_tm_unclipped_5seed.json

@@ -4,14 +4,23 @@ outer folds and evaluate them ONCE on the outer test.
 
 For every system (TM, OpenSATM, RF, XGBoost), size budget and outer family
 u, 54_nested_select.py chose one configuration from inner results only.
-That configuration is trained on u's outer fit data with seeds 7, 42 and
-1234 (the recipe it was selected under: banks <= 10,000 positives, multi-
+That configuration is trained on u's outer fit data with seeds 7, 42, 99,
+1234 and 2024 (v1: 7, 42, 1234) (the recipe it was selected under: banks <= 10,000 positives, multi-
 class TM <= 10,000 rows per class, trees on the capped real rows), its
 thresholds are calibrated on u's known validation rows at 1/5/10%, and it
 is scored on u's test rows with Phase 5's metric code (30's evaluate /
 summarise). Identical (u, configuration, seed) models are trained once and
-shared across systems and budgets. The compact pipeline size of every
-refitted model is recorded, so a budget violation would be visible.
+shared across systems and budgets.
+
+Strict size budgets (revision, 2026-12). Before a refitted configuration is
+evaluated, its actual outer pipeline is sized for every seed: encoder
+(refitted on u's outer fit rows and verified against the stored encoding),
+compact model, and rejection/calibration state (54.rejection_bytes). If the
+largest seed's pipeline exceeds the budget, the configuration is discarded
+WITHOUT being evaluated and the next one in 54's fixed fallback order is
+tried; if none fits, the budget is reported infeasible for u. Sizes are the
+only information used: no outer test result is consulted to choose.
+Calibrated thresholds and rejection counts are stored per seed.
 
 UNSW-NB15 outer data: Phase 5's openset_medium_<u>[_none] (corrected
 windows); continuous tree inputs rebuilt as 20 builds them. CICIDS2017: the
@@ -49,7 +58,8 @@ t2 = _load("t2", "30_task2_compare.py")
 import banks  # noqa: E402
 import tm_fast  # noqa: E402
 
-SEEDS = [7, 42, 1234]
+SEEDS = [7, 42, 99, 1234, 2024]
+SEEDS_V1 = [7, 42, 1234]
 UNK = 99
 ROOT = n51.OUT / DS
 
@@ -177,6 +187,7 @@ def tm_decisions(sel, model, classes_or_order, Dst):
         own = [y_val == ni] + [y_val == c for c in fams]
         T = ms[0]["T"]
     vs, (ts,) = n51.mech_scores(vv, [vt], T, y_val, own)[mech]
+    THR = {}
     fams = [c for c in classes if c != ni]
     rr = "margin" if rule == "relmargin" else rule
     dec = {}
@@ -186,6 +197,7 @@ def tm_decisions(sel, model, classes_or_order, Dst):
         cal = (n51.RelCal if rule == "relmargin" else n51.ev.Calibrated)(r)
         for b in t2.BUDGETS:
             thr = cal.calibrate(rr, b)
+            THR[t2.bkey(b)] = {**jsonable(thr), "gate_tau_b": float(cal.tau_b)}
             vp, _ = cal.predict(rr, vs[:, 0], vs[:, 1:], thr)
             tp, nov = cal.predict(rr, ts[:, 0], ts[:, 1:], thr)
             dec[(rule, t2.bkey(b))] = (vp, None, tp, nov)
@@ -193,26 +205,122 @@ def tm_decisions(sel, model, classes_or_order, Dst):
         sgl = (n51.RelSingle if rule == "relmargin" else n51.ss.SingleStage)(classes, vs, y_val, UNK)
         for b in t2.BUDGETS:
             thr = sgl.calibrate(rr, b)
+            THR[t2.bkey(b)] = jsonable(thr)
             vp, _ = sgl.predict(rr, vs, thr)
             tp, nov = sgl.predict(rr, ts, thr)
             dec[(rule, t2.bkey(b))] = (vp, None, tp, nov)
-    return t2.evaluate(dec, y_val, y_test, ni, fams, classes)
+    return t2.evaluate(dec, y_val, y_test, ni, fams, classes), THR
 
-def tree_fit_eval(u, s, seed, cache_data):
+def jsonable(x):
+    if isinstance(x, dict):
+        return {str(k): jsonable(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [jsonable(v) for v in x]
+    if isinstance(x, np.ndarray):
+        return x.tolist()
+    if isinstance(x, (np.floating, np.integer)):
+        return x.item()
+    return x
+
+
+# ---------------- outer encoders (refitted, verified, sized) ----------------
+
+import phase6_encoders as penc  # noqa: E402
+
+def m09_consts():
+    m = n51.m09
+    return {k: getattr(m, k) for k in ("DROP_COLS", "CATEGORICAL_COLS", "WINDOW_SCALES", "BINARY_PASSTHROUGH_COLS",
+                                       "WINDOW_FEATURE_SUFFIXES", "QUANTILE_LEVELS")}
+
+def unsw_outer_frames(u):
+    import pandas as pd
+    wd = DATA / f"temporal_excl_{u.lower()}"
+    tr = pd.read_parquet(wd / "train_windowed.parquet")
+    te = pd.read_parquet(wd / "test_windowed.parquet")
+    for f in (tr, te):
+        f["attack_cat"] = f["attack_cat"].replace(n51.m09.LABEL_FIXES)
+    tr = tr.sort_values("ts").reset_index(drop=True)
+    tr = tr[tr["attack_cat"] != u].reset_index(drop=True)
+    val_time = tr["ts"].iloc[int(len(tr) * (1 - n51.m09.VAL_FRACTION))]
+    return tr[tr["ts"] < val_time].reset_index(drop=True), te
+
+def cic_outer_raw(u):
+    """40's arrays for fold u (CIC_WINDOWS=phase6): fit rows' numeric matrix
+    and protocol, test rows' numeric matrix, protocol and labels."""
+    c40, df, V, num_cols = n51.cic_cache()
+    V = np.asarray(V)
+    names = sorted(c40.FAMILIES + ["Normal"])
+    cls = {n: i for i, n in enumerate(names)}
+    labelled = df["family"].notna().to_numpy()
+    y_all = np.full(len(df), -1, np.int64)
+    y_all[labelled] = df.loc[labelled, "family"].map(cls).to_numpy()
+    part = c40.split_by_class(df)
+    h = cls[u]
+    fit = (part == "fit") & (y_all >= 0) & (y_all != h)
+    test = (part == "test") & (y_all >= 0)
+    W = c40.windows(df, ~((y_all == h) & np.isin(part, ["fit", "val"]))).to_numpy(np.float32)
+    W6 = c40.windows(df, (y_all != h) & (part != "test")).to_numpy(np.float32)
+    Xfit = np.concatenate([V[fit], W6[fit]], 1)
+    Xtest = np.concatenate([V[test], W[test]], 1)
+    proto = df["Protocol"].astype(str).to_numpy()
+    cats = pd_categories(proto)
+    return Xfit, proto[fit], Xtest, proto[test], y_all[test], cats, list(c40.QUANTILE_LEVELS)
+
+def pd_categories(x):
+    import pandas as pd
+    return list(pd.Categorical(x).categories)
+
+def outer_encoder(u, keep_test_rows=0):
+    """-> (state, info{bytes, verified}, test_raw or None)."""
+    d = DATA / f"openset_medium_{u.lower()}_none"
+    X_test = np.load(d / "X_test.npy")
+    if DS == "unsw":
+        fit_df, te = unsw_outer_frames(u)
+        st = penc.unsw_fit(fit_df, m09_consts())
+        Xb = penc.unsw_transform(st, te)
+        ok_b = Xb.shape == X_test.shape and np.array_equal(Xb, X_test)
+        cc = ROOT / "cont_cache" / u.lower() / "C_test.npy"
+        Ct = penc.unsw_cont_transform(st, te)
+        ok_c = bool(cc.exists() and np.load(cc).shape == Ct.shape and np.allclose(np.load(cc), Ct, equal_nan=True))
+        raw = te.iloc[:keep_test_rows].reset_index(drop=True) if keep_test_rows else None
+    else:
+        Xfit, pfit, Xtest, ptest, _, cats, levels = cic_outer_raw(u)
+        st = penc.cic_fit(Xfit, pfit, levels, cats)
+        Xb = penc.cic_transform(st, Xtest, ptest)
+        ok_b = Xb.shape == X_test.shape and np.array_equal(Xb, X_test)
+        Ct = penc.cic_cont_transform(st, Xtest, ptest)
+        C_stored = np.load(d / "C_test.npy")
+        ok_c = bool(C_stored.shape == Ct.shape and np.allclose(C_stored, Ct))
+        raw = (Xtest[:keep_test_rows], ptest[:keep_test_rows]) if keep_test_rows else None
+    info = {"enc_bool": n51.packed_bytes(penc.state_for_size(st, "boolean")),
+            "enc_cont": n51.packed_bytes(penc.state_for_size(st, "continuous")),
+            "verified_boolean": bool(ok_b), "verified_continuous": bool(ok_c)}
+    return st, info, raw
+
+def encoder_info(u):
+    path = ROOT / "outer_encoders.json"
+    allinfo = json.load(open(path)) if path.exists() else {}
+    if u not in allinfo:
+        _, info, _ = outer_encoder(u)
+        allinfo[u] = info
+        json.dump(allinfo, open(path, "w"), indent=1)
+    if not allinfo[u]["verified_boolean"]:
+        raise SystemExit(f"{u}: refitted boolean encoder does not reproduce the stored X_test")
+    return allinfo[u]
+
+# ---------------- trees ----------------
+
+def tree_fit(u, s, seed, cache_data):
     from sklearn.ensemble import RandomForestClassifier
     from xgboost import XGBClassifier
     rep = s["repr"]
     if rep not in cache_data:
         cache_data[rep] = tree_data(u, rep)
     Xf, yf, Xv, yv, Xt, yt = cache_data[rep]
-    names = json.load(open(DATA / f"openset_medium_{u.lower()}" / "meta.json"))["all_class_names"]
-    ni = names.index("Normal")
     classes = sorted(np.unique(yf).tolist())
-    fams = [c for c in classes if c != ni]
     t0 = time.perf_counter()
     if s["model"] == "rf":
         m = RandomForestClassifier(random_state=seed, n_jobs=n51.TREE_JOBS, **s["cfg"]).fit(Xf, yf)
-        pv, pt = m.predict_proba(Xv), m.predict_proba(Xt)
         size = n51.packed_bytes(n51.rf_compact(m))
     else:
         enc = {c: i for i, c in enumerate(classes)}
@@ -220,105 +328,192 @@ def tree_fit_eval(u, s, seed, cache_data):
         w = len(ye) / (len(classes) * np.bincount(ye))
         m = XGBClassifier(random_state=seed, n_jobs=n51.TREE_JOBS, tree_method="hist", eval_metric="mlogloss",
                           **s["cfg"]).fit(Xf, ye, sample_weight=w[ye])
-        pv, pt = m.predict_proba(Xv), m.predict_proba(Xt)
         size = n51.packed_bytes(n51.xgb_compact(m))
+    return (m, classes), size, time.perf_counter() - t0
+
+def tree_eval(u, s, seed, mc, cache_data):
+    m, classes = mc
+    Xf, yf, Xv, yv, Xt, yt = cache_data[s["repr"]]
+    names = json.load(open(DATA / f"openset_medium_{u.lower()}" / "meta.json"))["all_class_names"]
+    ni = names.index("Normal")
+    fams = [c for c in classes if c != ni]
+    pv, pt = m.predict_proba(Xv), m.predict_proba(Xt)
     cl = np.asarray(classes)
     def z(P):
         o = np.argsort(-P, 1)[:, :2]
         return np.take_along_axis(P, o, 1), cl[o[:, 0]]
     vt_, va_ = z(pv)
     tt_, ta_ = z(pt)
-    dec_all = t2.tree_rules({"val_top": vt_, "val_arg": va_, "test_top": tt_, "test_arg": ta_}, seed)
+    zz = {"val_top": vt_, "val_arg": va_, "test_top": tt_, "test_arg": ta_}
+    dec_all = t2.tree_rules(zz, seed)
     dec = {k: v for k, v in dec_all.items() if k[0] == s["rule"]}
-    return t2.evaluate(dec, yv, yt, ni, fams, classes), size, time.perf_counter() - t0
+    # the thresholds tree_rules used (same RNG sequence)
+    rng = np.random.default_rng(seed)
+    thr = {}
+    for rule in t2.TREE_RULES:
+        nv = (-vt_[:, 0] if rule == "global" else -(vt_[:, 0] - vt_[:, 1])).astype(np.float64)
+        nv = nv + rng.uniform(0, 1e-7, len(nv))
+        rng.uniform(0, 1e-7, len(tt_))
+        if rule == s["rule"]:
+            for b in t2.BUDGETS:
+                k = int(round(b * len(nv)))
+                thr[t2.bkey(b)] = {"novelty_threshold": float(np.sort(nv)[::-1][k]),
+                                   "score": "-(top probability)" if rule == "global" else "-(top-two margin)"}
+    return t2.evaluate(dec, yv, yt, ni, fams, classes), thr
+
+# ---------------- strict budgets with fallback ----------------
+
+def ckey(u, s, seed):
+    return f"{u}|{json.dumps(list(mkey(s)))}|{seed}|{s.get('arch', s.get('model'))}|{s.get('mech', '')}|{s['rule']}"
 
 def main():
+    s54 = _load("s54", "54_nested_select.py")
     sel = json.load(open(ROOT / "selection.json"))["selection"]
     fams = sys.argv[2:] or n51_fams()
-    cache_path = ROOT / "outer_cache.json"
+    n_cls = len(n51_fams())
+    cache_path, out_path = ROOT / "outer_cache_v2.json", ROOT / "outer_budget_enforcement.json"
     cache = json.load(open(cache_path)) if cache_path.exists() else {}
+    outcomes = json.load(open(out_path)) if out_path.exists() else {}
     for u in fams:
+        if u in outcomes:
+            print(f"{u}: done earlier", flush=True)
+            continue
         t0 = time.perf_counter()
-        picks = {}
+        enc = encoder_info(u)
+        def pipe(c, model_bytes):
+            if "arch" in c:
+                return enc["enc_bool"] + model_bytes + s54.rejection_bytes("tm", c["arch"], c["mech"], c["rule"], n_cls)
+            e = enc["enc_bool"] if c["repr"] == "boolean" else enc["enc_cont"]
+            return e + model_bytes + s54.rejection_bytes("tree", None, None, c["rule"], n_cls)
+        state = {}
         for system, by_b in sel.items():
             for bname, by_u in by_b.items():
                 s = by_u.get(u)
-                if s is not None:
-                    picks[(system, bname)] = s
-        need_tm = sorted({mkey(s) for s in picks.values() if "arch" in s})
-        # TM: train every needed model once
-        todo = [k for k in need_tm if not all(any(c.startswith(f"{u}|{json.dumps(list(k))}|{sd}|") for c in cache)
-                                               for sd in SEEDS)]
-        if todo:
-            trained, D = train_tm(u, todo)
-        else:
-            trained, D = {}, {}
-        for (system, bname), s in picks.items():
+                if s is None or s.get("infeasible"):
+                    state[(system, bname)] = {"status": "infeasible_inner"}
+                else:
+                    state[(system, bname)] = {"ranked": [s] + s.get("fallback", []), "i": 0, "attempts": []}
+        sizes, models, D, fit_s = {}, {}, {}, {}
+        mk = lambda c: json.dumps(list(mkey(c)))
+        def train_needed(cands):
+            tm_keys = sorted({mkey(c) for c in cands if "arch" in c
+                              and any((mk(c), sd) not in models for sd in SEEDS)})
+            if tm_keys:
+                trained, Dd = train_tm(u, tm_keys)
+                D.update(Dd)
+                for (key, seed), (m, order) in trained.items():
+                    ms = [m] if key[0] == "mc" else [m[n] for n in order]
+                    k = (json.dumps(list(key)), seed)
+                    models[k] = (m, order)
+                    sizes[k] = n51.packed_bytes(n51.tm_compact(ms))
+            D.setdefault("_trees", {})
+            for c in cands:
+                if "arch" in c:
+                    continue
+                for seed in SEEDS:
+                    k = (mk(c), seed)
+                    if k not in models:
+                        models[k], sizes[k], fit_s[k] = tree_fit(u, c, seed, D["_trees"])
+        while True:
+            pending = [(k, st) for k, st in state.items() if "status" not in st]
+            if not pending:
+                break
+            train_needed([st["ranked"][st["i"]] for _, st in pending])
+            for (system, bname), st in pending:
+                c = st["ranked"][st["i"]]
+                cap = s54.BUDGETS[bname]
+                pb = [pipe(c, sizes[(mk(c), sd)]) for sd in SEEDS]
+                if cap is None or max(pb) <= cap:
+                    st.update(status="ok", chosen=c, rank=st["i"], pipeline_bytes=pb,
+                              model_bytes=[sizes[(mk(c), sd)] for sd in SEEDS])
+                else:
+                    st["attempts"].append({"rank": st["i"], "cand": c["cand"], "pipeline_max": max(pb),
+                                           "inner_size_max": c["size_max"]})
+                    st["i"] += 1
+                    if st["i"] >= len(st["ranked"]):
+                        st["status"] = "infeasible_refit"
+        for (system, bname), st in state.items():
+            if st.get("status") != "ok":
+                continue
+            c = st["chosen"]
             for seed in SEEDS:
-                ck = f"{u}|{json.dumps(list(mkey(s)))}|{seed}|{s.get('arch', s.get('model'))}|{s.get('mech', '')}|{s['rule']}"
+                ck = ckey(u, c, seed)
                 if ck in cache:
                     continue
-                if "arch" in s:
-                    k = mkey(s)
-                    st = s["resampling"]
-                    if st not in D:
-                        D[st] = tm_data(u, st)
-                    model, cls_or_order = trained[(k, seed)]
-                    ev_ = tm_decisions(s, model, cls_or_order, D[st])
-                    ms = [model] if s["family"] == "mc" else [model[n] for n in cls_or_order]
-                    cache[ck] = {"eval": ev_, "size_compact": n51.packed_bytes(n51.tm_compact(ms))}
+                k = (mk(c), seed)
+                if "arch" in c:
+                    stt = c["resampling"]
+                    if stt not in D:
+                        D[stt] = tm_data(u, stt)
+                    m, order = models[k]
+                    ev_, thr = tm_decisions(c, m, order, D[stt])
                 else:
-                    if "_trees" not in D:
-                        D["_trees"] = {}
-                    ev_, size, secs = tree_fit_eval(u, s, seed, D["_trees"])
-                    cache[ck] = {"eval": ev_, "size_compact": size, "fit_s": secs}
-                json.dump(cache, open(cache_path, "w"), default=float)
-        print(f"{u}: {len(picks)} picks, {len(todo)} TM models trained, {time.perf_counter()-t0:.0f}s", flush=True)
-    summarise(sel, cache)
+                    ev_, thr = tree_eval(u, c, seed, models[k], D["_trees"])
+                cache[ck] = {"eval": ev_, "thresholds": thr, "model_bytes": sizes[k],
+                             "pipeline_bytes": pipe(c, sizes[k]), "fit_s": fit_s.get(k)}
+            json.dump(cache, open(cache_path, "w"), default=float)
+        outcomes[u] = {f"{system}|{bname}": {k: v for k, v in st.items() if k != "ranked"}
+                       for (system, bname), st in state.items()}
+        outcomes[u]["_encoder"] = enc
+        json.dump(outcomes, open(out_path, "w"), indent=1, default=float)
+        nfb = sum(1 for v in outcomes[u].values() if isinstance(v, dict) and v.get("rank"))
+        print(f"{u}: {len(state)} system/budget picks, {nfb} needed a fallback, "
+              f"{sum(1 for v in state.values() if v.get('status') != 'ok')} infeasible, "
+              f"{time.perf_counter()-t0:.0f}s", flush=True)
+        del models
+    summarise(sel, cache, outcomes)
 
 def n51_fams():
     return ["Analysis", "Backdoor", "DoS", "Exploits", "Fuzzers", "Generic", "Reconnaissance", "Shellcode",
             "Worms"] if DS == "unsw" else ["Bot", "BruteForce", "DDoS", "DoS", "PortScan", "WebAttack"]
 
-def summarise(sel, cache):
+def summarise(sel, cache, outcomes):
     fams = n51_fams()
     out = {}
     for system, by_b in sel.items():
-        for bname, by_u in by_b.items():
-            if any(by_u.get(u) is None for u in fams):
-                out.setdefault(system, {})[bname] = {"note": "some folds have no candidate within budget"}
-                continue
-            res, picks, sizes = {}, {}, []
-            ok = True
+        for bname in by_b:
+            res, picks, pipes, models_b = {}, {}, [], []
+            infeasible = []
             for u in fams:
-                s = by_u[u]
+                o = outcomes.get(u, {}).get(f"{system}|{bname}")
+                if o is None or o.get("status") != "ok":
+                    infeasible.append({"fold": u, "status": "not_run" if o is None else o.get("status")})
+                    continue
+                c = o["chosen"]
                 for seed in SEEDS:
-                    ck = f"{u}|{json.dumps(list(mkey(s)))}|{seed}|{s.get('arch', s.get('model'))}|{s.get('mech', '')}|{s['rule']}"
-                    if ck not in cache:
-                        ok = False
-                        continue
-                    res.setdefault((system, bname), {}).setdefault(u.lower(), {})[seed] = cache[ck]["eval"]
-                    sizes.append(cache[ck]["size_compact"])
-                picks[u.lower()] = (system, bname, s["rule"])
-            if not ok:
-                continue
-            t2.FAMILIES = [f.lower() for f in fams]
-            summ = t2.summarise(res, picks, SEEDS)
-            out.setdefault(system, {})[bname] = {
-                "summary": summ, "model_size_compact_mean": float(np.mean(sizes)),
-                "model_size_compact_max": float(np.max(sizes)),
-                "selected": {u: {k: by_u[u][k] for k in by_u[u] if k not in ("inner",)} for u in fams}}
-    json.dump(out, open(ROOT / "outer.json", "w"), indent=1, default=float)
-    print(f"\n{'system':<12}{'budget':<14}{'unk.rec':>9}{'prec':>7}{'atkF1':>7}{'NormFA':>8}{'AUROC':>7}{'size KB':>9}")
+                    res.setdefault((system, bname), {}).setdefault(u.lower(), {})[seed] = cache[ckey(u, c, seed)]["eval"]
+                picks[u.lower()] = (system, bname, c["rule"])
+                pipes += o["pipeline_bytes"]
+                models_b += o["model_bytes"]
+            feasible = [u for u in fams if u.lower() in picks]
+            entry = {"infeasible_folds": infeasible, "complete": not infeasible,
+                     "feasible_folds": feasible,
+                     "fallbacks": {u: outcomes[u][f"{system}|{bname}"].get("attempts", []) for u in fams
+                                   if u in outcomes and outcomes[u].get(f"{system}|{bname}", {}).get("attempts")},
+                     "selected": {u: {k: outcomes[u][f"{system}|{bname}"]["chosen"][k]
+                                      for k in outcomes[u][f"{system}|{bname}"]["chosen"] if k not in ("inner", "fallback")}
+                                  for u in feasible}}
+            if feasible:
+                t2.FAMILIES = [f.lower() for f in feasible]
+                entry["summary"] = t2.summarise(res, picks, SEEDS)
+                entry.update(pipeline_bytes_mean=float(np.mean(pipes)), pipeline_bytes_max=float(np.max(pipes)),
+                             model_bytes_mean=float(np.mean(models_b)), model_bytes_max=float(np.max(models_b)))
+            out.setdefault(system, {})[bname] = entry
+    json.dump(out, open(ROOT / "outer_v2.json", "w"), indent=1, default=float)
+    print(f"\n{'system':<10}{'budget':<14}{'unk.rec':>9}{'prec':>7}{'atkF1':>7}{'NormFA':>8}{'AUROC':>7}"
+          f"{'pipe KB max':>12}  notes")
     for system, by_b in out.items():
         for bname, o in by_b.items():
-            if "summary" not in o or "0.05" not in o["summary"]:
-                print(f"{system:<12}{bname:<14}  {o.get('note', 'incomplete')}")
+            note = "" if o["complete"] else f"not feasible/run: {[(x['fold'], x['status']) for x in o['infeasible_folds']]}"
+            if o.get("fallbacks"):
+                note += f" fallbacks: {sorted(o['fallbacks'])}"
+            if "summary" not in o:
+                print(f"{system:<10}{bname:<14}  {note}")
                 continue
             fa = o["summary"]["0.05"]["family_average"]
-            print(f"{system:<12}{bname:<14}{fa['unknown_recall'][0]:>9.1%}{fa['unknown_precision'][0]:>7.1%}"
+            print(f"{system:<10}{bname:<14}{fa['unknown_recall'][0]:>9.1%}{fa['unknown_precision'][0]:>7.1%}"
                   f"{fa['known_attack_macro_f1'][0]:>7.3f}{fa['normal_false_alarm'][0]:>8.2%}"
-                  f"{fa['auroc'][0]:>7.3f}{o['model_size_compact_mean']/1024:>9.0f}")
+                  f"{fa['auroc'][0]:>7.3f}{o['pipeline_bytes_max']/1024:>12.0f}  {note}")
 
 if __name__ == "__main__":
     main()

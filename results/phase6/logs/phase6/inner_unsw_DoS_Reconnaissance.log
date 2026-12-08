@@ -1,0 +1,8 @@
+  medium: 1.6s
+  medium: 0.9s
+  medium: 1.0s
+unsw {DoS,Reconnaissance}: fit (1809788, 425) val (91570, 425) pu [1834, 2570] prep 21s
+  TM trained in 235s
+  TM scored in 337s
+  trees in 469s
+  done in 1062s -> /Users/vikram/tm_scratch/phase6/unsw/pair_dos__reconnaissance

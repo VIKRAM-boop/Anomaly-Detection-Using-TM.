@@ -1,0 +1,8 @@
+  medium: 8.4s
+  medium: 7.6s
+  medium: 7.3s
+cic {BruteForce,DoS}: fit (1377281, 443) val (70417, 443) pu [13743, 556] prep 39s
+  TM trained in 125s
+  TM scored in 190s
+  trees in 180s
+  done in 534s -> /Users/vikram/tm_scratch/phase6/cic/pair_bruteforce__dos

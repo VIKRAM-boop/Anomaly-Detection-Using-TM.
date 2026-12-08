@@ -1,0 +1,24 @@
+  medium: 14.3s
+  medium: 11.3s
+DoS 42 ['OpenSATM', '128KB'] 50 KB {'model': (40675, 216), 'e2e': (37390, 294)}
+DoS 42 ['OpenSATM', '256KB'] 145 KB {'model': (15186, 380), 'e2e': (14720, 459)}
+DoS 42 ['RF', '128KB'] 37 KB {'model': (233303, 1761), 'e2e': (150400, 1865)}
+DoS 42 ['TM', '128KB'] 59 KB {'model': (15184, 362), 'e2e': (14734, 448)}
+DoS 42 ['XGBoost', '128KB'] 6 KB {'model': (659065, 109), 'e2e': (282243, 205)}
+DoS 1234 ['OpenSATM', '128KB'] 49 KB {'model': (40637, 216), 'e2e': (37621, 294)}
+DoS 1234 ['OpenSATM', '256KB'] 155 KB {'model': (15188, 371), 'e2e': (14713, 453)}
+DoS 1234 ['RF', '128KB'] 37 KB {'model': (229738, 1745), 'e2e': (152564, 1846)}
+DoS 1234 ['TM', '128KB'] 56 KB {'model': (15177, 368), 'e2e': (14717, 439)}
+DoS 1234 ['XGBoost', '128KB'] 6 KB {'model': (667702, 108), 'e2e': (283593, 206)}
+  medium: 7.1s
+  medium: 4.8s
+PortScan 42 ['OpenSATM', '128KB'] 57 KB {'model': (15194, 376), 'e2e': (14714, 458)}
+PortScan 42 ['RF', '128KB'] 21 KB {'model': (1452451, 592), 'e2e': (1036932, 783)}
+PortScan 42 ['TM', '128KB'] 57 KB {'model': (15197, 365), 'e2e': (14719, 444)}
+PortScan 42 ['TM', '1MB'] 564 KB {'model': (1698, 2617), 'e2e': (1690, 3034)}
+PortScan 42 ['XGBoost', '128KB'] 21 KB {'model': (239501, 145), 'e2e': (222062, 387)}
+PortScan 1234 ['OpenSATM', '128KB'] 52 KB {'model': (15169, 376), 'e2e': (14707, 455)}
+PortScan 1234 ['RF', '128KB'] 22 KB {'model': (1485590, 590), 'e2e': (1032143, 780)}
+PortScan 1234 ['TM', '128KB'] 52 KB {'model': (15173, 361), 'e2e': (14711, 442)}
+PortScan 1234 ['TM', '1MB'] 525 KB {'model': (1697, 2866), 'e2e': (1691, 3044)}
+PortScan 1234 ['XGBoost', '128KB'] 21 KB {'model': (240379, 144), 'e2e': (224899, 323)}

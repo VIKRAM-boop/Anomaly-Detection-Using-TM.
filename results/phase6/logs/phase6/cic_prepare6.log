@@ -1,0 +1,27 @@
+2100814 flows, 2091627 labelled; per class (fit/val/test):
+  Bot              531      59     148
+  BruteForce      5006     556    1391
+  DDoS           68488    7610   19025
+  DoS           123680   13743   34356
+  Normal       1193538  132616  331539
+  PortScan      114588   12732   31831
+  WebAttack        136      16      38
+  medium: 10.4s
+  medium: 9.6s
+  medium: 8.2s
+Bot: fit (1505436, 443) -> (165142, 443) val (167273, 443) test (418328, 443) (unknown 148), pseudo-unknown val 59
+  medium: 9.4s
+  medium: 8.1s
+BruteForce: fit (1500961, 443) -> (160667, 443) val (166776, 443) test (418328, 443) (unknown 1391), pseudo-unknown val 556
+  medium: 9.0s
+  medium: 7.7s
+DDoS: fit (1437479, 443) -> (125673, 443) val (159722, 443) test (418328, 443) (unknown 19025), pseudo-unknown val 7610
+  medium: 8.2s
+  medium: 7.0s
+DoS: fit (1382287, 443) -> (125673, 443) val (153589, 443) test (418328, 443) (unknown 34356), pseudo-unknown val 13743
+  medium: 4.3s
+  medium: 3.1s
+PortScan: fit (1391379, 443) -> (125673, 443) val (154600, 443) test (418328, 443) (unknown 31831), pseudo-unknown val 12732
+  medium: 9.4s
+  medium: 8.1s
+WebAttack: fit (1505831, 443) -> (165537, 443) val (167316, 443) test (418328, 443) (unknown 38), pseudo-unknown val 16

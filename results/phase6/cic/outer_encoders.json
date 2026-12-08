@@ -1,0 +1,38 @@
+{
+ "Bot": {
+  "enc_bool": 968,
+  "enc_cont": 104,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "BruteForce": {
+  "enc_bool": 964,
+  "enc_cont": 104,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "DDoS": {
+  "enc_bool": 972,
+  "enc_cont": 104,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "DoS": {
+  "enc_bool": 960,
+  "enc_cont": 104,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "PortScan": {
+  "enc_bool": 1012,
+  "enc_cont": 104,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "WebAttack": {
+  "enc_bool": 972,
+  "enc_cont": 104,
+  "verified_boolean": true,
+  "verified_continuous": true
+ }
+}

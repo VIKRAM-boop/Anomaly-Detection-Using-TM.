@@ -1,0 +1,139 @@
+{
+  "best": {
+    "clauses": 1000,
+    "T": 50,
+    "s": 5.0,
+    "epochs": 1
+  },
+  "best_val_macro_f1": 0.48735526967451875,
+  "seed": 42,
+  "tie_tolerance": 0.005,
+  "trials": [
+    {
+      "config": {
+        "clauses": 1000,
+        "T": 50,
+        "s": 5.0,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.48735526967451875
+    },
+    {
+      "config": {
+        "clauses": 1000,
+        "T": 100,
+        "s": 5.0,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.4627801469453306
+    },
+    {
+      "config": {
+        "clauses": 1000,
+        "T": 200,
+        "s": 5.0,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.4684693550991032
+    },
+    {
+      "config": {
+        "clauses": 2000,
+        "T": 100,
+        "s": 5.0,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.49028840619727454
+    },
+    {
+      "config": {
+        "clauses": 2000,
+        "T": 200,
+        "s": 5.0,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.4696861780807205
+    },
+    {
+      "config": {
+        "clauses": 2000,
+        "T": 400,
+        "s": 5.0,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.4669482209078816
+    },
+    {
+      "config": {
+        "clauses": 4000,
+        "T": 200,
+        "s": 5.0,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.48700004214692416
+    },
+    {
+      "config": {
+        "clauses": 4000,
+        "T": 400,
+        "s": 5.0,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.4698217194049594
+    },
+    {
+      "config": {
+        "clauses": 4000,
+        "T": 800,
+        "s": 5.0,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.4690451671647257
+    },
+    {
+      "config": {
+        "clauses": 1000,
+        "T": 50,
+        "s": 2.5,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.4827988760565526
+    },
+    {
+      "config": {
+        "clauses": 1000,
+        "T": 50,
+        "s": 10.0,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.47082508759285496
+    },
+    {
+      "config": {
+        "clauses": 1000,
+        "T": 50,
+        "s": 5.0,
+        "epochs": 1
+      },
+      "val_macro_f1": 0.48735526967451875
+    },
+    {
+      "config": {
+        "clauses": 1000,
+        "T": 50,
+        "s": 5.0,
+        "epochs": 3
+      },
+      "val_macro_f1": 0.4871338692765134
+    },
+    {
+      "config": {
+        "clauses": 1000,
+        "T": 50,
+        "s": 5.0,
+        "epochs": 5
+      },
+      "val_macro_f1": 0.48911387670947526
+    }
+  ]
+}

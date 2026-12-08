@@ -1,0 +1,8 @@
+  medium: 9.3s
+  medium: 8.0s
+  medium: 8.1s
+cic {DDoS,WebAttack}: fit (1437343, 443) val (77090, 443) pu [16, 7610] prep 42s
+  TM trained in 125s
+  TM scored in 188s
+  trees in 243s
+  done in 598s -> /Users/vikram/tm_scratch/phase6/cic/pair_ddos__webattack

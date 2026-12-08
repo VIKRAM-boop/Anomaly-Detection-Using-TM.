@@ -28,7 +28,7 @@ ROOTS = {"unsw": Path.home() / "tm_scratch" / "data_v2", "cic": Path.home() / "t
 UNSW_FAMS = ["analysis", "backdoor", "dos", "exploits", "fuzzers", "generic", "reconnaissance",
              "shellcode", "worms"]
 CIC_FAMS = ["bot", "bruteforce", "ddos", "dos", "portscan", "webattack"]
-SEEDS = [7, 42, 1234]
+SEEDS = [7, 42, 99, 1234, 2024]
 
 def parts(src):
     out = {"val": np.load(src / "X_val.npy", mmap_mode="r"), "test": np.load(src / "X_test.npy", mmap_mode="r")}
@@ -83,7 +83,7 @@ def main():
                 for seed in SEEDS:
                     for kind, run in (("banks", root / f"banks_medium_{fam}{sfx}_s{seed}"),
                                       ("mc", root / f"single_medium_{fam}{sfx}_s{seed}")):
-                        if not run.exists():
+                        if not run.exists() or (run / "votes_meta.json").exists():
                             continue
                         t0 = time.perf_counter()
                         (do_banks if kind == "banks" else do_mc)(root, run, src)

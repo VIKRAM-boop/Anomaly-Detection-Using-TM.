@@ -1,0 +1,8 @@
+  medium: 9.0s
+  medium: 8.0s
+  medium: 8.0s
+cic {BruteForce,DDoS}: fit (1432473, 443) val (76550, 443) pu [7610, 556] prep 41s
+  TM trained in 122s
+  TM scored in 198s
+  trees in 223s
+  done in 585s -> /Users/vikram/tm_scratch/phase6/cic/pair_bruteforce__ddos

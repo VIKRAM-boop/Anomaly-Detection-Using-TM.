@@ -1,0 +1,79 @@
+######## task2_unsw 29 02:36
+######## task2_cic 29 03:02
+######## inner_unsw_Analysis_Backdoor 29 03:05
+######## inner_unsw_Analysis_DoS 29 03:27
+######## inner_unsw_Analysis_Exploits 29 03:46
+######## inner_unsw_Analysis_Fuzzers 29 04:04
+######## inner_unsw_Analysis_Generic 29 04:24
+######## inner_unsw_Analysis_Reconnaissance 29 04:43
+######## inner_unsw_Analysis_Shellcode 29 05:03
+######## inner_unsw_Analysis_Worms 29 05:24
+######## inner_unsw_Backdoor_DoS 29 05:24
+######## inner_unsw_Backdoor_Exploits 29 05:43
+######## inner_unsw_Backdoor_Fuzzers 29 06:01
+######## inner_unsw_Backdoor_Generic 29 06:20
+######## inner_unsw_Backdoor_Reconnaissance 29 06:39
+######## inner_unsw_Backdoor_Shellcode 29 07:00
+######## inner_unsw_Backdoor_Worms 29 07:21
+######## inner_unsw_DoS_Exploits 29 07:42
+######## inner_unsw_DoS_Fuzzers 29 07:58
+######## inner_unsw_DoS_Generic 29 08:15
+######## inner_unsw_DoS_Reconnaissance 29 08:32
+######## inner_unsw_DoS_Shellcode 29 08:50
+######## inner_unsw_DoS_Worms 29 09:09
+######## inner_unsw_Exploits_Fuzzers 29 09:28
+######## inner_unsw_Exploits_Generic 29 09:44
+######## inner_unsw_Exploits_Reconnaissance 29 10:00
+######## inner_unsw_Exploits_Shellcode 29 10:16
+######## inner_unsw_Exploits_Worms 30 04:20
+######## inner_unsw_Fuzzers_Generic 30 04:39
+######## inner_unsw_Fuzzers_Reconnaissance 30 04:57
+######## inner_unsw_Fuzzers_Shellcode 30 05:16
+######## inner_unsw_Fuzzers_Worms 30 05:36
+######## inner_unsw_Generic_Reconnaissance 30 05:56
+######## inner_unsw_Generic_Shellcode 30 06:14
+######## inner_unsw_Generic_Worms 30 06:34
+######## inner_unsw_Reconnaissance_Shellcode 30 06:53
+######## inner_unsw_Reconnaissance_Worms 30 07:14
+######## inner_unsw_Shellcode_Worms 30 07:34
+######## cic_audit 30 07:56
+FAILED cic_audit
+######## inner_cic_Bot_BruteForce 30 07:56
+FAILED inner_cic_Bot_BruteForce
+######## inner_cic_Bot_DDoS 30 07:56
+FAILED inner_cic_Bot_DDoS
+######## inner_cic_Bot_DoS 30 07:56
+FAILED inner_cic_Bot_DoS
+######## inner_cic_Bot_PortScan 30 07:56
+FAILED inner_cic_Bot_PortScan
+######## inner_cic_Bot_WebAttack 30 07:56
+FAILED inner_cic_Bot_WebAttack
+######## inner_cic_BruteForce_DDoS 30 07:56
+FAILED inner_cic_BruteForce_DDoS
+######## inner_cic_BruteForce_DoS 30 07:56
+FAILED inner_cic_BruteForce_DoS
+######## inner_cic_BruteForce_PortScan 30 07:56
+FAILED inner_cic_BruteForce_PortScan
+######## inner_cic_BruteForce_WebAttack 30 07:56
+FAILED inner_cic_BruteForce_WebAttack
+######## inner_cic_DDoS_DoS 30 07:56
+FAILED inner_cic_DDoS_DoS
+######## inner_cic_DDoS_PortScan 30 07:56
+FAILED inner_cic_DDoS_PortScan
+######## inner_cic_DDoS_WebAttack 30 07:56
+FAILED inner_cic_DDoS_WebAttack
+######## inner_cic_DoS_PortScan 30 07:56
+FAILED inner_cic_DoS_PortScan
+######## inner_cic_DoS_WebAttack 30 07:56
+FAILED inner_cic_DoS_WebAttack
+######## inner_cic_PortScan_WebAttack 30 07:56
+FAILED inner_cic_PortScan_WebAttack
+######## cic_prepare6 30 07:56
+FAILED cic_prepare6
+######## select_unsw 30 07:56
+######## select_cic 30 08:00
+FAILED select_cic
+######## outer_unsw 30 08:00
+######## outer_cic 30 08:47
+FAILED outer_cic
+=== PHASE 6 COMPLETE 30 08:48 ===

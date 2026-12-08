@@ -1,0 +1,32 @@
+Analysis: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 575s
+Backdoor: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 1663s
+DoS: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 448s
+Exploits: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 513s
+Fuzzers: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 625s
+Generic: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 1139s
+Reconnaissance: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 840s
+Shellcode: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 569s
+Worms: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 469s
+
+system    budget          unk.rec   prec  atkF1  NormFA  AUROC pipe KB max  notes
+OpenSATM  128KB             67.7%  14.7%  0.300   3.18%  0.844          69  
+OpenSATM  256KB             67.7%  14.6%  0.304   2.72%  0.833         214  
+OpenSATM  512KB             67.7%  14.6%  0.304   2.72%  0.833         214  
+OpenSATM  1MB               66.3%  14.5%  0.309   2.83%  0.836         715  
+OpenSATM  unrestricted      66.3%  14.5%  0.309   2.83%  0.836         715  
+RF        128KB             84.4%  17.5%  0.460   3.15%  0.970         125  
+RF        256KB             84.4%  17.5%  0.460   3.15%  0.970         182  
+RF        512KB             82.8%  17.4%  0.451   3.06%  0.970         495  
+RF        1MB               87.5%  18.0%  0.438   2.89%  0.957         990  
+RF        unrestricted      87.8%  18.1%  0.440   2.91%  0.959        4325  
+TM        128KB             69.9%  14.7%  0.333   3.73%  0.876          65  
+TM        256KB             70.2%  14.5%  0.336   3.30%  0.868         185  
+TM        512KB             70.2%  14.5%  0.336   3.30%  0.868         185  
+TM        1MB               67.3%  14.5%  0.337   3.24%  0.864         715  
+TM        unrestricted      67.3%  14.5%  0.337   3.24%  0.864         715  
+XGBoost   128KB             89.5%  17.6%  0.439   2.88%  0.973          80  
+XGBoost   256KB             89.3%  17.5%  0.442   2.79%  0.973         246  
+XGBoost   512KB             89.3%  17.5%  0.442   2.79%  0.973         246  
+XGBoost   1MB               89.3%  17.5%  0.442   2.79%  0.973         246  
+XGBoost   unrestricted      89.3%  17.5%  0.442   2.79%  0.973         246  
+exit 0

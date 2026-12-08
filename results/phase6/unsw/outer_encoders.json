@@ -1,0 +1,56 @@
+{
+ "Worms": {
+  "enc_bool": 1440,
+  "enc_cont": 760,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "Analysis": {
+  "enc_bool": 1440,
+  "enc_cont": 760,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "Backdoor": {
+  "enc_bool": 1444,
+  "enc_cont": 760,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "DoS": {
+  "enc_bool": 1444,
+  "enc_cont": 760,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "Exploits": {
+  "enc_bool": 1448,
+  "enc_cont": 760,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "Fuzzers": {
+  "enc_bool": 1440,
+  "enc_cont": 760,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "Generic": {
+  "enc_bool": 1444,
+  "enc_cont": 760,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "Reconnaissance": {
+  "enc_bool": 1448,
+  "enc_cont": 760,
+  "verified_boolean": true,
+  "verified_continuous": true
+ },
+ "Shellcode": {
+  "enc_bool": 1440,
+  "enc_cont": 760,
+  "verified_boolean": true,
+  "verified_continuous": true
+ }
+}

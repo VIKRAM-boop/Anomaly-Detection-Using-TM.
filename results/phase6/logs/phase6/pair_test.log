@@ -1,0 +1,8 @@
+  medium: 28.7s
+  medium: 2.4s
+  medium: 2.2s
+unsw {Worms,Analysis}: fit (1826871, 425) val (95518, 425) pu [340, 19] prep 79s
+  TM trained in 596s
+  TM scored in 979s
+  trees in 5506s
+  done in 7160s -> /Users/vikram/tm_scratch/phase6/unsw/pair_worms__analysis

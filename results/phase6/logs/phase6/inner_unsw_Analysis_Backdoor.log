@@ -1,0 +1,8 @@
+  medium: 1.8s
+  medium: 1.0s
+  medium: 1.0s
+unsw {Analysis,Backdoor}: fit (1825520, 425) val (95232, 425) pu [311, 340] prep 22s
+  TM trained in 282s
+  TM scored in 358s
+  trees in 643s
+  done in 1306s -> /Users/vikram/tm_scratch/phase6/unsw/pair_analysis__backdoor

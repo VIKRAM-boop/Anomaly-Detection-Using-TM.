@@ -1,0 +1,8 @@
+  medium: 1.8s
+  medium: 1.0s
+  medium: 1.0s
+unsw {Backdoor,Worms}: fit (1827214, 425) val (95547, 425) pu [19, 311] prep 22s
+  TM trained in 278s
+  TM scored in 330s
+  trees in 650s
+  done in 1281s -> /Users/vikram/tm_scratch/phase6/unsw/pair_backdoor__worms

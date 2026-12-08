@@ -1,0 +1,31 @@
+Analysis: 20 picks, 2 TM models trained, 216s
+Backdoor: 20 picks, 5 TM models trained, 825s
+DoS: 20 picks, 2 TM models trained, 177s
+Exploits: 20 picks, 2 TM models trained, 205s
+Fuzzers: 20 picks, 1 TM models trained, 250s
+Generic: 20 picks, 2 TM models trained, 403s
+Reconnaissance: 20 picks, 2 TM models trained, 332s
+Shellcode: 20 picks, 2 TM models trained, 224s
+Worms: 20 picks, 2 TM models trained, 197s
+
+system      budget          unk.rec   prec  atkF1  NormFA  AUROC  size KB
+OpenSATM    128KB             67.3%  13.7%  0.300   2.55%  0.822       53
+OpenSATM    256KB             66.5%  13.4%  0.306   2.50%  0.810       97
+OpenSATM    512KB             66.1%  13.3%  0.307   2.61%  0.813      139
+OpenSATM    1MB               64.9%  13.3%  0.310   2.62%  0.812      153
+OpenSATM    unrestricted      64.9%  13.3%  0.310   2.62%  0.812      153
+RF          128KB             84.9%  17.5%  0.460   3.14%  0.970      108
+RF          256KB             84.8%  17.5%  0.461   3.15%  0.971      122
+RF          512KB             82.8%  17.4%  0.451   3.06%  0.971      309
+RF          1MB               87.3%  18.0%  0.438   2.88%  0.958      496
+RF          unrestricted      87.6%  18.1%  0.440   2.90%  0.959      973
+TM          128KB             68.7%  13.8%  0.335   3.36%  0.861       35
+TM          256KB             68.4%  13.5%  0.338   3.33%  0.852       62
+TM          512KB             66.9%  13.5%  0.337   3.26%  0.849      121
+TM          1MB               65.7%  13.5%  0.340   3.26%  0.848      135
+TM          unrestricted      65.7%  13.5%  0.340   3.26%  0.848      135
+XGBoost     128KB             89.5%  17.6%  0.439   2.88%  0.974       56
+XGBoost     256KB             89.3%  17.5%  0.442   2.79%  0.973       92
+XGBoost     512KB             89.3%  17.5%  0.442   2.79%  0.973       92
+XGBoost     1MB               89.3%  17.5%  0.442   2.79%  0.973       92
+XGBoost     unrestricted      89.3%  17.5%  0.442   2.79%  0.973       92

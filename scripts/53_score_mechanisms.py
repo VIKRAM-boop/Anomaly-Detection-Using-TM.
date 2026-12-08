@@ -61,7 +61,7 @@ def _load(name, file):
 t2 = _load("t2", "30_task2_compare.py")
 ss, ev = t2.ss, t2.ev
 UNK = 99
-SEEDS = [7, 42, 1234]
+SEEDS = [7, 42, 99, 1234, 2024]
 STRATEGIES = ["smote", "none"] if DS == "unsw" else ["smote"]
 MECHS = ["clipped", "unclipped", "normalised", "relmargin", "zcal"]
 BUDGETS = t2.BUDGETS
@@ -309,9 +309,6 @@ def run_mc(args):
     return ("mc", fam, seed, st, res, ties, sat, dist)
 
 def hist_plot(out_dir):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
     fam = "dos" if DS == "unsw" else "portscan"
     d = DATA / f"banks_medium_{fam}_s42"
     meta = json.load(open(d / "banks_meta.json"))
@@ -325,17 +322,16 @@ def hist_plot(out_dir):
               ("clipped: normality-bank score", (c[..., 1] - c[..., 0])[:, 0]),
               ("unclipped: normality-bank score", (V[..., 1] - V[..., 0])[:, 0])]
     g = groups(y, ni)
-    fig, axs = plt.subplots(2, 2, figsize=(11, 7))
-    for ax, (title, x) in zip(axs.ravel(), panels):
+    data = {"title": f"{'UNSW-NB15' if DS == 'unsw' else 'CICIDS2017'}, held out {fam}, seed 42, test rows (T = {T})",
+            "panels": []}
+    for title, x in panels:
         bins = np.linspace(x.min(), x.max(), 80)
-        for (k, m), col in zip(g.items(), ["#3b6fb6", "#c9822b", "#b03a48"]):
-            ax.hist(x[m], bins=bins, density=True, histtype="step", lw=1.6, color=col, label=k.replace("_", " "))
-        ax.set_title(title, fontsize=10)
-        ax.set_yscale("log")
-    axs[0, 0].legend(fontsize=8)
-    fig.suptitle(f"{'UNSW-NB15' if DS == 'unsw' else 'CICIDS2017'}, held out {fam}, seed 42, test rows (T = {T})")
-    fig.tight_layout()
-    fig.savefig(out_dir / f"score_distributions_{DS}.png", dpi=130)
+        data["panels"].append({"title": title, "bins": bins.tolist(),
+                               "groups": {k: np.histogram(x[m], bins=bins, density=True)[0].tolist()
+                                          for k, m in g.items()}})
+    json.dump(data, open(out_dir.parent / f"score_histograms_{DS}.json", "w"))
+    import phase6_plots
+    phase6_plots.draw_score_hist(data, out_dir / f"score_distributions_{DS}.png")
 
 def main():
     fams = t2.FAMILIES
@@ -352,12 +348,22 @@ def main():
         sat.setdefault(f"{kind}|{st}", []).append(s)
         if seed == 42:
             dist.setdefault(f"{kind}|{st}", {})[fam] = dz
-    summary = {}
+    summary, per_seed = {}, {}
     for (arch, var) in res:
         st, mech = var.split("|")
         for rule in rules_for(mech):
             name = f"{arch} {st} {mech} {rule}"
             summary[name] = t2.summarise(res, {f: (arch, var, rule) for f in fams}, SEEDS)
+            per_seed[name] = {}
+            for b in t2.BUDGETS:
+                bk = t2.bkey(b)
+                for sd in SEEDS:
+                    ms = [res[(arch, var)].get(f, {}).get(sd, {}).get(f"{rule}|{bk}") for f in fams]
+                    if all(m is not None for m in ms):
+                        per_seed[name].setdefault(bk, {})[str(sd)] = {
+                            k: float(np.mean([m[k] for m in ms])) for k in
+                            ("unknown_recall", "unknown_precision", "known_attack_macro_f1", "known_rejection",
+                             "normal_false_alarm", "auroc", "auprc")}
     tie_mean = {k: {m: float(np.mean([x[m] for x in v])) for m in v[0]} for k, v in ties.items()}
     sat_mean = {}
     for k, lst in sat.items():
@@ -365,7 +371,7 @@ def main():
                        for g in lst[0]}
     out_dir = DATA / "phase6"
     (out_dir / "plots").mkdir(parents=True, exist_ok=True)
-    json.dump({"dataset": DS, "seeds": SEEDS, "summary": summary, "ties": tie_mean, "saturation": sat_mean,
+    json.dump({"dataset": DS, "seeds": SEEDS, "summary": summary, "per_seed": per_seed, "ties": tie_mean, "saturation": sat_mean,
                "distributions_seed42": dist}, open(out_dir / f"score_mechanisms{'_cic' if DS == 'cic' else ''}.json", "w"),
               default=float)
     hist_plot(out_dir / "plots")

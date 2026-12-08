@@ -71,7 +71,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import tm_fast
 
-SEEDS = [7, 42, 1234]
+SEEDS = [int(x) for x in os.environ.get("TM_EXPLAIN_SEEDS", "7,42,1234").split(",")]
 REF_SEED = 42
 PER_GROUP = 200
 STAB_ROWS = 300
@@ -434,6 +434,8 @@ def main():
     path = data / "phase5" / "explain_compare.json"
     if os.environ.get("TM_SCORE") == "unclipped":
         path = data / "phase6" / "explain_tm_unclipped.json"
+    if os.environ.get("TM_EXPLAIN_OUT"):          # Phase 6 revision: five-seed reruns
+        path = data / "phase6" / os.environ["TM_EXPLAIN_OUT"]
     path.parent.mkdir(parents=True, exist_ok=True)
     out = json.load(open(path)) if path.exists() else {}
     for fold in a.folds.split(","):

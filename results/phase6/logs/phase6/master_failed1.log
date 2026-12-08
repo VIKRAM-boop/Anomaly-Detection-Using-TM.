@@ -1,0 +1,52 @@
+######## task2_unsw 29 02:22
+FAILED task2_unsw
+######## task2_cic 29 02:33
+FAILED task2_cic
+######## inner_unsw_Analysis_Backdoor 29 02:33
+FAILED inner_unsw_Analysis_Backdoor
+######## inner_unsw_Analysis_DoS 29 02:33
+FAILED inner_unsw_Analysis_DoS
+######## inner_unsw_Analysis_Exploits 29 02:33
+FAILED inner_unsw_Analysis_Exploits
+######## inner_unsw_Analysis_Fuzzers 29 02:34
+FAILED inner_unsw_Analysis_Fuzzers
+######## inner_unsw_Analysis_Generic 29 02:34
+FAILED inner_unsw_Analysis_Generic
+######## inner_unsw_Analysis_Reconnaissance 29 02:34
+FAILED inner_unsw_Analysis_Reconnaissance
+######## inner_unsw_Analysis_Shellcode 29 02:34
+FAILED inner_unsw_Analysis_Shellcode
+######## inner_unsw_Analysis_Worms 29 02:34
+######## inner_unsw_Backdoor_DoS 29 02:34
+FAILED inner_unsw_Backdoor_DoS
+######## inner_unsw_Backdoor_Exploits 29 02:34
+FAILED inner_unsw_Backdoor_Exploits
+######## inner_unsw_Backdoor_Fuzzers 29 02:34
+FAILED inner_unsw_Backdoor_Fuzzers
+######## inner_unsw_Backdoor_Generic 29 02:34
+FAILED inner_unsw_Backdoor_Generic
+######## inner_unsw_Backdoor_Reconnaissance 29 02:34
+FAILED inner_unsw_Backdoor_Reconnaissance
+######## inner_unsw_Backdoor_Shellcode 29 02:34
+FAILED inner_unsw_Backdoor_Shellcode
+######## inner_unsw_Backdoor_Worms 29 02:34
+FAILED inner_unsw_Backdoor_Worms
+######## inner_unsw_DoS_Exploits 29 02:35
+FAILED inner_unsw_DoS_Exploits
+######## inner_unsw_DoS_Fuzzers 29 02:35
+FAILED inner_unsw_DoS_Fuzzers
+######## inner_unsw_DoS_Generic 29 02:35
+FAILED inner_unsw_DoS_Generic
+######## inner_unsw_DoS_Reconnaissance 29 02:35
+FAILED inner_unsw_DoS_Reconnaissance
+######## inner_unsw_DoS_Shellcode 29 02:35
+FAILED inner_unsw_DoS_Shellcode
+######## inner_unsw_DoS_Worms 29 02:35
+FAILED inner_unsw_DoS_Worms
+######## inner_unsw_Exploits_Fuzzers 29 02:35
+FAILED inner_unsw_Exploits_Fuzzers
+######## inner_unsw_Exploits_Generic 29 02:35
+FAILED inner_unsw_Exploits_Generic
+######## inner_unsw_Exploits_Reconnaissance 29 02:35
+FAILED inner_unsw_Exploits_Reconnaissance
+######## inner_unsw_Exploits_Shellcode 29 02:35

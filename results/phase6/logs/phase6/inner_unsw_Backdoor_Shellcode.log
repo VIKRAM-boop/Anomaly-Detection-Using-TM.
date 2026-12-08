@@ -1,0 +1,8 @@
+  medium: 1.8s
+  medium: 0.9s
+  medium: 0.9s
+unsw {Backdoor,Shellcode}: fit (1826355, 425) val (95411, 425) pu [157, 311] prep 21s
+  TM trained in 276s
+  TM scored in 342s
+  trees in 637s
+  done in 1277s -> /Users/vikram/tm_scratch/phase6/unsw/pair_backdoor__shellcode

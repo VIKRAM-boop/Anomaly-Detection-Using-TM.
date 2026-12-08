@@ -1,0 +1,8 @@
+  medium: 8.6s
+  medium: 7.3s
+  medium: 7.4s
+cic {DoS,WebAttack}: fit (1382151, 443) val (70957, 443) pu [16, 13743] prep 39s
+  TM trained in 136s
+  TM scored in 35334s
+  trees in 206s
+  done in 35716s -> /Users/vikram/tm_scratch/phase6/cic/pair_dos__webattack

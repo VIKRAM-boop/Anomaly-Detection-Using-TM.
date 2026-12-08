@@ -1,0 +1,148 @@
+
+== OpenSATM
+  128KB:
+    Bot             J=0.402 (pu_rec 0.46, katkF1 0.622) max      44 KB  banks none C=100 T=25 two_stage unclipped classcond  (29 fallbacks)
+    BruteForce      J=0.363 (pu_rec 0.33, katkF1 0.885) max      16 KB  banks smote C=100 T=5 two_stage clipped margin  (29 fallbacks)
+    DDoS            J=0.257 (pu_rec 0.20, katkF1 0.920) max     106 KB  banks smote C=300 T=75 two_stage clipped classcond  (29 fallbacks)
+    DoS             J=0.296 (pu_rec 0.35, katkF1 0.473) max     127 KB  banks none C=300 T=75 two_stage clipped margin  (29 fallbacks)
+    PortScan        J=0.244 (pu_rec 0.24, katkF1 0.824) max      49 KB  banks smote C=300 T=15 two_stage clipped margin  (29 fallbacks)
+    WebAttack       J=0.354 (pu_rec 0.36, katkF1 0.899) max      16 KB  banks smote C=100 T=5 two_stage clipped global  (29 fallbacks)
+  256KB:
+    Bot             J=0.402 (pu_rec 0.46, katkF1 0.622) max      44 KB  banks none C=100 T=25 two_stage unclipped classcond  (29 fallbacks)
+    BruteForce      J=0.363 (pu_rec 0.33, katkF1 0.885) max      16 KB  banks smote C=100 T=5 two_stage clipped margin  (29 fallbacks)
+    DDoS            J=0.257 (pu_rec 0.20, katkF1 0.920) max     106 KB  banks smote C=300 T=75 two_stage clipped classcond  (29 fallbacks)
+    DoS             J=0.296 (pu_rec 0.35, katkF1 0.473) max     127 KB  banks none C=300 T=75 two_stage clipped margin  (29 fallbacks)
+    PortScan        J=0.244 (pu_rec 0.24, katkF1 0.824) max      49 KB  banks smote C=300 T=15 two_stage clipped margin  (29 fallbacks)
+    WebAttack       J=0.354 (pu_rec 0.36, katkF1 0.899) max      16 KB  banks smote C=100 T=5 two_stage clipped global  (29 fallbacks)
+  512KB:
+    Bot             J=0.402 (pu_rec 0.46, katkF1 0.622) max      44 KB  banks none C=100 T=25 two_stage unclipped classcond  (29 fallbacks)
+    BruteForce      J=0.363 (pu_rec 0.33, katkF1 0.885) max      16 KB  banks smote C=100 T=5 two_stage clipped margin  (29 fallbacks)
+    DDoS            J=0.257 (pu_rec 0.20, katkF1 0.920) max     106 KB  banks smote C=300 T=75 two_stage clipped classcond  (29 fallbacks)
+    DoS             J=0.296 (pu_rec 0.35, katkF1 0.473) max     127 KB  banks none C=300 T=75 two_stage clipped margin  (29 fallbacks)
+    PortScan        J=0.244 (pu_rec 0.24, katkF1 0.824) max      49 KB  banks smote C=300 T=15 two_stage clipped margin  (29 fallbacks)
+    WebAttack       J=0.421 (pu_rec 0.46, katkF1 0.729) max     431 KB  banks none C=1000 T=250 two_stage zcal classcond  (29 fallbacks)
+  1MB:
+    Bot             J=0.402 (pu_rec 0.46, katkF1 0.622) max      44 KB  banks none C=100 T=25 two_stage unclipped classcond  (29 fallbacks)
+    BruteForce      J=0.363 (pu_rec 0.33, katkF1 0.885) max      16 KB  banks smote C=100 T=5 two_stage clipped margin  (29 fallbacks)
+    DDoS            J=0.257 (pu_rec 0.20, katkF1 0.920) max     106 KB  banks smote C=300 T=75 two_stage clipped classcond  (29 fallbacks)
+    DoS             J=0.296 (pu_rec 0.35, katkF1 0.473) max     127 KB  banks none C=300 T=75 two_stage clipped margin  (29 fallbacks)
+    PortScan        J=0.244 (pu_rec 0.24, katkF1 0.824) max      49 KB  banks smote C=300 T=15 two_stage clipped margin  (29 fallbacks)
+    WebAttack       J=0.421 (pu_rec 0.46, katkF1 0.729) max     431 KB  banks none C=1000 T=250 two_stage zcal classcond  (29 fallbacks)
+  unrestricted:
+    Bot             J=0.402 (pu_rec 0.46, katkF1 0.622) max      44 KB  banks none C=100 T=25 two_stage unclipped classcond  (29 fallbacks)
+    BruteForce      J=0.363 (pu_rec 0.33, katkF1 0.885) max      16 KB  banks smote C=100 T=5 two_stage clipped margin  (29 fallbacks)
+    DDoS            J=0.257 (pu_rec 0.20, katkF1 0.920) max     106 KB  banks smote C=300 T=75 two_stage clipped classcond  (29 fallbacks)
+    DoS             J=0.296 (pu_rec 0.35, katkF1 0.473) max     127 KB  banks none C=300 T=75 two_stage clipped margin  (29 fallbacks)
+    PortScan        J=0.244 (pu_rec 0.24, katkF1 0.824) max      49 KB  banks smote C=300 T=15 two_stage clipped margin  (29 fallbacks)
+    WebAttack       J=0.485 (pu_rec 0.55, katkF1 0.752) max    1232 KB  banks none C=3000 T=750 two_stage zcal classcond  (29 fallbacks)
+
+== RF
+  128KB:
+    Bot             J=0.994 (pu_rec 1.00, katkF1 0.991) max      14 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    BruteForce      J=0.904 (pu_rec 0.87, katkF1 0.985) max      17 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin  (29 fallbacks)
+    DDoS            J=0.996 (pu_rec 1.00, katkF1 0.992) max      40 KB  boolean {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    DoS             J=0.985 (pu_rec 0.98, katkF1 0.992) max      36 KB  boolean {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    PortScan        J=0.977 (pu_rec 0.97, katkF1 0.984) max      21 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    WebAttack       J=0.998 (pu_rec 1.00, katkF1 0.997) max      14 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+  256KB:
+    Bot             J=0.994 (pu_rec 1.00, katkF1 0.991) max      14 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    BruteForce      J=0.904 (pu_rec 0.87, katkF1 0.985) max      17 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin  (29 fallbacks)
+    DDoS            J=0.996 (pu_rec 1.00, katkF1 0.992) max      40 KB  boolean {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    DoS             J=0.985 (pu_rec 0.98, katkF1 0.992) max      36 KB  boolean {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    PortScan        J=0.977 (pu_rec 0.97, katkF1 0.984) max      21 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    WebAttack       J=0.998 (pu_rec 1.00, katkF1 0.997) max      14 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+  512KB:
+    Bot             J=0.994 (pu_rec 1.00, katkF1 0.991) max      14 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    BruteForce      J=0.904 (pu_rec 0.87, katkF1 0.985) max      17 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin  (29 fallbacks)
+    DDoS            J=0.996 (pu_rec 1.00, katkF1 0.992) max      40 KB  boolean {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    DoS             J=0.985 (pu_rec 0.98, katkF1 0.992) max      36 KB  boolean {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    PortScan        J=0.977 (pu_rec 0.97, katkF1 0.984) max      21 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    WebAttack       J=0.998 (pu_rec 1.00, katkF1 0.997) max      14 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+  1MB:
+    Bot             J=0.994 (pu_rec 1.00, katkF1 0.991) max      14 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    BruteForce      J=0.904 (pu_rec 0.87, katkF1 0.985) max      17 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin  (29 fallbacks)
+    DDoS            J=0.996 (pu_rec 1.00, katkF1 0.992) max      40 KB  boolean {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    DoS             J=0.985 (pu_rec 0.98, katkF1 0.992) max      36 KB  boolean {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    PortScan        J=0.977 (pu_rec 0.97, katkF1 0.984) max      21 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    WebAttack       J=0.998 (pu_rec 1.00, katkF1 0.997) max      14 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+  unrestricted:
+    Bot             J=0.994 (pu_rec 1.00, katkF1 0.991) max      14 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    BruteForce      J=0.904 (pu_rec 0.87, katkF1 0.985) max      17 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin  (29 fallbacks)
+    DDoS            J=0.996 (pu_rec 1.00, katkF1 0.992) max      40 KB  boolean {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    DoS             J=0.985 (pu_rec 0.98, katkF1 0.992) max      36 KB  boolean {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    PortScan        J=0.977 (pu_rec 0.97, katkF1 0.984) max      21 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+    WebAttack       J=0.998 (pu_rec 1.00, katkF1 0.997) max      14 KB  boolean {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global  (29 fallbacks)
+
+== TM
+  128KB:
+    Bot             J=0.921 (pu_rec 0.97, katkF1 0.880) max      74 KB  mc none C=1000 T=50 single_mc clipped global  (29 fallbacks)
+    BruteForce      J=0.948 (pu_rec 0.94, katkF1 0.959) max      16 KB  banks smote C=100 T=5 single_banks clipped classcond  (29 fallbacks)
+    DDoS            J=0.990 (pu_rec 1.00, katkF1 0.980) max      79 KB  mc smote C=1000 T=50 single_mc clipped global  (29 fallbacks)
+    DoS             J=0.971 (pu_rec 0.96, katkF1 0.981) max      49 KB  banks smote C=300 T=15 single_banks clipped global  (29 fallbacks)
+    PortScan        J=0.969 (pu_rec 0.96, katkF1 0.975) max      49 KB  banks smote C=300 T=15 single_banks unclipped classcond  (29 fallbacks)
+    WebAttack       J=0.764 (pu_rec 0.75, katkF1 0.977) max      22 KB  mc none C=300 T=15 single_mc unclipped global  (29 fallbacks)
+  256KB:
+    Bot             J=0.921 (pu_rec 0.97, katkF1 0.880) max      74 KB  mc none C=1000 T=50 single_mc clipped global  (29 fallbacks)
+    BruteForce      J=0.948 (pu_rec 0.94, katkF1 0.959) max      16 KB  banks smote C=100 T=5 single_banks clipped classcond  (29 fallbacks)
+    DDoS            J=0.990 (pu_rec 1.00, katkF1 0.980) max      79 KB  mc smote C=1000 T=50 single_mc clipped global  (29 fallbacks)
+    DoS             J=0.971 (pu_rec 0.96, katkF1 0.981) max      49 KB  banks smote C=300 T=15 single_banks clipped global  (29 fallbacks)
+    PortScan        J=0.969 (pu_rec 0.96, katkF1 0.975) max      49 KB  banks smote C=300 T=15 single_banks unclipped classcond  (29 fallbacks)
+    WebAttack       J=0.764 (pu_rec 0.75, katkF1 0.977) max      22 KB  mc none C=300 T=15 single_mc unclipped global  (29 fallbacks)
+  512KB:
+    Bot             J=0.921 (pu_rec 0.97, katkF1 0.880) max      74 KB  mc none C=1000 T=50 single_mc clipped global  (29 fallbacks)
+    BruteForce      J=0.948 (pu_rec 0.94, katkF1 0.959) max      16 KB  banks smote C=100 T=5 single_banks clipped classcond  (29 fallbacks)
+    DDoS            J=0.990 (pu_rec 1.00, katkF1 0.980) max      79 KB  mc smote C=1000 T=50 single_mc clipped global  (29 fallbacks)
+    DoS             J=0.971 (pu_rec 0.96, katkF1 0.981) max      49 KB  banks smote C=300 T=15 single_banks clipped global  (29 fallbacks)
+    PortScan        J=0.979 (pu_rec 0.98, katkF1 0.979) max     486 KB  banks smote C=3000 T=150 single_banks unclipped classcond  (29 fallbacks)
+    WebAttack       J=0.764 (pu_rec 0.75, katkF1 0.977) max      22 KB  mc none C=300 T=15 single_mc unclipped global  (29 fallbacks)
+  1MB:
+    Bot             J=0.921 (pu_rec 0.97, katkF1 0.880) max      74 KB  mc none C=1000 T=50 single_mc clipped global  (29 fallbacks)
+    BruteForce      J=0.948 (pu_rec 0.94, katkF1 0.959) max      16 KB  banks smote C=100 T=5 single_banks clipped classcond  (29 fallbacks)
+    DDoS            J=0.990 (pu_rec 1.00, katkF1 0.980) max      79 KB  mc smote C=1000 T=50 single_mc clipped global  (29 fallbacks)
+    DoS             J=0.971 (pu_rec 0.96, katkF1 0.981) max      49 KB  banks smote C=300 T=15 single_banks clipped global  (29 fallbacks)
+    PortScan        J=0.979 (pu_rec 0.98, katkF1 0.979) max     486 KB  banks smote C=3000 T=150 single_banks unclipped classcond  (29 fallbacks)
+    WebAttack       J=0.764 (pu_rec 0.75, katkF1 0.977) max      22 KB  mc none C=300 T=15 single_mc unclipped global  (29 fallbacks)
+  unrestricted:
+    Bot             J=0.921 (pu_rec 0.97, katkF1 0.880) max      74 KB  mc none C=1000 T=50 single_mc clipped global  (29 fallbacks)
+    BruteForce      J=0.948 (pu_rec 0.94, katkF1 0.959) max      16 KB  banks smote C=100 T=5 single_banks clipped classcond  (29 fallbacks)
+    DDoS            J=0.990 (pu_rec 1.00, katkF1 0.980) max      79 KB  mc smote C=1000 T=50 single_mc clipped global  (29 fallbacks)
+    DoS             J=0.971 (pu_rec 0.96, katkF1 0.981) max      49 KB  banks smote C=300 T=15 single_banks clipped global  (29 fallbacks)
+    PortScan        J=0.979 (pu_rec 0.98, katkF1 0.979) max     486 KB  banks smote C=3000 T=150 single_banks unclipped classcond  (29 fallbacks)
+    WebAttack       J=0.764 (pu_rec 0.75, katkF1 0.977) max      22 KB  mc none C=300 T=15 single_mc unclipped global  (29 fallbacks)
+
+== XGBoost
+  128KB:
+    Bot             J=0.995 (pu_rec 1.00, katkF1 0.991) max       6 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    BruteForce      J=0.967 (pu_rec 0.96, katkF1 0.977) max       3 KB  boolean {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} margin  (23 fallbacks)
+    DDoS            J=0.995 (pu_rec 1.00, katkF1 0.991) max      15 KB  boolean {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    DoS             J=0.994 (pu_rec 1.00, katkF1 0.988) max       5 KB  boolean {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    PortScan        J=0.992 (pu_rec 1.00, katkF1 0.987) max      19 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    WebAttack       J=0.992 (pu_rec 1.00, katkF1 0.988) max       3 KB  boolean {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+  256KB:
+    Bot             J=0.995 (pu_rec 1.00, katkF1 0.991) max       6 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    BruteForce      J=0.967 (pu_rec 0.96, katkF1 0.977) max       3 KB  boolean {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} margin  (23 fallbacks)
+    DDoS            J=0.995 (pu_rec 1.00, katkF1 0.991) max      15 KB  boolean {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    DoS             J=0.994 (pu_rec 1.00, katkF1 0.988) max       5 KB  boolean {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    PortScan        J=0.992 (pu_rec 1.00, katkF1 0.987) max      19 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    WebAttack       J=0.992 (pu_rec 1.00, katkF1 0.988) max       3 KB  boolean {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+  512KB:
+    Bot             J=0.995 (pu_rec 1.00, katkF1 0.991) max       6 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    BruteForce      J=0.967 (pu_rec 0.96, katkF1 0.977) max       3 KB  boolean {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} margin  (23 fallbacks)
+    DDoS            J=0.995 (pu_rec 1.00, katkF1 0.991) max      15 KB  boolean {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    DoS             J=0.994 (pu_rec 1.00, katkF1 0.988) max       5 KB  boolean {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    PortScan        J=0.992 (pu_rec 1.00, katkF1 0.987) max      19 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    WebAttack       J=0.992 (pu_rec 1.00, katkF1 0.988) max       3 KB  boolean {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+  1MB:
+    Bot             J=0.995 (pu_rec 1.00, katkF1 0.991) max       6 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    BruteForce      J=0.967 (pu_rec 0.96, katkF1 0.977) max       3 KB  boolean {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} margin  (23 fallbacks)
+    DDoS            J=0.995 (pu_rec 1.00, katkF1 0.991) max      15 KB  boolean {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    DoS             J=0.994 (pu_rec 1.00, katkF1 0.988) max       5 KB  boolean {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    PortScan        J=0.992 (pu_rec 1.00, katkF1 0.987) max      19 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    WebAttack       J=0.992 (pu_rec 1.00, katkF1 0.988) max       3 KB  boolean {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+  unrestricted:
+    Bot             J=0.995 (pu_rec 1.00, katkF1 0.991) max       6 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    BruteForce      J=0.967 (pu_rec 0.96, katkF1 0.977) max       3 KB  boolean {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} margin  (23 fallbacks)
+    DDoS            J=0.995 (pu_rec 1.00, katkF1 0.991) max      15 KB  boolean {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    DoS             J=0.994 (pu_rec 1.00, katkF1 0.988) max       5 KB  boolean {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    PortScan        J=0.992 (pu_rec 1.00, katkF1 0.987) max      19 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)
+    WebAttack       J=0.992 (pu_rec 1.00, katkF1 0.988) max       3 KB  boolean {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global  (23 fallbacks)

@@ -1,0 +1,8 @@
+  medium: 1.5s
+  medium: 0.8s
+  medium: 0.8s
+unsw {Generic,Shellcode}: fit (1695516, 425) val (63755, 425) pu [181, 33324] prep 19s
+  TM trained in 296s
+  TM scored in 287s
+  trees in 561s
+  done in 1164s -> /Users/vikram/tm_scratch/phase6/unsw/pair_generic__shellcode

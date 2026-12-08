@@ -1,0 +1,8 @@
+  medium: 8.3s
+  medium: 7.2s
+  medium: 7.0s
+cic {DDoS,DoS}: fit (1313799, 443) val (63363, 443) pu [13743, 7610] prep 38s
+  TM trained in 118s
+  TM scored in 182s
+  trees in 132s
+  done in 469s -> /Users/vikram/tm_scratch/phase6/cic/pair_ddos__dos

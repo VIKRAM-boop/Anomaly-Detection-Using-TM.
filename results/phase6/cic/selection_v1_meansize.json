@@ -1,0 +1,4071 @@
+{
+ "dataset": "cic",
+ "budgets_bytes": {
+  "128KB": 131072,
+  "256KB": 262144,
+  "512KB": 524288,
+  "1MB": 1048576,
+  "unrestricted": null
+ },
+ "selection": {
+  "OpenSATM": {
+   "128KB": {
+    "Bot": {
+     "cand": [
+      "banks",
+      "none",
+      100,
+      25,
+      "two_stage",
+      "unclipped",
+      "classcond"
+     ],
+     "J": 0.4019779224075486,
+     "pu_recall": 0.46324323847498505,
+     "katk_f1": 0.6216287413791439,
+     "size_compact": 41519.0,
+     "size_native": 56845.5,
+     "cfg": {
+      "clauses": 100,
+      "T": 25,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "unclipped",
+     "rule": "classcond",
+     "best_J": 0.4019779224075486,
+     "n_candidates": 80,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.3633027181870697,
+     "pu_recall": 0.3271576006248743,
+     "katk_f1": 0.8852918089378067,
+     "size_compact": 15024.0,
+     "size_native": 26704.0,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.3633027181870697,
+     "n_candidates": 80,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      75,
+      "two_stage",
+      "clipped",
+      "classcond"
+     ],
+     "J": 0.25713127818365417,
+     "pu_recall": 0.20189767130687533,
+     "katk_f1": 0.9204116973695959,
+     "size_compact": 106721.0,
+     "size_native": 135432.5,
+     "cfg": {
+      "clauses": 300,
+      "T": 75,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "classcond",
+     "best_J": 0.25713127818365417,
+     "n_candidates": 80,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "banks",
+      "none",
+      300,
+      75,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.29587166877373916,
+     "pu_recall": 0.345879496304048,
+     "katk_f1": 0.4731952375449921,
+     "size_compact": 123156.0,
+     "size_native": 150712.75,
+     "cfg": {
+      "clauses": 300,
+      "T": 75,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.29587166877373916,
+     "n_candidates": 80,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.2436950066593374,
+     "pu_recall": 0.24005784141643535,
+     "katk_f1": 0.8236370020734466,
+     "size_compact": 46370.0,
+     "size_native": 65709.0,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.2436950066593374,
+     "n_candidates": 80,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "two_stage",
+      "clipped",
+      "global"
+     ],
+     "J": 0.35406557219500595,
+     "pu_recall": 0.3570926687513022,
+     "katk_f1": 0.8991062258775313,
+     "size_compact": 14965.6,
+     "size_native": 26710.4,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.3542878766594223,
+     "n_candidates": 80,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "256KB": {
+    "Bot": {
+     "cand": [
+      "banks",
+      "none",
+      100,
+      25,
+      "two_stage",
+      "unclipped",
+      "classcond"
+     ],
+     "J": 0.4019779224075486,
+     "pu_recall": 0.46324323847498505,
+     "katk_f1": 0.6216287413791439,
+     "size_compact": 41519.0,
+     "size_native": 56845.5,
+     "cfg": {
+      "clauses": 100,
+      "T": 25,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "unclipped",
+     "rule": "classcond",
+     "best_J": 0.4019779224075486,
+     "n_candidates": 100,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.3633027181870697,
+     "pu_recall": 0.3271576006248743,
+     "katk_f1": 0.8852918089378067,
+     "size_compact": 15024.0,
+     "size_native": 26704.0,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.3633027181870697,
+     "n_candidates": 100,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      75,
+      "two_stage",
+      "clipped",
+      "classcond"
+     ],
+     "J": 0.25713127818365417,
+     "pu_recall": 0.20189767130687533,
+     "katk_f1": 0.9204116973695959,
+     "size_compact": 106721.0,
+     "size_native": 135432.5,
+     "cfg": {
+      "clauses": 300,
+      "T": 75,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "classcond",
+     "best_J": 0.25713127818365417,
+     "n_candidates": 100,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "banks",
+      "none",
+      300,
+      75,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.29587166877373916,
+     "pu_recall": 0.345879496304048,
+     "katk_f1": 0.4731952375449921,
+     "size_compact": 123156.0,
+     "size_native": 150712.75,
+     "cfg": {
+      "clauses": 300,
+      "T": 75,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.29587166877373916,
+     "n_candidates": 100,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.2436950066593374,
+     "pu_recall": 0.24005784141643535,
+     "katk_f1": 0.8236370020734466,
+     "size_compact": 46370.0,
+     "size_native": 65709.0,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.2436950066593374,
+     "n_candidates": 100,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "two_stage",
+      "clipped",
+      "global"
+     ],
+     "J": 0.35406557219500595,
+     "pu_recall": 0.3570926687513022,
+     "katk_f1": 0.8991062258775313,
+     "size_compact": 14965.6,
+     "size_native": 26710.4,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.3542878766594223,
+     "n_candidates": 100,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "512KB": {
+    "Bot": {
+     "cand": [
+      "banks",
+      "none",
+      100,
+      25,
+      "two_stage",
+      "unclipped",
+      "classcond"
+     ],
+     "J": 0.4019779224075486,
+     "pu_recall": 0.46324323847498505,
+     "katk_f1": 0.6216287413791439,
+     "size_compact": 41519.0,
+     "size_native": 56845.5,
+     "cfg": {
+      "clauses": 100,
+      "T": 25,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "unclipped",
+     "rule": "classcond",
+     "best_J": 0.4019779224075486,
+     "n_candidates": 140,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.3633027181870697,
+     "pu_recall": 0.3271576006248743,
+     "katk_f1": 0.8852918089378067,
+     "size_compact": 15024.0,
+     "size_native": 26704.0,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.3633027181870697,
+     "n_candidates": 140,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      75,
+      "two_stage",
+      "clipped",
+      "classcond"
+     ],
+     "J": 0.25713127818365417,
+     "pu_recall": 0.20189767130687533,
+     "katk_f1": 0.9204116973695959,
+     "size_compact": 106721.0,
+     "size_native": 135432.5,
+     "cfg": {
+      "clauses": 300,
+      "T": 75,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "classcond",
+     "best_J": 0.25713127818365417,
+     "n_candidates": 140,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "banks",
+      "none",
+      300,
+      75,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.29587166877373916,
+     "pu_recall": 0.345879496304048,
+     "katk_f1": 0.4731952375449921,
+     "size_compact": 123156.0,
+     "size_native": 150712.75,
+     "cfg": {
+      "clauses": 300,
+      "T": 75,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.29587166877373916,
+     "n_candidates": 140,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.2436950066593374,
+     "pu_recall": 0.24005784141643535,
+     "katk_f1": 0.8236370020734466,
+     "size_compact": 46370.0,
+     "size_native": 65709.0,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.2436950066593374,
+     "n_candidates": 140,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "banks",
+      "none",
+      1000,
+      250,
+      "two_stage",
+      "zcal",
+      "classcond"
+     ],
+     "J": 0.42130373777584396,
+     "pu_recall": 0.4565353227728502,
+     "katk_f1": 0.7290596206322233,
+     "size_compact": 414609.6,
+     "size_native": 487265.4,
+     "cfg": {
+      "clauses": 1000,
+      "T": 250,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "zcal",
+     "rule": "classcond",
+     "best_J": 0.42130373777584396,
+     "n_candidates": 140,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "1MB": {
+    "Bot": {
+     "cand": [
+      "banks",
+      "none",
+      100,
+      25,
+      "two_stage",
+      "unclipped",
+      "classcond"
+     ],
+     "J": 0.4019779224075486,
+     "pu_recall": 0.46324323847498505,
+     "katk_f1": 0.6216287413791439,
+     "size_compact": 41519.0,
+     "size_native": 56845.5,
+     "cfg": {
+      "clauses": 100,
+      "T": 25,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "unclipped",
+     "rule": "classcond",
+     "best_J": 0.4019779224075486,
+     "n_candidates": 150,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.3633027181870697,
+     "pu_recall": 0.3271576006248743,
+     "katk_f1": 0.8852918089378067,
+     "size_compact": 15024.0,
+     "size_native": 26704.0,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.3633027181870697,
+     "n_candidates": 150,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      75,
+      "two_stage",
+      "clipped",
+      "classcond"
+     ],
+     "J": 0.25713127818365417,
+     "pu_recall": 0.20189767130687533,
+     "katk_f1": 0.9204116973695959,
+     "size_compact": 106721.0,
+     "size_native": 135432.5,
+     "cfg": {
+      "clauses": 300,
+      "T": 75,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "classcond",
+     "best_J": 0.25713127818365417,
+     "n_candidates": 150,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "banks",
+      "none",
+      300,
+      75,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.29587166877373916,
+     "pu_recall": 0.345879496304048,
+     "katk_f1": 0.4731952375449921,
+     "size_compact": 123156.0,
+     "size_native": 150712.75,
+     "cfg": {
+      "clauses": 300,
+      "T": 75,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.29587166877373916,
+     "n_candidates": 140,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.2436950066593374,
+     "pu_recall": 0.24005784141643535,
+     "katk_f1": 0.8236370020734466,
+     "size_compact": 46370.0,
+     "size_native": 65709.0,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.2436950066593374,
+     "n_candidates": 140,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "banks",
+      "none",
+      1000,
+      250,
+      "two_stage",
+      "zcal",
+      "classcond"
+     ],
+     "J": 0.42130373777584396,
+     "pu_recall": 0.4565353227728502,
+     "katk_f1": 0.7290596206322233,
+     "size_compact": 414609.6,
+     "size_native": 487265.4,
+     "cfg": {
+      "clauses": 1000,
+      "T": 250,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "zcal",
+     "rule": "classcond",
+     "best_J": 0.42130373777584396,
+     "n_candidates": 140,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "unrestricted": {
+    "Bot": {
+     "cand": [
+      "banks",
+      "none",
+      100,
+      25,
+      "two_stage",
+      "unclipped",
+      "classcond"
+     ],
+     "J": 0.4019779224075486,
+     "pu_recall": 0.46324323847498505,
+     "katk_f1": 0.6216287413791439,
+     "size_compact": 41519.0,
+     "size_native": 56845.5,
+     "cfg": {
+      "clauses": 100,
+      "T": 25,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "unclipped",
+     "rule": "classcond",
+     "best_J": 0.4019779224075486,
+     "n_candidates": 160,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.3633027181870697,
+     "pu_recall": 0.3271576006248743,
+     "katk_f1": 0.8852918089378067,
+     "size_compact": 15024.0,
+     "size_native": 26704.0,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.3633027181870697,
+     "n_candidates": 160,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      75,
+      "two_stage",
+      "clipped",
+      "classcond"
+     ],
+     "J": 0.25713127818365417,
+     "pu_recall": 0.20189767130687533,
+     "katk_f1": 0.9204116973695959,
+     "size_compact": 106721.0,
+     "size_native": 135432.5,
+     "cfg": {
+      "clauses": 300,
+      "T": 75,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "classcond",
+     "best_J": 0.25713127818365417,
+     "n_candidates": 160,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "banks",
+      "none",
+      300,
+      75,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.29587166877373916,
+     "pu_recall": 0.345879496304048,
+     "katk_f1": 0.4731952375449921,
+     "size_compact": 123156.0,
+     "size_native": 150712.75,
+     "cfg": {
+      "clauses": 300,
+      "T": 75,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.29587166877373916,
+     "n_candidates": 160,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "two_stage",
+      "clipped",
+      "margin"
+     ],
+     "J": 0.2436950066593374,
+     "pu_recall": 0.24005784141643535,
+     "katk_f1": 0.8236370020734466,
+     "size_compact": 46370.0,
+     "size_native": 65709.0,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "two_stage",
+     "mech": "clipped",
+     "rule": "margin",
+     "best_J": 0.2436950066593374,
+     "n_candidates": 160,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "banks",
+      "none",
+      3000,
+      750,
+      "two_stage",
+      "zcal",
+      "classcond"
+     ],
+     "J": 0.4852431080698917,
+     "pu_recall": 0.5454961594114142,
+     "katk_f1": 0.7518742737061129,
+     "size_compact": 1214336.0,
+     "size_native": 1416468.8,
+     "cfg": {
+      "clauses": 3000,
+      "T": 750,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "none",
+     "arch": "two_stage",
+     "mech": "zcal",
+     "rule": "classcond",
+     "best_J": 0.4852431080698917,
+     "n_candidates": 160,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   }
+  },
+  "RF": {
+   "128KB": {
+    "Bot": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      64,
+      "global"
+     ],
+     "J": 0.9938131725354331,
+     "pu_recall": 0.9964028776978417,
+     "katk_f1": 0.9912580655915962,
+     "size_compact": 13257.0,
+     "size_native": 85908.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9956902076958479,
+     "n_candidates": 48,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      512,
+      "margin"
+     ],
+     "J": 0.9037250348582281,
+     "pu_recall": 0.8682317209540089,
+     "katk_f1": 0.9849445275379447,
+     "size_compact": 14348.0,
+     "size_native": 86982.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 512,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "margin",
+     "best_J": 0.9037250348582281,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "rf",
+      "boolean",
+      100,
+      64,
+      "global"
+     ],
+     "J": 0.995744515487532,
+     "pu_recall": 0.9999636178418103,
+     "katk_f1": 0.9915608799025482,
+     "size_compact": 39519.0,
+     "size_native": 278769.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9957723394813914,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "rf",
+      "boolean",
+      100,
+      64,
+      "global"
+     ],
+     "J": 0.9847806587304543,
+     "pu_recall": 0.9787546526302338,
+     "katk_f1": 0.9915909655476363,
+     "size_compact": 31633.0,
+     "size_native": 217523.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.984783787269486,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "rf",
+      "continuous",
+      30,
+      0,
+      "global"
+     ],
+     "J": 0.9765661544883681,
+     "pu_recall": 0.9702480276553733,
+     "katk_f1": 0.9841961517735818,
+     "size_compact": 17621.0,
+     "size_native": 93031.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": null,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9765661544883681,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      64,
+      "global"
+     ],
+     "J": 0.9982705620440205,
+     "pu_recall": 0.9996874563439819,
+     "katk_f1": 0.9968645168556988,
+     "size_compact": 12681.6,
+     "size_native": 80572.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9982705620440205,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "256KB": {
+    "Bot": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      64,
+      "global"
+     ],
+     "J": 0.9938131725354331,
+     "pu_recall": 0.9964028776978417,
+     "katk_f1": 0.9912580655915962,
+     "size_compact": 13257.0,
+     "size_native": 85908.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9956902076958479,
+     "n_candidates": 48,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      512,
+      "margin"
+     ],
+     "J": 0.9037250348582281,
+     "pu_recall": 0.8682317209540089,
+     "katk_f1": 0.9849445275379447,
+     "size_compact": 14348.0,
+     "size_native": 86982.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 512,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "margin",
+     "best_J": 0.9037250348582281,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "rf",
+      "boolean",
+      100,
+      64,
+      "global"
+     ],
+     "J": 0.995744515487532,
+     "pu_recall": 0.9999636178418103,
+     "katk_f1": 0.9915608799025482,
+     "size_compact": 39519.0,
+     "size_native": 278769.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9957723394813914,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "rf",
+      "boolean",
+      100,
+      64,
+      "global"
+     ],
+     "J": 0.9847806587304543,
+     "pu_recall": 0.9787546526302338,
+     "katk_f1": 0.9915909655476363,
+     "size_compact": 31633.0,
+     "size_native": 217523.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.984783787269486,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "rf",
+      "continuous",
+      30,
+      0,
+      "global"
+     ],
+     "J": 0.9765661544883681,
+     "pu_recall": 0.9702480276553733,
+     "katk_f1": 0.9841961517735818,
+     "size_compact": 17621.0,
+     "size_native": 93031.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": null,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9765661544883681,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      64,
+      "global"
+     ],
+     "J": 0.9982705620440205,
+     "pu_recall": 0.9996874563439819,
+     "katk_f1": 0.9968645168556988,
+     "size_compact": 12681.6,
+     "size_native": 80572.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9982705620440205,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "512KB": {
+    "Bot": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      64,
+      "global"
+     ],
+     "J": 0.9938131725354331,
+     "pu_recall": 0.9964028776978417,
+     "katk_f1": 0.9912580655915962,
+     "size_compact": 13257.0,
+     "size_native": 85908.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9956902076958479,
+     "n_candidates": 48,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      512,
+      "margin"
+     ],
+     "J": 0.9037250348582281,
+     "pu_recall": 0.8682317209540089,
+     "katk_f1": 0.9849445275379447,
+     "size_compact": 14348.0,
+     "size_native": 86982.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 512,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "margin",
+     "best_J": 0.9037250348582281,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "rf",
+      "boolean",
+      100,
+      64,
+      "global"
+     ],
+     "J": 0.995744515487532,
+     "pu_recall": 0.9999636178418103,
+     "katk_f1": 0.9915608799025482,
+     "size_compact": 39519.0,
+     "size_native": 278769.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9957723394813914,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "rf",
+      "boolean",
+      100,
+      64,
+      "global"
+     ],
+     "J": 0.9847806587304543,
+     "pu_recall": 0.9787546526302338,
+     "katk_f1": 0.9915909655476363,
+     "size_compact": 31633.0,
+     "size_native": 217523.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.984783787269486,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "rf",
+      "continuous",
+      30,
+      0,
+      "global"
+     ],
+     "J": 0.9765661544883681,
+     "pu_recall": 0.9702480276553733,
+     "katk_f1": 0.9841961517735818,
+     "size_compact": 17621.0,
+     "size_native": 93031.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": null,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9765661544883681,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      64,
+      "global"
+     ],
+     "J": 0.9982705620440205,
+     "pu_recall": 0.9996874563439819,
+     "katk_f1": 0.9968645168556988,
+     "size_compact": 12681.6,
+     "size_native": 80572.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9982705620440205,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "1MB": {
+    "Bot": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      64,
+      "global"
+     ],
+     "J": 0.9938131725354331,
+     "pu_recall": 0.9964028776978417,
+     "katk_f1": 0.9912580655915962,
+     "size_compact": 13257.0,
+     "size_native": 85908.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9956902076958479,
+     "n_candidates": 48,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      512,
+      "margin"
+     ],
+     "J": 0.9037250348582281,
+     "pu_recall": 0.8682317209540089,
+     "katk_f1": 0.9849445275379447,
+     "size_compact": 14348.0,
+     "size_native": 86982.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 512,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "margin",
+     "best_J": 0.9037250348582281,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "rf",
+      "boolean",
+      100,
+      64,
+      "global"
+     ],
+     "J": 0.995744515487532,
+     "pu_recall": 0.9999636178418103,
+     "katk_f1": 0.9915608799025482,
+     "size_compact": 39519.0,
+     "size_native": 278769.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9957723394813914,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "rf",
+      "boolean",
+      100,
+      64,
+      "global"
+     ],
+     "J": 0.9847806587304543,
+     "pu_recall": 0.9787546526302338,
+     "katk_f1": 0.9915909655476363,
+     "size_compact": 31633.0,
+     "size_native": 217523.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.984783787269486,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "rf",
+      "continuous",
+      30,
+      0,
+      "global"
+     ],
+     "J": 0.9765661544883681,
+     "pu_recall": 0.9702480276553733,
+     "katk_f1": 0.9841961517735818,
+     "size_compact": 17621.0,
+     "size_native": 93031.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": null,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9765661544883681,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      64,
+      "global"
+     ],
+     "J": 0.9982705620440205,
+     "pu_recall": 0.9996874563439819,
+     "katk_f1": 0.9968645168556988,
+     "size_compact": 12681.6,
+     "size_native": 80572.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9982705620440205,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "unrestricted": {
+    "Bot": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      64,
+      "global"
+     ],
+     "J": 0.9938131725354331,
+     "pu_recall": 0.9964028776978417,
+     "katk_f1": 0.9912580655915962,
+     "size_compact": 13257.0,
+     "size_native": 85908.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9956902076958479,
+     "n_candidates": 48,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      512,
+      "margin"
+     ],
+     "J": 0.9037250348582281,
+     "pu_recall": 0.8682317209540089,
+     "katk_f1": 0.9849445275379447,
+     "size_compact": 14348.0,
+     "size_native": 86982.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 512,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "margin",
+     "best_J": 0.9037250348582281,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "rf",
+      "boolean",
+      100,
+      64,
+      "global"
+     ],
+     "J": 0.995744515487532,
+     "pu_recall": 0.9999636178418103,
+     "katk_f1": 0.9915608799025482,
+     "size_compact": 39519.0,
+     "size_native": 278769.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9957723394813914,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "rf",
+      "boolean",
+      100,
+      64,
+      "global"
+     ],
+     "J": 0.9847806587304543,
+     "pu_recall": 0.9787546526302338,
+     "katk_f1": 0.9915909655476363,
+     "size_compact": 31633.0,
+     "size_native": 217523.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.984783787269486,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "rf",
+      "continuous",
+      30,
+      0,
+      "global"
+     ],
+     "J": 0.9765661544883681,
+     "pu_recall": 0.9702480276553733,
+     "katk_f1": 0.9841961517735818,
+     "size_compact": 17621.0,
+     "size_native": 93031.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": null,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9765661544883681,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "rf",
+      "boolean",
+      30,
+      64,
+      "global"
+     ],
+     "J": 0.9982705620440205,
+     "pu_recall": 0.9996874563439819,
+     "katk_f1": 0.9968645168556988,
+     "size_compact": 12681.6,
+     "size_native": 80572.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_leaf_nodes": 64,
+      "max_features": 0.3,
+      "class_weight": "balanced"
+     },
+     "model": "rf",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9982705620440205,
+     "n_candidates": 48,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   }
+  },
+  "TM": {
+   "128KB": {
+    "Bot": {
+     "cand": [
+      "mc",
+      "none",
+      1000,
+      50,
+      "single_mc",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9209564368038383,
+     "pu_recall": 0.9674113009198423,
+     "katk_f1": 0.8801579060531364,
+     "size_compact": 69971.0,
+     "size_native": 90176.0,
+     "cfg": {
+      "clauses": 1000,
+      "T": 50,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "none",
+     "arch": "single_mc",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9209564368038383,
+     "n_candidates": 220,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "single_banks",
+      "clipped",
+      "classcond"
+     ],
+     "J": 0.9475127732324047,
+     "pu_recall": 0.9380555790836524,
+     "katk_f1": 0.9588636367744601,
+     "size_compact": 15024.0,
+     "size_native": 26704.0,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "clipped",
+     "rule": "classcond",
+     "best_J": 0.9475127732324047,
+     "n_candidates": 220,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "mc",
+      "smote",
+      1000,
+      50,
+      "single_mc",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9896112136238443,
+     "pu_recall": 0.9993127552623311,
+     "katk_f1": 0.9801704973501675,
+     "size_compact": 76746.0,
+     "size_native": 97492.5,
+     "cfg": {
+      "clauses": 1000,
+      "T": 50,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "smote",
+     "arch": "single_mc",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9896112136238443,
+     "n_candidates": 220,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "single_banks",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9714138082800217,
+     "pu_recall": 0.9636277625509699,
+     "katk_f1": 0.9813730048404171,
+     "size_compact": 48679.0,
+     "size_native": 68272.75,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9714138082800217,
+     "n_candidates": 220,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "single_banks",
+      "unclipped",
+      "classcond"
+     ],
+     "J": 0.9693260197873337,
+     "pu_recall": 0.9643563972312078,
+     "katk_f1": 0.9749557398505622,
+     "size_compact": 46370.0,
+     "size_native": 65709.0,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "unclipped",
+     "rule": "classcond",
+     "best_J": 0.9693260197873337,
+     "n_candidates": 220,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "mc",
+      "none",
+      300,
+      15,
+      "single_mc",
+      "unclipped",
+      "global"
+     ],
+     "J": 0.7635034633488808,
+     "pu_recall": 0.7468702693189854,
+     "katk_f1": 0.9773367243003731,
+     "size_compact": 21716.8,
+     "size_native": 29799.2,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "none",
+     "arch": "single_mc",
+     "mech": "unclipped",
+     "rule": "global",
+     "best_J": 0.7635034633488808,
+     "n_candidates": 220,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "256KB": {
+    "Bot": {
+     "cand": [
+      "mc",
+      "none",
+      1000,
+      50,
+      "single_mc",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9209564368038383,
+     "pu_recall": 0.9674113009198423,
+     "katk_f1": 0.8801579060531364,
+     "size_compact": 69971.0,
+     "size_native": 90176.0,
+     "cfg": {
+      "clauses": 1000,
+      "T": 50,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "none",
+     "arch": "single_mc",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9209564368038383,
+     "n_candidates": 280,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "single_banks",
+      "clipped",
+      "classcond"
+     ],
+     "J": 0.9475127732324047,
+     "pu_recall": 0.9380555790836524,
+     "katk_f1": 0.9588636367744601,
+     "size_compact": 15024.0,
+     "size_native": 26704.0,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "clipped",
+     "rule": "classcond",
+     "best_J": 0.9475127732324047,
+     "n_candidates": 280,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "mc",
+      "smote",
+      1000,
+      50,
+      "single_mc",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9896112136238443,
+     "pu_recall": 0.9993127552623311,
+     "katk_f1": 0.9801704973501675,
+     "size_compact": 76746.0,
+     "size_native": 97492.5,
+     "cfg": {
+      "clauses": 1000,
+      "T": 50,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "smote",
+     "arch": "single_mc",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9896112136238443,
+     "n_candidates": 280,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "single_banks",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9714138082800217,
+     "pu_recall": 0.9636277625509699,
+     "katk_f1": 0.9813730048404171,
+     "size_compact": 48679.0,
+     "size_native": 68272.75,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9714138082800217,
+     "n_candidates": 280,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "single_banks",
+      "unclipped",
+      "classcond"
+     ],
+     "J": 0.9693260197873337,
+     "pu_recall": 0.9643563972312078,
+     "katk_f1": 0.9749557398505622,
+     "size_compact": 46370.0,
+     "size_native": 65709.0,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "unclipped",
+     "rule": "classcond",
+     "best_J": 0.9693260197873337,
+     "n_candidates": 280,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "mc",
+      "none",
+      300,
+      15,
+      "single_mc",
+      "unclipped",
+      "global"
+     ],
+     "J": 0.7635034633488808,
+     "pu_recall": 0.7468702693189854,
+     "katk_f1": 0.9773367243003731,
+     "size_compact": 21716.8,
+     "size_native": 29799.2,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "none",
+     "arch": "single_mc",
+     "mech": "unclipped",
+     "rule": "global",
+     "best_J": 0.7635034633488808,
+     "n_candidates": 280,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "512KB": {
+    "Bot": {
+     "cand": [
+      "mc",
+      "none",
+      1000,
+      50,
+      "single_mc",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9209564368038383,
+     "pu_recall": 0.9674113009198423,
+     "katk_f1": 0.8801579060531364,
+     "size_compact": 69971.0,
+     "size_native": 90176.0,
+     "cfg": {
+      "clauses": 1000,
+      "T": 50,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "none",
+     "arch": "single_mc",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9209564368038383,
+     "n_candidates": 360,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "single_banks",
+      "clipped",
+      "classcond"
+     ],
+     "J": 0.9475127732324047,
+     "pu_recall": 0.9380555790836524,
+     "katk_f1": 0.9588636367744601,
+     "size_compact": 15024.0,
+     "size_native": 26704.0,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "clipped",
+     "rule": "classcond",
+     "best_J": 0.9475127732324047,
+     "n_candidates": 360,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "mc",
+      "smote",
+      1000,
+      50,
+      "single_mc",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9896112136238443,
+     "pu_recall": 0.9993127552623311,
+     "katk_f1": 0.9801704973501675,
+     "size_compact": 76746.0,
+     "size_native": 97492.5,
+     "cfg": {
+      "clauses": 1000,
+      "T": 50,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "smote",
+     "arch": "single_mc",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9896112136238443,
+     "n_candidates": 360,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "single_banks",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9714138082800217,
+     "pu_recall": 0.9636277625509699,
+     "katk_f1": 0.9813730048404171,
+     "size_compact": 48679.0,
+     "size_native": 68272.75,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.973196069682666,
+     "n_candidates": 360,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "banks",
+      "smote",
+      3000,
+      150,
+      "single_banks",
+      "unclipped",
+      "classcond"
+     ],
+     "J": 0.979261294199283,
+     "pu_recall": 0.980260756830529,
+     "katk_f1": 0.9787436186384411,
+     "size_compact": 459512.0,
+     "size_native": 577721.75,
+     "cfg": {
+      "clauses": 3000,
+      "T": 150,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "unclipped",
+     "rule": "classcond",
+     "best_J": 0.979261294199283,
+     "n_candidates": 360,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "mc",
+      "none",
+      300,
+      15,
+      "single_mc",
+      "unclipped",
+      "global"
+     ],
+     "J": 0.7635034633488808,
+     "pu_recall": 0.7468702693189854,
+     "katk_f1": 0.9773367243003731,
+     "size_compact": 21716.8,
+     "size_native": 29799.2,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "none",
+     "arch": "single_mc",
+     "mech": "unclipped",
+     "rule": "global",
+     "best_J": 0.7635034633488808,
+     "n_candidates": 360,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "1MB": {
+    "Bot": {
+     "cand": [
+      "mc",
+      "none",
+      1000,
+      50,
+      "single_mc",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9209564368038383,
+     "pu_recall": 0.9674113009198423,
+     "katk_f1": 0.8801579060531364,
+     "size_compact": 69971.0,
+     "size_native": 90176.0,
+     "cfg": {
+      "clauses": 1000,
+      "T": 50,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "none",
+     "arch": "single_mc",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9209564368038383,
+     "n_candidates": 380,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "single_banks",
+      "clipped",
+      "classcond"
+     ],
+     "J": 0.9475127732324047,
+     "pu_recall": 0.9380555790836524,
+     "katk_f1": 0.9588636367744601,
+     "size_compact": 15024.0,
+     "size_native": 26704.0,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "clipped",
+     "rule": "classcond",
+     "best_J": 0.9475127732324047,
+     "n_candidates": 380,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "mc",
+      "smote",
+      1000,
+      50,
+      "single_mc",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9896112136238443,
+     "pu_recall": 0.9993127552623311,
+     "katk_f1": 0.9801704973501675,
+     "size_compact": 76746.0,
+     "size_native": 97492.5,
+     "cfg": {
+      "clauses": 1000,
+      "T": 50,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "smote",
+     "arch": "single_mc",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9896112136238443,
+     "n_candidates": 380,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "single_banks",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9714138082800217,
+     "pu_recall": 0.9636277625509699,
+     "katk_f1": 0.9813730048404171,
+     "size_compact": 48679.0,
+     "size_native": 68272.75,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.973196069682666,
+     "n_candidates": 360,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "banks",
+      "smote",
+      3000,
+      150,
+      "single_banks",
+      "unclipped",
+      "classcond"
+     ],
+     "J": 0.979261294199283,
+     "pu_recall": 0.980260756830529,
+     "katk_f1": 0.9787436186384411,
+     "size_compact": 459512.0,
+     "size_native": 577721.75,
+     "cfg": {
+      "clauses": 3000,
+      "T": 150,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "unclipped",
+     "rule": "classcond",
+     "best_J": 0.979261294199283,
+     "n_candidates": 360,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "mc",
+      "none",
+      300,
+      15,
+      "single_mc",
+      "unclipped",
+      "global"
+     ],
+     "J": 0.7635034633488808,
+     "pu_recall": 0.7468702693189854,
+     "katk_f1": 0.9773367243003731,
+     "size_compact": 21716.8,
+     "size_native": 29799.2,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "none",
+     "arch": "single_mc",
+     "mech": "unclipped",
+     "rule": "global",
+     "best_J": 0.7635034633488808,
+     "n_candidates": 360,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "unrestricted": {
+    "Bot": {
+     "cand": [
+      "mc",
+      "none",
+      1000,
+      50,
+      "single_mc",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9209564368038383,
+     "pu_recall": 0.9674113009198423,
+     "katk_f1": 0.8801579060531364,
+     "size_compact": 69971.0,
+     "size_native": 90176.0,
+     "cfg": {
+      "clauses": 1000,
+      "T": 50,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "none",
+     "arch": "single_mc",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9209564368038383,
+     "n_candidates": 400,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "banks",
+      "smote",
+      100,
+      5,
+      "single_banks",
+      "clipped",
+      "classcond"
+     ],
+     "J": 0.9475127732324047,
+     "pu_recall": 0.9380555790836524,
+     "katk_f1": 0.9588636367744601,
+     "size_compact": 15024.0,
+     "size_native": 26704.0,
+     "cfg": {
+      "clauses": 100,
+      "T": 5,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "clipped",
+     "rule": "classcond",
+     "best_J": 0.9475127732324047,
+     "n_candidates": 400,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "mc",
+      "smote",
+      1000,
+      50,
+      "single_mc",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9896112136238443,
+     "pu_recall": 0.9993127552623311,
+     "katk_f1": 0.9801704973501675,
+     "size_compact": 76746.0,
+     "size_native": 97492.5,
+     "cfg": {
+      "clauses": 1000,
+      "T": 50,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "smote",
+     "arch": "single_mc",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.9896112136238443,
+     "n_candidates": 400,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "banks",
+      "smote",
+      300,
+      15,
+      "single_banks",
+      "clipped",
+      "global"
+     ],
+     "J": 0.9714138082800217,
+     "pu_recall": 0.9636277625509699,
+     "katk_f1": 0.9813730048404171,
+     "size_compact": 48679.0,
+     "size_native": 68272.75,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "clipped",
+     "rule": "global",
+     "best_J": 0.973196069682666,
+     "n_candidates": 400,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "banks",
+      "smote",
+      3000,
+      150,
+      "single_banks",
+      "unclipped",
+      "classcond"
+     ],
+     "J": 0.979261294199283,
+     "pu_recall": 0.980260756830529,
+     "katk_f1": 0.9787436186384411,
+     "size_compact": 459512.0,
+     "size_native": 577721.75,
+     "cfg": {
+      "clauses": 3000,
+      "T": 150,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "banks",
+     "resampling": "smote",
+     "arch": "single_banks",
+     "mech": "unclipped",
+     "rule": "classcond",
+     "best_J": 0.979261294199283,
+     "n_candidates": 400,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "mc",
+      "none",
+      300,
+      15,
+      "single_mc",
+      "unclipped",
+      "global"
+     ],
+     "J": 0.7635034633488808,
+     "pu_recall": 0.7468702693189854,
+     "katk_f1": 0.9773367243003731,
+     "size_compact": 21716.8,
+     "size_native": 29799.2,
+     "cfg": {
+      "clauses": 300,
+      "T": 15,
+      "s": 5.0,
+      "epochs": 1
+     },
+     "family": "mc",
+     "resampling": "none",
+     "arch": "single_mc",
+     "mech": "unclipped",
+     "rule": "global",
+     "best_J": 0.7635034633488808,
+     "n_candidates": 400,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   }
+  },
+  "XGBoost": {
+   "128KB": {
+    "Bot": {
+     "cand": [
+      "xgb",
+      "continuous",
+      10,
+      6,
+      "global"
+     ],
+     "J": 0.9948779951563027,
+     "pu_recall": 0.9983912673397628,
+     "katk_f1": 0.9913962638420268,
+     "size_compact": 5634.0,
+     "size_native": 19968.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9948779951563027,
+     "n_candidates": 24,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      3,
+      "margin"
+     ],
+     "J": 0.9668651545414664,
+     "pu_recall": 0.9596644834556421,
+     "katk_f1": 0.9766587428313651,
+     "size_compact": 3123.0,
+     "size_native": 11936.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "margin",
+     "best_J": 0.9668651545414664,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "xgb",
+      "boolean",
+      30,
+      6,
+      "global"
+     ],
+     "J": 0.9952866545539744,
+     "pu_recall": 0.9999636178418103,
+     "katk_f1": 0.9906536006758965,
+     "size_compact": 13756.0,
+     "size_native": 49076.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9955979214072378,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      6,
+      "global"
+     ],
+     "J": 0.9941858635578882,
+     "pu_recall": 1.0,
+     "katk_f1": 0.9884656617244414,
+     "size_compact": 4876.0,
+     "size_native": 17420.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9971692983565437,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "xgb",
+      "continuous",
+      100,
+      3,
+      "global"
+     ],
+     "J": 0.9919697485797043,
+     "pu_recall": 0.9970726848588931,
+     "katk_f1": 0.9869495322322672,
+     "size_compact": 18086.0,
+     "size_native": 66059.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9950115544301542,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      3,
+      "global"
+     ],
+     "J": 0.9922971788379842,
+     "pu_recall": 0.996546451923464,
+     "katk_f1": 0.9881133728717257,
+     "size_compact": 3059.2,
+     "size_native": 11715.2,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9968675225117014,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "256KB": {
+    "Bot": {
+     "cand": [
+      "xgb",
+      "continuous",
+      10,
+      6,
+      "global"
+     ],
+     "J": 0.9948779951563027,
+     "pu_recall": 0.9983912673397628,
+     "katk_f1": 0.9913962638420268,
+     "size_compact": 5634.0,
+     "size_native": 19968.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9948779951563027,
+     "n_candidates": 24,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      3,
+      "margin"
+     ],
+     "J": 0.9668651545414664,
+     "pu_recall": 0.9596644834556421,
+     "katk_f1": 0.9766587428313651,
+     "size_compact": 3123.0,
+     "size_native": 11936.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "margin",
+     "best_J": 0.9668651545414664,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "xgb",
+      "boolean",
+      30,
+      6,
+      "global"
+     ],
+     "J": 0.9952866545539744,
+     "pu_recall": 0.9999636178418103,
+     "katk_f1": 0.9906536006758965,
+     "size_compact": 13756.0,
+     "size_native": 49076.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9955979214072378,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      6,
+      "global"
+     ],
+     "J": 0.9941858635578882,
+     "pu_recall": 1.0,
+     "katk_f1": 0.9884656617244414,
+     "size_compact": 4876.0,
+     "size_native": 17420.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9971692983565437,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "xgb",
+      "continuous",
+      100,
+      3,
+      "global"
+     ],
+     "J": 0.9919697485797043,
+     "pu_recall": 0.9970726848588931,
+     "katk_f1": 0.9869495322322672,
+     "size_compact": 18086.0,
+     "size_native": 66059.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9950115544301542,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      3,
+      "global"
+     ],
+     "J": 0.9922971788379842,
+     "pu_recall": 0.996546451923464,
+     "katk_f1": 0.9881133728717257,
+     "size_compact": 3059.2,
+     "size_native": 11715.2,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9968675225117014,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "512KB": {
+    "Bot": {
+     "cand": [
+      "xgb",
+      "continuous",
+      10,
+      6,
+      "global"
+     ],
+     "J": 0.9948779951563027,
+     "pu_recall": 0.9983912673397628,
+     "katk_f1": 0.9913962638420268,
+     "size_compact": 5634.0,
+     "size_native": 19968.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9948779951563027,
+     "n_candidates": 24,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      3,
+      "margin"
+     ],
+     "J": 0.9668651545414664,
+     "pu_recall": 0.9596644834556421,
+     "katk_f1": 0.9766587428313651,
+     "size_compact": 3123.0,
+     "size_native": 11936.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "margin",
+     "best_J": 0.9668651545414664,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "xgb",
+      "boolean",
+      30,
+      6,
+      "global"
+     ],
+     "J": 0.9952866545539744,
+     "pu_recall": 0.9999636178418103,
+     "katk_f1": 0.9906536006758965,
+     "size_compact": 13756.0,
+     "size_native": 49076.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9955979214072378,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      6,
+      "global"
+     ],
+     "J": 0.9941858635578882,
+     "pu_recall": 1.0,
+     "katk_f1": 0.9884656617244414,
+     "size_compact": 4876.0,
+     "size_native": 17420.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9971692983565437,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "xgb",
+      "continuous",
+      100,
+      3,
+      "global"
+     ],
+     "J": 0.9919697485797043,
+     "pu_recall": 0.9970726848588931,
+     "katk_f1": 0.9869495322322672,
+     "size_compact": 18086.0,
+     "size_native": 66059.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9950115544301542,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      3,
+      "global"
+     ],
+     "J": 0.9922971788379842,
+     "pu_recall": 0.996546451923464,
+     "katk_f1": 0.9881133728717257,
+     "size_compact": 3059.2,
+     "size_native": 11715.2,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9968675225117014,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "1MB": {
+    "Bot": {
+     "cand": [
+      "xgb",
+      "continuous",
+      10,
+      6,
+      "global"
+     ],
+     "J": 0.9948779951563027,
+     "pu_recall": 0.9983912673397628,
+     "katk_f1": 0.9913962638420268,
+     "size_compact": 5634.0,
+     "size_native": 19968.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9948779951563027,
+     "n_candidates": 24,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      3,
+      "margin"
+     ],
+     "J": 0.9668651545414664,
+     "pu_recall": 0.9596644834556421,
+     "katk_f1": 0.9766587428313651,
+     "size_compact": 3123.0,
+     "size_native": 11936.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "margin",
+     "best_J": 0.9668651545414664,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "xgb",
+      "boolean",
+      30,
+      6,
+      "global"
+     ],
+     "J": 0.9952866545539744,
+     "pu_recall": 0.9999636178418103,
+     "katk_f1": 0.9906536006758965,
+     "size_compact": 13756.0,
+     "size_native": 49076.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9955979214072378,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      6,
+      "global"
+     ],
+     "J": 0.9941858635578882,
+     "pu_recall": 1.0,
+     "katk_f1": 0.9884656617244414,
+     "size_compact": 4876.0,
+     "size_native": 17420.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9971692983565437,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "xgb",
+      "continuous",
+      100,
+      3,
+      "global"
+     ],
+     "J": 0.9919697485797043,
+     "pu_recall": 0.9970726848588931,
+     "katk_f1": 0.9869495322322672,
+     "size_compact": 18086.0,
+     "size_native": 66059.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9950115544301542,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      3,
+      "global"
+     ],
+     "J": 0.9922971788379842,
+     "pu_recall": 0.996546451923464,
+     "katk_f1": 0.9881133728717257,
+     "size_compact": 3059.2,
+     "size_native": 11715.2,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9968675225117014,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   },
+   "unrestricted": {
+    "Bot": {
+     "cand": [
+      "xgb",
+      "continuous",
+      10,
+      6,
+      "global"
+     ],
+     "J": 0.9948779951563027,
+     "pu_recall": 0.9983912673397628,
+     "katk_f1": 0.9913962638420268,
+     "size_compact": 5634.0,
+     "size_native": 19968.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9948779951563027,
+     "n_candidates": 24,
+     "inner": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "BruteForce": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      3,
+      "margin"
+     ],
+     "J": 0.9668651545414664,
+     "pu_recall": 0.9596644834556421,
+     "katk_f1": 0.9766587428313651,
+     "size_compact": 3123.0,
+     "size_native": 11936.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "margin",
+     "best_J": 0.9668651545414664,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DDoS": {
+     "cand": [
+      "xgb",
+      "boolean",
+      30,
+      6,
+      "global"
+     ],
+     "J": 0.9952866545539744,
+     "pu_recall": 0.9999636178418103,
+     "katk_f1": 0.9906536006758965,
+     "size_compact": 13756.0,
+     "size_native": 49076.0,
+     "cfg": {
+      "n_estimators": 30,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9955979214072378,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan"
+     ]
+    },
+    "DoS": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      6,
+      "global"
+     ],
+     "J": 0.9941858635578882,
+     "pu_recall": 1.0,
+     "katk_f1": 0.9884656617244414,
+     "size_compact": 4876.0,
+     "size_native": 17420.0,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9971692983565437,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan"
+     ]
+    },
+    "PortScan": {
+     "cand": [
+      "xgb",
+      "continuous",
+      100,
+      3,
+      "global"
+     ],
+     "J": 0.9919697485797043,
+     "pu_recall": 0.9970726848588931,
+     "katk_f1": 0.9869495322322672,
+     "size_compact": 18086.0,
+     "size_native": 66059.0,
+     "cfg": {
+      "n_estimators": 100,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "continuous",
+     "rule": "global",
+     "best_J": 0.9950115544301542,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS"
+     ]
+    },
+    "WebAttack": {
+     "cand": [
+      "xgb",
+      "boolean",
+      10,
+      3,
+      "global"
+     ],
+     "J": 0.9922971788379842,
+     "pu_recall": 0.996546451923464,
+     "katk_f1": 0.9881133728717257,
+     "size_compact": 3059.2,
+     "size_native": 11715.2,
+     "cfg": {
+      "n_estimators": 10,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8
+     },
+     "model": "xgb",
+     "repr": "boolean",
+     "rule": "global",
+     "best_J": 0.9968675225117014,
+     "n_candidates": 24,
+     "inner": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ]
+    }
+   }
+  }
+ },
+ "n_pairs": 15
+}

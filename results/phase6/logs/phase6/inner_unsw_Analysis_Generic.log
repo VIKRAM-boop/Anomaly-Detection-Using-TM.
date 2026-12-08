@@ -1,0 +1,8 @@
+  medium: 1.6s
+  medium: 0.8s
+  medium: 0.8s
+unsw {Analysis,Generic}: fit (1694669, 425) val (63601, 425) pu [33325, 340] prep 20s
+  TM trained in 282s
+  TM scored in 289s
+  trees in 555s
+  done in 1146s -> /Users/vikram/tm_scratch/phase6/unsw/pair_analysis__generic

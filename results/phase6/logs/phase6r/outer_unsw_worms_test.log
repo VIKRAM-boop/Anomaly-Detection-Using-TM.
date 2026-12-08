@@ -1,0 +1,23 @@
+Worms: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 1076s
+
+system    budget          unk.rec   prec  atkF1  NormFA  AUROC pipe KB max  notes
+OpenSATM  128KB             50.4%   0.1%  0.376   4.81%  0.850          60  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+OpenSATM  256KB             50.4%   0.1%  0.376   4.81%  0.850          60  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+OpenSATM  512KB             50.4%   0.1%  0.376   4.81%  0.850          60  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+OpenSATM  1MB               50.4%   0.1%  0.376   4.81%  0.850          60  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+OpenSATM  unrestricted      50.4%   0.1%  0.376   4.81%  0.850          60  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+RF        128KB             77.7%   0.2%  0.465   2.99%  0.964         125  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+RF        256KB             77.7%   0.2%  0.465   2.99%  0.964         125  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+RF        512KB             60.0%   0.1%  0.448   2.78%  0.959         495  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+RF        1MB               55.8%   0.1%  0.425   2.57%  0.873         990  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+RF        unrestricted      55.8%   0.1%  0.425   2.57%  0.873         990  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+TM        128KB             64.2%   0.1%  0.358   2.97%  0.963          15  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+TM        256KB             64.2%   0.1%  0.358   2.97%  0.963          15  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+TM        512KB             64.2%   0.1%  0.358   2.97%  0.963          15  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+TM        1MB               64.2%   0.1%  0.358   2.97%  0.963          15  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+TM        unrestricted      64.2%   0.1%  0.358   2.97%  0.963          15  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+XGBoost   128KB             94.2%   0.2%  0.442   2.81%  0.967          45  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+XGBoost   256KB             94.2%   0.2%  0.442   2.81%  0.967          45  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+XGBoost   512KB             94.2%   0.2%  0.442   2.81%  0.967          45  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+XGBoost   1MB               94.2%   0.2%  0.442   2.81%  0.967          45  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']
+XGBoost   unrestricted      94.2%   0.2%  0.442   2.81%  0.967          45  INFEASIBLE folds: ['Analysis', 'Backdoor', 'DoS', 'Exploits', 'Fuzzers', 'Generic', 'Reconnaissance', 'Shellcode']

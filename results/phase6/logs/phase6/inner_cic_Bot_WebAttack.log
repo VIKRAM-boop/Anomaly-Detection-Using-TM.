@@ -1,0 +1,8 @@
+  medium: 9.3s
+  medium: 8.3s
+  medium: 8.3s
+cic {Bot,WebAttack}: fit (1505300, 443) val (84641, 443) pu [16, 59] prep 43s
+  TM trained in 147s
+  TM scored in 197s
+  trees in 339s
+  done in 726s -> /Users/vikram/tm_scratch/phase6/cic/pair_bot__webattack

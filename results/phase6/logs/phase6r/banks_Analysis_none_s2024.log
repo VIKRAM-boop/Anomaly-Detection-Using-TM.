@@ -1,0 +1,6 @@
+held out Analysis | scale medium | seed 2024 | config {'clauses': 1000, 'T': 50, 's': 5.0, 'epochs': 1} (/Users/vikram/tm_scratch/data_v2/tuned/open_analysis.json)
+fit (140856, 425) val (203026, 425) test (508048, 425)
+trained 9 banks in 32s (fast scorer verified against tmu)
+scored val + test in 135s
+validation known-class macro F1: 0.4846
+saved to /Users/vikram/tm_scratch/data_v2/banks_medium_analysis_none_s2024

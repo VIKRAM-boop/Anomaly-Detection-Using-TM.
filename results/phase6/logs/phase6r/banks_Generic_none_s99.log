@@ -1,0 +1,6 @@
+held out Generic | scale medium | seed 99 | config {'clauses': 1000, 'T': 50, 's': 5.0, 'epochs': 1} (/Users/vikram/tm_scratch/data_v2/tuned/open_generic.json)
+fit (101210, 425) val (188502, 425) test (508048, 425)
+trained 9 banks in 31s (fast scorer verified against tmu)
+scored val + test in 131s
+validation known-class macro F1: 0.3805
+saved to /Users/vikram/tm_scratch/data_v2/banks_medium_generic_none_s99

@@ -1,0 +1,8 @@
+  medium: 8.8s
+  medium: 8.0s
+  medium: 8.0s
+cic {Bot,BruteForce}: fit (1500430, 443) val (84101, 443) pu [556, 59] prep 41s
+  TM trained in 126s
+  TM scored in 207s
+  trees in 312s
+  done in 686s -> /Users/vikram/tm_scratch/phase6/cic/pair_bot__bruteforce

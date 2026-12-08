@@ -1,0 +1,40 @@
+  medium: 15.8s
+  medium: 12.9s
+Bot: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 426s
+  medium: 15.3s
+  medium: 13.0s
+BruteForce: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 327s
+  medium: 14.8s
+  medium: 12.4s
+DDoS: 20 system/budget picks, 1 needed a fallback, 0 infeasible, 718s
+  medium: 13.8s
+  medium: 11.3s
+DoS: 20 system/budget picks, 1 needed a fallback, 0 infeasible, 629s
+  medium: 7.1s
+  medium: 4.8s
+PortScan: 20 system/budget picks, 1 needed a fallback, 0 infeasible, 1621s
+  medium: 15.5s
+  medium: 12.9s
+WebAttack: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 2019s
+
+system    budget          unk.rec   prec  atkF1  NormFA  AUROC pipe KB max  notes
+OpenSATM  128KB              9.8%  11.2%  0.615   1.31%  0.294          57   fallbacks: ['DDoS', 'DoS']
+OpenSATM  256KB              1.6%   4.2%  0.628   1.34%  0.277         156  
+OpenSATM  512KB              3.5%   4.3%  0.595   1.80%  0.392         510  
+OpenSATM  1MB                3.5%   4.3%  0.595   1.80%  0.392         510  
+OpenSATM  unrestricted       4.9%   4.3%  0.591   1.87%  0.380        1524  
+RF        128KB             87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        256KB             87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        512KB             87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        1MB               87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        unrestricted      87.6%  29.2%  0.728   2.21%  0.951          45  
+TM        128KB             60.3%  22.1%  0.777   2.97%  0.806          94  
+TM        256KB             60.3%  22.1%  0.777   2.97%  0.806          94  
+TM        512KB             60.3%  22.1%  0.777   2.97%  0.806          94   fallbacks: ['PortScan']
+TM        1MB               60.3%  22.1%  0.777   2.94%  0.807         564  
+TM        unrestricted      60.3%  22.1%  0.777   2.94%  0.807         564  
+XGBoost   128KB             57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   256KB             57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   512KB             57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   1MB               57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   unrestricted      57.0%  25.4%  0.810   3.87%  0.894          21  

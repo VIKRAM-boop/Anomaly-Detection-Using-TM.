@@ -1,0 +1,8 @@
+  medium: 1.5s
+  medium: 0.8s
+  medium: 0.8s
+unsw {Generic,Worms}: fit (1696351, 425) val (63913, 425) pu [21, 33324] prep 19s
+  TM trained in 291s
+  TM scored in 288s
+  trees in 581s
+  done in 1180s -> /Users/vikram/tm_scratch/phase6/unsw/pair_generic__worms

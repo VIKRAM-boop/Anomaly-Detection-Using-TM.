@@ -1,0 +1,8 @@
+  medium: 1.7s
+  medium: 0.9s
+  medium: 1.0s
+unsw {Backdoor,Fuzzers}: fit (1811550, 425) val (93397, 425) pu [2188, 311] prep 20s
+  TM trained in 255s
+  TM scored in 340s
+  trees in 554s
+  done in 1170s -> /Users/vikram/tm_scratch/phase6/unsw/pair_backdoor__fuzzers

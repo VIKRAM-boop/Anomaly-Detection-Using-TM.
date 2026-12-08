@@ -1,0 +1,831 @@
+{
+ "per_class": {
+  "Bot": {
+   "rows": 738,
+   "first": "2017-07-07 14:34:13",
+   "last": "2017-07-07 16:20:40",
+   "days": {
+    "Friday": 738
+   }
+  },
+  "BruteForce": {
+   "rows": 6953,
+   "first": "2017-07-04 14:17:52",
+   "last": "2017-07-04 21:04:15",
+   "days": {
+    "Tuesday": 6953
+   }
+  },
+  "DDoS": {
+   "rows": 95123,
+   "first": "2017-07-07 20:56:31",
+   "last": "2017-07-07 21:16:10",
+   "days": {
+    "Friday": 95123
+   }
+  },
+  "DoS": {
+   "rows": 171779,
+   "first": "2017-07-05 14:48:46",
+   "last": "2017-07-05 16:19:49",
+   "days": {
+    "Wednesday": 171779
+   }
+  },
+  "Normal": {
+   "rows": 1657693,
+   "first": "2017-07-03 13:55:58",
+   "last": "2017-07-07 22:02:40",
+   "days": {
+    "Monday": 371749,
+    "Thursday": 360264,
+    "Wednesday": 319216,
+    "Tuesday": 315031,
+    "Friday": 291433
+   }
+  },
+  "PortScan": {
+   "rows": 159151,
+   "first": "2017-07-07 17:37:57",
+   "last": "2017-07-07 20:23:53",
+   "days": {
+    "Friday": 159151
+   }
+  },
+  "WebAttack": {
+   "rows": 190,
+   "first": "2017-07-06 14:15:54",
+   "last": "2017-07-06 15:42:50",
+   "days": {
+    "Thursday": 190
+   }
+  }
+ },
+ "candidates": {
+  "global time quantiles 72/8/20": {
+   "fit_end": "2017-07-06 20:57:15",
+   "val_end": "2017-07-07 16:50:47",
+   "counts": {
+    "Bot": {
+     "fit": 0,
+     "val": 738,
+     "test": 0
+    },
+    "BruteForce": {
+     "fit": 6953,
+     "val": 0,
+     "test": 0
+    },
+    "DDoS": {
+     "fit": 0,
+     "val": 0,
+     "test": 95123
+    },
+    "DoS": {
+     "fit": 171779,
+     "val": 0,
+     "test": 0
+    },
+    "Normal": {
+     "fit": 1327021,
+     "val": 166615,
+     "test": 164057
+    },
+    "PortScan": {
+     "fit": 0,
+     "val": 0,
+     "test": 159151
+    },
+    "WebAttack": {
+     "fit": 190,
+     "val": 0,
+     "test": 0
+    }
+   },
+   "folds": {
+    "Bot": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "DDoS",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [],
+     "feasible": false
+    },
+    "BruteForce": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "Bot"
+     ],
+     "feasible": false
+    },
+    "DDoS": {
+     "unknown_test_rows": 95123,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "Bot"
+     ],
+     "feasible": false
+    },
+    "DoS": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "Bot"
+     ],
+     "feasible": false
+    },
+    "PortScan": {
+     "unknown_test_rows": 159151,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "DDoS"
+     ],
+     "known_in_test": [
+      "DDoS"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "Bot"
+     ],
+     "feasible": false
+    },
+    "WebAttack": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "Bot"
+     ],
+     "feasible": false
+    }
+   },
+   "n_feasible_folds": 0
+  },
+  "fit Mon | val first 30% Tue | test rest": {
+   "fit_end": "2017-07-04 13:53:44",
+   "val_end": "2017-07-04 15:38:51",
+   "counts": {
+    "Bot": {
+     "fit": 0,
+     "val": 0,
+     "test": 738
+    },
+    "BruteForce": {
+     "fit": 0,
+     "val": 3973,
+     "test": 2980
+    },
+    "DDoS": {
+     "fit": 0,
+     "val": 0,
+     "test": 95123
+    },
+    "DoS": {
+     "fit": 0,
+     "val": 0,
+     "test": 171779
+    },
+    "Normal": {
+     "fit": 371749,
+     "val": 92620,
+     "test": 1193324
+    },
+    "PortScan": {
+     "fit": 0,
+     "val": 0,
+     "test": 159151
+    },
+    "WebAttack": {
+     "fit": 0,
+     "val": 0,
+     "test": 190
+    }
+   },
+   "folds": {
+    "Bot": {
+     "unknown_test_rows": 738,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "BruteForce"
+     ],
+     "feasible": false
+    },
+    "BruteForce": {
+     "unknown_test_rows": 2980,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "pseudo_unknown_candidates_in_val": [],
+     "feasible": false
+    },
+    "DDoS": {
+     "unknown_test_rows": 95123,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "BruteForce",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "BruteForce"
+     ],
+     "feasible": false
+    },
+    "DoS": {
+     "unknown_test_rows": 171779,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "BruteForce"
+     ],
+     "feasible": false
+    },
+    "PortScan": {
+     "unknown_test_rows": 159151,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "WebAttack"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "BruteForce"
+     ],
+     "feasible": false
+    },
+    "WebAttack": {
+     "unknown_test_rows": 190,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "BruteForce"
+     ],
+     "feasible": false
+    }
+   },
+   "n_feasible_folds": 0
+  },
+  "fit Mon-Tue | val first 30% Wed | test rest": {
+   "fit_end": "2017-07-05 13:42:42",
+   "val_end": "2017-07-05 15:48:57",
+   "counts": {
+    "Bot": {
+     "fit": 0,
+     "val": 0,
+     "test": 738
+    },
+    "BruteForce": {
+     "fit": 6953,
+     "val": 0,
+     "test": 0
+    },
+    "DDoS": {
+     "fit": 0,
+     "val": 0,
+     "test": 95123
+    },
+    "DoS": {
+     "fit": 0,
+     "val": 56601,
+     "test": 115178
+    },
+    "Normal": {
+     "fit": 686780,
+     "val": 89951,
+     "test": 880962
+    },
+    "PortScan": {
+     "fit": 0,
+     "val": 0,
+     "test": 159151
+    },
+    "WebAttack": {
+     "fit": 0,
+     "val": 0,
+     "test": 190
+    }
+   },
+   "folds": {
+    "Bot": {
+     "unknown_test_rows": 738,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "DDoS",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "DDoS",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "DoS"
+     ],
+     "feasible": false
+    },
+    "BruteForce": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "DoS"
+     ],
+     "feasible": false
+    },
+    "DDoS": {
+     "unknown_test_rows": 95123,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "DoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "DoS"
+     ],
+     "feasible": false
+    },
+    "DoS": {
+     "unknown_test_rows": 115178,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "DDoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "pseudo_unknown_candidates_in_val": [],
+     "feasible": false
+    },
+    "PortScan": {
+     "unknown_test_rows": 159151,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "WebAttack"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "DoS"
+     ],
+     "feasible": false
+    },
+    "WebAttack": {
+     "unknown_test_rows": 190,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "Bot",
+      "DDoS",
+      "DoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "DoS"
+     ],
+     "feasible": false
+    }
+   },
+   "n_feasible_folds": 0
+  },
+  "fit Mon-Tue-Wed | val first 30% Thu | test rest": {
+   "fit_end": "2017-07-06 13:59:00",
+   "val_end": "2017-07-06 16:57:08",
+   "counts": {
+    "Bot": {
+     "fit": 0,
+     "val": 0,
+     "test": 738
+    },
+    "BruteForce": {
+     "fit": 6953,
+     "val": 0,
+     "test": 0
+    },
+    "DDoS": {
+     "fit": 0,
+     "val": 0,
+     "test": 95123
+    },
+    "DoS": {
+     "fit": 171779,
+     "val": 0,
+     "test": 0
+    },
+    "Normal": {
+     "fit": 1005996,
+     "val": 107860,
+     "test": 543837
+    },
+    "PortScan": {
+     "fit": 0,
+     "val": 0,
+     "test": 159151
+    },
+    "WebAttack": {
+     "fit": 0,
+     "val": 190,
+     "test": 0
+    }
+   },
+   "folds": {
+    "Bot": {
+     "unknown_test_rows": 738,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "DDoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "WebAttack"
+     ],
+     "feasible": false
+    },
+    "BruteForce": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "WebAttack"
+     ],
+     "feasible": false
+    },
+    "DDoS": {
+     "unknown_test_rows": 95123,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "WebAttack"
+     ],
+     "feasible": false
+    },
+    "DoS": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "PortScan",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "WebAttack"
+     ],
+     "feasible": false
+    },
+    "PortScan": {
+     "unknown_test_rows": 159151,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "WebAttack"
+     ],
+     "known_in_test": [
+      "Bot",
+      "DDoS"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "WebAttack"
+     ],
+     "feasible": false
+    },
+    "WebAttack": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "Bot",
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [],
+     "feasible": false
+    }
+   },
+   "n_feasible_folds": 0
+  },
+  "fit Mon-Tue-Wed-Thu | val first 30% Fri | test rest": {
+   "fit_end": "2017-07-07 13:59:50",
+   "val_end": "2017-07-07 18:39:14",
+   "counts": {
+    "Bot": {
+     "fit": 0,
+     "val": 738,
+     "test": 0
+    },
+    "BruteForce": {
+     "fit": 6953,
+     "val": 0,
+     "test": 0
+    },
+    "DDoS": {
+     "fit": 0,
+     "val": 0,
+     "test": 95123
+    },
+    "DoS": {
+     "fit": 171779,
+     "val": 0,
+     "test": 0
+    },
+    "Normal": {
+     "fit": 1366260,
+     "val": 163166,
+     "test": 128267
+    },
+    "PortScan": {
+     "fit": 0,
+     "val": 5,
+     "test": 159146
+    },
+    "WebAttack": {
+     "fit": 190,
+     "val": 0,
+     "test": 0
+    }
+   },
+   "folds": {
+    "Bot": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "DDoS",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [],
+     "feasible": false
+    },
+    "BruteForce": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "Bot"
+     ],
+     "feasible": false
+    },
+    "DDoS": {
+     "unknown_test_rows": 95123,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "Bot"
+     ],
+     "feasible": false
+    },
+    "DoS": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "Bot"
+     ],
+     "feasible": false
+    },
+    "PortScan": {
+     "unknown_test_rows": 159146,
+     "unknown_ok": true,
+     "known_without_fit": [
+      "Bot",
+      "DDoS"
+     ],
+     "known_in_test": [
+      "DDoS"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "Bot"
+     ],
+     "feasible": false
+    },
+    "WebAttack": {
+     "unknown_test_rows": 0,
+     "unknown_ok": false,
+     "known_without_fit": [
+      "Bot",
+      "DDoS",
+      "PortScan"
+     ],
+     "known_in_test": [
+      "DDoS",
+      "PortScan"
+     ],
+     "pseudo_unknown_candidates_in_val": [
+      "Bot"
+     ],
+     "feasible": false
+    }
+   },
+   "n_feasible_folds": 0
+  }
+ }
+}

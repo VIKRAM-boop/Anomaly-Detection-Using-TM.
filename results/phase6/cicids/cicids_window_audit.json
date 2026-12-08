@@ -1,0 +1,107 @@
+{
+ "per_family": {
+  "Bot": {
+   "known_trainside_rows": 1672709,
+   "share_with_heldout_test_flow": 0.0,
+   "share_with_any_test_flow": 0.0004985924031017947,
+   "n_with_heldout_test_flow": 0
+  },
+  "BruteForce": {
+   "known_trainside_rows": 1667737,
+   "share_with_heldout_test_flow": 0.0,
+   "share_with_any_test_flow": 0.0006781644827691657,
+   "n_with_heldout_test_flow": 0
+  },
+  "DDoS": {
+   "known_trainside_rows": 1597201,
+   "share_with_heldout_test_flow": 0.0,
+   "share_with_any_test_flow": 0.0006285996565241319,
+   "n_with_heldout_test_flow": 0
+  },
+  "DoS": {
+   "known_trainside_rows": 1535876,
+   "share_with_heldout_test_flow": 0.0,
+   "share_with_any_test_flow": 0.00036461276821826764,
+   "n_with_heldout_test_flow": 0
+  },
+  "PortScan": {
+   "known_trainside_rows": 1545979,
+   "share_with_heldout_test_flow": 0.0,
+   "share_with_any_test_flow": 0.0006448987987547049,
+   "n_with_heldout_test_flow": 0
+  },
+  "WebAttack": {
+   "known_trainside_rows": 1673147,
+   "share_with_heldout_test_flow": 0.0,
+   "share_with_any_test_flow": 0.0006759716868870458,
+   "n_with_heldout_test_flow": 0
+  }
+ },
+ "test_before_other_fit": {
+  "Bot": {
+   "BruteForce": 0.0,
+   "DDoS": 1.0,
+   "DoS": 0.0,
+   "Normal": 0.0,
+   "PortScan": 1.0,
+   "WebAttack": 0.0
+  },
+  "BruteForce": {
+   "Bot": 1.0,
+   "DDoS": 1.0,
+   "DoS": 1.0,
+   "Normal": 1.0,
+   "PortScan": 1.0,
+   "WebAttack": 1.0
+  },
+  "DDoS": {
+   "Bot": 0.0,
+   "BruteForce": 0.0,
+   "DoS": 0.0,
+   "Normal": 0.0,
+   "PortScan": 0.0,
+   "WebAttack": 0.0
+  },
+  "DoS": {
+   "Bot": 1.0,
+   "BruteForce": 0.0,
+   "DDoS": 1.0,
+   "Normal": 1.0,
+   "PortScan": 1.0,
+   "WebAttack": 1.0
+  },
+  "Normal": {
+   "Bot": 0.3777986903501549,
+   "BruteForce": 0.0,
+   "DDoS": 0.9208599893225231,
+   "DoS": 0.0,
+   "PortScan": 0.7622783443275151,
+   "WebAttack": 0.0
+  },
+  "PortScan": {
+   "Bot": 0.0,
+   "BruteForce": 0.0,
+   "DDoS": 1.0,
+   "DoS": 0.0,
+   "Normal": 0.0,
+   "WebAttack": 0.0
+  },
+  "WebAttack": {
+   "Bot": 1.0,
+   "BruteForce": 0.0,
+   "DDoS": 1.0,
+   "DoS": 0.0,
+   "Normal": 1.0,
+   "PortScan": 1.0
+  }
+ },
+ "first_test_vs_last_fit_hours": {
+  "Bot": 0.04722222222222222,
+  "BruteForce": 0.18916666666666668,
+  "DDoS": 0.025555555555555557,
+  "DoS": 0.02722222222222222,
+  "Normal": 1.3208333333333333,
+  "PortScan": 0.004722222222222222,
+  "WebAttack": 0.3338888888888889
+ }
+}

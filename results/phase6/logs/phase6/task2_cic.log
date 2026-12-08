@@ -1,0 +1,49 @@
+system                                            unk.rec   prec  atkF1  AUROC   tieT   (5%)
+two_stage smote clipped global                       5.7%   4.0%  0.642  0.100  16.2%
+two_stage smote clipped classcond                    5.7%   4.0%  0.640  0.100  16.2%
+two_stage smote clipped margin                       6.5%   4.3%  0.642  0.103  16.2%
+single_banks smote clipped global                   78.3%  30.3%  0.849  0.940   0.1%
+single_banks smote clipped classcond                88.1%  31.3%  0.863  0.850  14.8%
+single_banks smote clipped margin                   66.8%  30.5%  0.929  0.962   0.0%
+two_stage smote unclipped global                     3.1%   2.2%  0.473  0.071   0.5%
+two_stage smote unclipped classcond                  3.1%   2.5%  0.586  0.080   1.2%
+two_stage smote unclipped margin                     3.1%   2.3%  0.494  0.140   0.6%
+single_banks smote unclipped global                 78.3%  30.7%  0.849  0.957   0.1%
+single_banks smote unclipped classcond              89.2%  26.1%  0.796  0.870   0.4%
+single_banks smote unclipped margin                 66.8%  30.6%  0.930  0.971   0.0%
+two_stage smote normalised global                    3.1%   2.2%  0.478  0.071   0.4%
+two_stage smote normalised classcond                 3.1%   2.5%  0.586  0.080   1.2%
+two_stage smote normalised margin                    3.1%   2.3%  0.497  0.141   0.5%
+single_banks smote normalised global                78.5%  30.9%  0.849  0.957   0.1%
+single_banks smote normalised classcond             89.3%  26.1%  0.797  0.870   0.4%
+single_banks smote normalised margin                66.8%  30.6%  0.930  0.971   0.0%
+two_stage smote relmargin margin                     3.1%   2.3%  0.494  0.102   0.6%
+single_banks smote relmargin margin                 61.3%  30.6%  0.927  0.969   0.0%
+two_stage smote zcal global                          0.0%   0.0%  0.294  0.176   0.8%
+two_stage smote zcal classcond                       0.0%   0.0%  0.330  0.175   1.1%
+two_stage smote zcal margin                          0.0%   0.0%  0.291  0.455   0.7%
+single_banks smote zcal global                      15.5%   0.1%  0.359  0.389   0.0%
+single_banks smote zcal classcond                   15.7%   0.3%  0.362  0.390   0.1%
+single_banks smote zcal margin                       2.0%   0.0%  0.336  0.270   0.3%
+{
+ "banks|smote": {
+  "normal": {
+   "any_bank": 0.9999964810575328,
+   "top_family_at_2T": 0.00010054121335147097,
+   "gate_at_bound": 0.9146316287240884,
+   "top_family_bank_clipped": 0.9519416351553747
+  },
+  "known_attack": {
+   "any_bank": 1.0,
+   "top_family_at_2T": 0.8498689508923846,
+   "gate_at_bound": 0.9150072864029399,
+   "top_family_bank_clipped": 0.8852016971573294
+  },
+  "unknown": {
+   "any_bank": 1.0,
+   "top_family_at_2T": 0.012340487662432472,
+   "gate_at_bound": 0.1313300733546366,
+   "top_family_bank_clipped": 0.13705937833395784
+  }
+ }
+}

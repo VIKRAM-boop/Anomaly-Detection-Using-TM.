@@ -1,0 +1,24 @@
+######## cic_audit 30 08:48
+######## inner_cic_Bot_BruteForce 30 08:49
+######## inner_cic_Bot_DDoS 30 09:00
+######## inner_cic_Bot_DoS 30 09:10
+######## inner_cic_Bot_PortScan 30 09:20
+######## inner_cic_Bot_WebAttack 30 09:30
+######## inner_cic_BruteForce_DDoS 30 09:42
+######## inner_cic_BruteForce_DoS 30 09:52
+######## inner_cic_BruteForce_PortScan 30 10:01
+######## inner_cic_BruteForce_WebAttack 30 10:10
+######## inner_cic_DDoS_DoS 30 10:22
+######## inner_cic_DDoS_PortScan 30 10:30
+######## inner_cic_DDoS_WebAttack 30 10:38
+######## inner_cic_DoS_PortScan 30 10:48
+######## inner_cic_DoS_WebAttack 30 10:55
+######## inner_cic_PortScan_WebAttack 01 02:09
+######## cic_prepare6 01 02:19
+######## select_cic 01 02:23
+######## outer_cic 01 02:24
+######## explain_unclipped 01 02:57
+######## benchmark 01 02:59
+FAILED benchmark
+######## report 01 02:59
+=== PHASE 6 PART 3 COMPLETE 01 02:59 ===

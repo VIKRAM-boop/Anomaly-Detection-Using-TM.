@@ -1,0 +1,6 @@
+held out Reconnaissance | scale medium | seed 99 | config {'clauses': 1000, 'T': 50, 's': 5.0, 'epochs': 3} (/Users/vikram/tm_scratch/data_v2/tuned/open_reconnaissance.json)
+fit (134379, 425) val (202212, 425) test (508048, 425)
+trained 9 banks in 76s (fast scorer verified against tmu)
+scored val + test in 135s
+validation known-class macro F1: 0.4611
+saved to /Users/vikram/tm_scratch/data_v2/banks_medium_reconnaissance_none_s99

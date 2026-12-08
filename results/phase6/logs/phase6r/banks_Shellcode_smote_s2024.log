@@ -1,0 +1,6 @@
+held out Shellcode | scale medium | seed 2024 | config {'clauses': 1000, 'T': 100, 's': 10.0, 'epochs': 1} (/Users/vikram/tm_scratch/data_v2/tuned/open_shellcode.json)
+fit (360000, 425) val (203106, 425) test (508048, 425)
+trained 9 banks in 84s (fast scorer verified against tmu)
+scored val + test in 134s
+validation known-class macro F1: 0.4643
+saved to /Users/vikram/tm_scratch/data_v2/banks_medium_shellcode_s2024

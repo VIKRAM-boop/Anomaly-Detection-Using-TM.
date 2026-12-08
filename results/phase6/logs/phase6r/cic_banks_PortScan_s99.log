@@ -1,0 +1,6 @@
+held out PortScan | scale medium | seed 99 | config {'clauses': 1000, 'T': 50, 's': 5.0, 'epochs': 1} (/Users/vikram/tm_scratch/data_cic/tuned/open_portscan.json)
+fit (240000, 443) val (154600, 443) test (418328, 443)
+trained 6 banks in 31s (fast scorer verified against tmu)
+scored val + test in 75s
+validation known-class macro F1: 0.9898
+saved to /Users/vikram/tm_scratch/data_cic/banks_medium_portscan_s99

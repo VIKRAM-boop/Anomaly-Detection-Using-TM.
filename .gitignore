@@ -7,3 +7,6 @@ raw_data
 *.log
 __pycache__/
 .DS_Store
+
+# Phase 6 run logs are part of the supplied raw outputs
+!results/phase6/logs/**

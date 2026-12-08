@@ -1,0 +1,149 @@
+system                                            unk.rec   prec  atkF1  AUROC   tieT   (5%)
+two_stage smote clipped global                      63.6%  11.9%  0.338  0.827  14.1%
+two_stage smote clipped classcond                   15.5%   6.3%  0.390  0.743  14.2%
+two_stage smote clipped margin                      70.6%   9.0%  0.288  0.847   7.9%
+single_banks smote clipped global                   51.2%  12.5%  0.366  0.815   4.7%
+single_banks smote clipped classcond                 3.4%   0.9%  0.401  0.122  20.8%
+single_banks smote clipped margin                   65.0%   8.2%  0.323  0.939   0.2%
+two_stage smote unclipped global                    65.0%  11.6%  0.314  0.797   0.2%
+two_stage smote unclipped classcond                 14.8%   6.1%  0.392  0.725   0.6%
+two_stage smote unclipped margin                    69.5%   8.7%  0.292  0.842   0.1%
+single_banks smote unclipped global                 51.6%  12.6%  0.368  0.836   0.5%
+single_banks smote unclipped classcond               4.0%   1.1%  0.403  0.232   2.0%
+single_banks smote unclipped margin                 65.2%   8.4%  0.333  0.928   0.2%
+two_stage smote normalised global                   64.4%  11.5%  0.319  0.796   0.1%
+two_stage smote normalised classcond                14.8%   6.1%  0.392  0.725   0.6%
+two_stage smote normalised margin                   69.5%   8.7%  0.294  0.843   0.0%
+single_banks smote normalised global                49.2%  12.2%  0.371  0.823   0.6%
+single_banks smote normalised classcond              4.0%   1.1%  0.403  0.225   2.0%
+single_banks smote normalised margin                65.0%   8.4%  0.334  0.926   0.1%
+two_stage smote relmargin margin                    65.4%   8.4%  0.286  0.823   0.0%
+single_banks smote relmargin margin                 62.9%   8.0%  0.317  0.923   0.1%
+two_stage smote zcal global                         18.9%   6.4%  0.178  0.730   0.5%
+two_stage smote zcal classcond                      12.9%   5.6%  0.187  0.715   0.6%
+two_stage smote zcal margin                         34.6%   5.5%  0.138  0.794   0.1%
+single_banks smote zcal global                       4.2%   4.7%  0.196  0.280   2.5%
+single_banks smote zcal classcond                    0.0%   0.0%  0.195  0.153   2.5%
+single_banks smote zcal margin                      14.0%   1.4%  0.184  0.503   0.1%
+two_stage none clipped global                       52.2%  12.2%  0.348  0.829  15.5%
+two_stage none clipped classcond                    14.2%   8.2%  0.375  0.753  15.2%
+two_stage none clipped margin                       75.0%   9.8%  0.243  0.861   9.3%
+single_banks none clipped global                    33.9%  10.5%  0.386  0.710   3.2%
+single_banks none clipped classcond                  2.7%   0.7%  0.393  0.094  23.5%
+single_banks none clipped margin                    73.9%   9.6%  0.271  0.957   0.1%
+two_stage none unclipped global                     57.7%  12.4%  0.332  0.793   0.3%
+two_stage none unclipped classcond                  12.9%   8.0%  0.381  0.723   0.6%
+two_stage none unclipped margin                     75.2%  11.8%  0.254  0.856   0.1%
+single_banks none unclipped global                  35.2%  10.9%  0.391  0.775   1.1%
+single_banks none unclipped classcond                4.2%   1.2%  0.398  0.247   2.1%
+single_banks none unclipped margin                  73.7%  10.1%  0.308  0.963   0.0%
+two_stage none normalised global                    56.3%  12.3%  0.334  0.792   0.3%
+two_stage none normalised classcond                 12.8%   8.0%  0.381  0.722   0.6%
+two_stage none normalised margin                    75.4%  11.9%  0.254  0.858   0.1%
+single_banks none normalised global                 33.6%  10.6%  0.392  0.760   1.0%
+single_banks none normalised classcond               4.2%   1.2%  0.398  0.239   2.1%
+single_banks none normalised margin                 73.6%  10.0%  0.310  0.962   0.0%
+two_stage none relmargin margin                     71.3%   9.2%  0.235  0.827   0.1%
+single_banks none relmargin margin                  74.0%   9.5%  0.257  0.960   0.0%
+two_stage none zcal global                           9.9%   6.2%  0.226  0.723   0.5%
+two_stage none zcal classcond                        7.0%   6.1%  0.225  0.714   0.5%
+two_stage none zcal margin                          31.8%   8.2%  0.191  0.826   0.1%
+single_banks none zcal global                        6.0%   6.4%  0.253  0.297   2.2%
+single_banks none zcal classcond                     0.3%   0.0%  0.247  0.174   2.6%
+single_banks none zcal margin                       19.3%   7.6%  0.239  0.421   0.2%
+single_mc smote clipped global                      51.4%  10.8%  0.374  0.805  11.5%
+single_mc smote clipped classcond                    3.5%   0.9%  0.404  0.120  37.6%
+single_mc smote clipped margin                      65.4%   8.2%  0.328  0.937   0.2%
+single_mc smote unclipped global                    51.5%  10.9%  0.375  0.844   1.0%
+single_mc smote unclipped classcond                  4.2%   1.1%  0.405  0.225   2.6%
+single_mc smote unclipped margin                    65.5%   8.4%  0.339  0.928   0.3%
+single_mc smote normalised global                   49.5%  10.4%  0.377  0.831   1.0%
+single_mc smote normalised classcond                 4.0%   1.1%  0.405  0.215   2.6%
+single_mc smote normalised margin                   65.3%   8.4%  0.340  0.927   0.2%
+single_mc smote relmargin margin                    63.0%   8.1%  0.319  0.925   0.1%
+single_mc smote zcal global                          0.6%   0.3%  0.194  0.270   3.2%
+single_mc smote zcal classcond                       0.2%   0.0%  0.193  0.153   3.5%
+single_mc smote zcal margin                         13.9%   1.1%  0.182  0.496   0.1%
+single_mc none clipped global                       46.0%  14.1%  0.323  0.730  51.7%
+single_mc none clipped classcond                     5.9%   1.4%  0.345  0.127  65.5%
+single_mc none clipped margin                       70.1%   9.4%  0.281  0.962   0.1%
+single_mc none unclipped global                     55.2%  16.1%  0.315  0.876   1.1%
+single_mc none unclipped classcond                   9.3%   2.8%  0.345  0.453   2.8%
+single_mc none unclipped margin                     72.5%  12.7%  0.285  0.960   0.1%
+single_mc none normalised global                    53.5%  15.8%  0.317  0.868   1.0%
+single_mc none normalised classcond                  9.1%   2.8%  0.345  0.441   2.8%
+single_mc none normalised margin                    72.4%  12.4%  0.286  0.959   0.0%
+single_mc none relmargin margin                     68.0%   8.8%  0.277  0.958   0.0%
+single_mc none zcal global                           5.5%   3.5%  0.249  0.358   2.1%
+single_mc none zcal classcond                        0.9%   0.1%  0.244  0.305   2.8%
+single_mc none zcal margin                          22.0%   8.7%  0.231  0.532   0.1%
+{
+ "banks|smote": {
+  "normal": {
+   "any_bank": 0.9994943986610041,
+   "top_family_at_2T": 0.020797039428100978,
+   "gate_at_bound": 0.7822592293709599,
+   "top_family_bank_clipped": 0.7292289633922676
+  },
+  "known_attack": {
+   "any_bank": 0.9961161947047987,
+   "top_family_at_2T": 0.7377371980525025,
+   "gate_at_bound": 0.9325868257084207,
+   "top_family_bank_clipped": 0.7879395360724397
+  },
+  "unknown": {
+   "any_bank": 0.9857575757575757,
+   "top_family_at_2T": 0.21793797697346082,
+   "gate_at_bound": 0.8054871715199972,
+   "top_family_bank_clipped": 0.2911975529510097
+  }
+ },
+ "banks|none": {
+  "normal": {
+   "any_bank": 0.9985896526707913,
+   "top_family_at_2T": 0.017913090259946692,
+   "gate_at_bound": 0.7929878245937227,
+   "top_family_bank_clipped": 0.6540683681260309
+  },
+  "known_attack": {
+   "any_bank": 0.9921397025970918,
+   "top_family_at_2T": 0.8163496924964958,
+   "gate_at_bound": 0.9596833976791825,
+   "top_family_bank_clipped": 0.8690486797539396
+  },
+  "unknown": {
+   "any_bank": 0.9885296155615797,
+   "top_family_at_2T": 0.38926561700385326,
+   "gate_at_bound": 0.827142002655149,
+   "top_family_bank_clipped": 0.5053711745716261
+  }
+ },
+ "mc|smote": {
+  "normal": {
+   "any_class": 0.9992920277037363,
+   "top_class_at_T": 0.8457391512266432
+  },
+  "known_attack": {
+   "any_class": 0.9955883434931049,
+   "top_class_at_T": 0.7098079072337043
+  },
+  "unknown": {
+   "any_class": 0.9857575757575757,
+   "top_class_at_T": 0.26987199782932075
+  }
+ },
+ "mc|none": {
+  "normal": {
+   "any_class": 0.998954942030285,
+   "top_class_at_T": 0.9445355222436875
+  },
+  "known_attack": {
+   "any_class": 0.9936685178795082,
+   "top_class_at_T": 0.8678628550712174
+  },
+  "unknown": {
+   "any_class": 0.9885858585858586,
+   "top_class_at_T": 0.4764687263195182
+  }
+ }
+}

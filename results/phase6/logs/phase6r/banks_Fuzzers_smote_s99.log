@@ -1,0 +1,6 @@
+held out Fuzzers | scale medium | seed 99 | config {'clauses': 1000, 'T': 50, 's': 2.5, 'epochs': 1} (/Users/vikram/tm_scratch/data_v2/tuned/open_fuzzers.json)
+fit (360000, 425) val (201462, 425) test (508048, 425)
+trained 9 banks in 197s (fast scorer verified against tmu)
+scored val + test in 135s
+validation known-class macro F1: 0.4293
+saved to /Users/vikram/tm_scratch/data_v2/banks_medium_fuzzers_s99

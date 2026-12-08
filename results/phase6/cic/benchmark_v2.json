@@ -1,0 +1,1685 @@
+{
+ "hardware": {
+  "machine": "arm64",
+  "os": "macOS-26.3-arm64-arm-64bit",
+  "cpu": "Apple M1",
+  "logical_cpus": 8,
+  "memory_bytes": "8589934592",
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "sklearn": "1.4.2",
+  "xgboost": "3.4.1",
+  "threads": 1,
+  "batch_rows": 10000
+ },
+ "runs": {
+  "DoS|42|DoS|[\"bank\", \"none\", 100, 25]|0|two_stage|clipped|margin": {
+   "dataset": "cic",
+   "fold": "DoS",
+   "seed": 42,
+   "used_by": [
+    [
+     "OpenSATM",
+     "128KB"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "clipped",
+     "margin"
+    ],
+    "J": 0.2527097221653838,
+    "pu_recall": 0.3482522220057748,
+    "katk_f1": 0.4706329707280854,
+    "size_compact": 41554.0,
+    "size_max": 43996.0,
+    "size_mean_v1": 41538.0,
+    "size_native": 56680.5,
+    "cfg": {
+     "clauses": 100,
+     "T": 25,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "none",
+    "arch": "two_stage",
+    "mech": "clipped",
+    "rule": "margin"
+   },
+   "representation": "boolean",
+   "encoder_bytes": 960,
+   "model_bytes": 50096,
+   "rejection_bytes": 192,
+   "pipeline_bytes": 51248,
+   "model": {
+    "rows_per_s": 40675.08437333931,
+    "rows_per_s_iqr": [
+     40591.56589464443,
+     40727.15110447889
+    ],
+    "latency_us_median": 216.41596686095,
+    "latency_us_p95": 218.7909558415413,
+    "rss_after_load_MB": 105.1875,
+    "peak_rss_MB": 144.84375,
+    "peak_inference_extra_MB": 39.65625,
+    "total_s": 3.536191000021063
+   },
+   "e2e": {
+    "rows_per_s": 37389.94507207664,
+    "rows_per_s_iqr": [
+     37312.39425995853,
+     37421.69422837853
+    ],
+    "latency_us_median": 294.0419362857938,
+    "latency_us_p95": 298.9999484270811,
+    "rss_after_load_MB": 104.9375,
+    "peak_rss_MB": 162.75,
+    "peak_inference_extra_MB": 57.8125,
+    "total_s": 3.9853967080125585
+   }
+  },
+  "DoS|42|DoS|[\"bank\", \"none\", 300, 75]|0|two_stage|clipped|margin": {
+   "dataset": "cic",
+   "fold": "DoS",
+   "seed": 42,
+   "used_by": [
+    [
+     "OpenSATM",
+     "256KB"
+    ],
+    [
+     "OpenSATM",
+     "512KB"
+    ],
+    [
+     "OpenSATM",
+     "1MB"
+    ],
+    [
+     "OpenSATM",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "none",
+     300,
+     75,
+     "two_stage",
+     "clipped",
+     "margin"
+    ],
+    "J": 0.29587166877373916,
+    "pu_recall": 0.345879496304048,
+    "katk_f1": 0.4731952375449921,
+    "size_compact": 123172.0,
+    "size_max": 129684.0,
+    "size_mean_v1": 123156.0,
+    "size_native": 150728.75,
+    "cfg": {
+     "clauses": 300,
+     "T": 75,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "none",
+    "arch": "two_stage",
+    "mech": "clipped",
+    "rule": "margin",
+    "best_J": 0.29587166877373916,
+    "n_candidates": 100
+   },
+   "representation": "boolean",
+   "encoder_bytes": 960,
+   "model_bytes": 147320,
+   "rejection_bytes": 192,
+   "pipeline_bytes": 148472,
+   "model": {
+    "rows_per_s": 15186.440144061924,
+    "rows_per_s_iqr": [
+     15179.127048094644,
+     15190.593085693457
+    ],
+    "latency_us_median": 379.6250093728304,
+    "latency_us_p95": 395.4159328714013,
+    "rss_after_load_MB": 110.296875,
+    "peak_rss_MB": 183.671875,
+    "peak_inference_extra_MB": 73.375,
+    "total_s": 8.167077749967575
+   },
+   "e2e": {
+    "rows_per_s": 14719.665803972415,
+    "rows_per_s_iqr": [
+     14712.54859232666,
+     14740.966440553337
+    ],
+    "latency_us_median": 459.00000259280205,
+    "latency_us_p95": 466.9210931751877,
+    "rss_after_load_MB": 111.109375,
+    "peak_rss_MB": 205.734375,
+    "peak_inference_extra_MB": 94.625,
+    "total_s": 8.60867116600275
+   }
+  },
+  "DoS|42|DoS|[\"rf\", \"boolean\", 100, 64, 0]|0|rf||global": {
+   "dataset": "cic",
+   "fold": "DoS",
+   "seed": 42,
+   "used_by": [
+    [
+     "RF",
+     "128KB"
+    ],
+    [
+     "RF",
+     "256KB"
+    ],
+    [
+     "RF",
+     "512KB"
+    ],
+    [
+     "RF",
+     "1MB"
+    ],
+    [
+     "RF",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "rf",
+     "boolean",
+     100,
+     64,
+     "global"
+    ],
+    "J": 0.9847806587304543,
+    "pu_recall": 0.9787546526302338,
+    "katk_f1": 0.9915909655476363,
+    "size_compact": 31641.0,
+    "size_max": 36916.0,
+    "size_mean_v1": 31633.0,
+    "size_native": 217531.0,
+    "cfg": {
+     "n_estimators": 100,
+     "max_leaf_nodes": 64,
+     "max_features": 0.3,
+     "class_weight": "balanced"
+    },
+    "model": "rf",
+    "repr": "boolean",
+    "rule": "global",
+    "best_J": 0.9847806587304543,
+    "n_candidates": 48
+   },
+   "representation": "boolean",
+   "encoder_bytes": 960,
+   "model_bytes": 36776,
+   "rejection_bytes": 184,
+   "pipeline_bytes": 37920,
+   "model": {
+    "rows_per_s": 233302.580759023,
+    "rows_per_s_iqr": [
+     226748.07470228375,
+     234417.19560997424
+    ],
+    "latency_us_median": 1761.3749951124191,
+    "latency_us_p95": 1786.504132905975,
+    "rss_after_load_MB": 192.65625,
+    "peak_rss_MB": 192.65625,
+    "peak_inference_extra_MB": 0.0,
+    "total_s": 7.4370127089787275
+   },
+   "e2e": {
+    "rows_per_s": 150399.68718307707,
+    "rows_per_s_iqr": [
+     150122.2538363051,
+     150681.29762475195
+    ],
+    "latency_us_median": 1864.749938249588,
+    "latency_us_p95": 1895.3414051793516,
+    "rss_after_load_MB": 192.453125,
+    "peak_rss_MB": 219.953125,
+    "peak_inference_extra_MB": 27.5,
+    "total_s": 7.759896415984258
+   }
+  },
+  "DoS|42|DoS|[\"bank\", \"smote\", 300, 15]|0|single_banks|clipped|global": {
+   "dataset": "cic",
+   "fold": "DoS",
+   "seed": 42,
+   "used_by": [
+    [
+     "TM",
+     "128KB"
+    ],
+    [
+     "TM",
+     "256KB"
+    ],
+    [
+     "TM",
+     "512KB"
+    ],
+    [
+     "TM",
+     "1MB"
+    ],
+    [
+     "TM",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "smote",
+     300,
+     15,
+     "single_banks",
+     "clipped",
+     "global"
+    ],
+    "J": 0.9714138082800217,
+    "pu_recall": 0.9636277625509699,
+    "katk_f1": 0.9813730048404171,
+    "size_compact": 48687.0,
+    "size_max": 50456.0,
+    "size_mean_v1": 48679.0,
+    "size_native": 68280.75,
+    "cfg": {
+     "clauses": 300,
+     "T": 15,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "smote",
+    "arch": "single_banks",
+    "mech": "clipped",
+    "rule": "global",
+    "best_J": 0.9714138082800217,
+    "n_candidates": 220
+   },
+   "representation": "boolean",
+   "encoder_bytes": 960,
+   "model_bytes": 59476,
+   "rejection_bytes": 184,
+   "pipeline_bytes": 60620,
+   "model": {
+    "rows_per_s": 15184.117867324312,
+    "rows_per_s_iqr": [
+     15178.815016389734,
+     15188.207211661676
+    ],
+    "latency_us_median": 361.874932423234,
+    "latency_us_p95": 365.3330495581031,
+    "rss_after_load_MB": 110.8125,
+    "peak_rss_MB": 183.6875,
+    "peak_inference_extra_MB": 72.875,
+    "total_s": 8.11963812506292
+   },
+   "e2e": {
+    "rows_per_s": 14734.483697815578,
+    "rows_per_s_iqr": [
+     14727.046173530247,
+     14741.265245670545
+    ],
+    "latency_us_median": 448.3340308070183,
+    "latency_us_p95": 456.5440583974123,
+    "rss_after_load_MB": 111.203125,
+    "peak_rss_MB": 204.0625,
+    "peak_inference_extra_MB": 92.859375,
+    "total_s": 8.575122457928956
+   }
+  },
+  "DoS|42|DoS|[\"xgb\", \"boolean\", 10, 0, 6]|0|xgb||global": {
+   "dataset": "cic",
+   "fold": "DoS",
+   "seed": 42,
+   "used_by": [
+    [
+     "XGBoost",
+     "128KB"
+    ],
+    [
+     "XGBoost",
+     "256KB"
+    ],
+    [
+     "XGBoost",
+     "512KB"
+    ],
+    [
+     "XGBoost",
+     "1MB"
+    ],
+    [
+     "XGBoost",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "xgb",
+     "boolean",
+     10,
+     6,
+     "global"
+    ],
+    "J": 0.9941858635578882,
+    "pu_recall": 1.0,
+    "katk_f1": 0.9884656617244414,
+    "size_compact": 4884.0,
+    "size_max": 5092.0,
+    "size_mean_v1": 4876.0,
+    "size_native": 17428.0,
+    "cfg": {
+     "n_estimators": 10,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.9,
+     "colsample_bytree": 0.8
+    },
+    "model": "xgb",
+    "repr": "boolean",
+    "rule": "global",
+    "best_J": 0.9941858635578882,
+    "n_candidates": 24
+   },
+   "representation": "boolean",
+   "encoder_bytes": 960,
+   "model_bytes": 4508,
+   "rejection_bytes": 184,
+   "pipeline_bytes": 5652,
+   "model": {
+    "rows_per_s": 659065.4480527908,
+    "rows_per_s_iqr": [
+     657061.7047723981,
+     663503.6950957545
+    ],
+    "latency_us_median": 109.16701285168529,
+    "latency_us_p95": 115.83301238715649,
+    "rss_after_load_MB": 179.8125,
+    "peak_rss_MB": 180.265625,
+    "peak_inference_extra_MB": 0.453125,
+    "total_s": 1.7222704170271754
+   },
+   "e2e": {
+    "rows_per_s": 282243.0348747571,
+    "rows_per_s_iqr": [
+     281623.7301483336,
+     284941.4349659144
+    ],
+    "latency_us_median": 204.95796343311667,
+    "latency_us_p95": 221.30657453089944,
+    "rss_after_load_MB": 180.65625,
+    "peak_rss_MB": 195.890625,
+    "peak_inference_extra_MB": 15.234375,
+    "total_s": 2.2219726250041276
+   }
+  },
+  "DoS|1234|DoS|[\"bank\", \"none\", 100, 25]|0|two_stage|clipped|margin": {
+   "dataset": "cic",
+   "fold": "DoS",
+   "seed": 1234,
+   "used_by": [
+    [
+     "OpenSATM",
+     "128KB"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "clipped",
+     "margin"
+    ],
+    "J": 0.2527097221653838,
+    "pu_recall": 0.3482522220057748,
+    "katk_f1": 0.4706329707280854,
+    "size_compact": 41554.0,
+    "size_max": 43996.0,
+    "size_mean_v1": 41538.0,
+    "size_native": 56680.5,
+    "cfg": {
+     "clauses": 100,
+     "T": 25,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "none",
+    "arch": "two_stage",
+    "mech": "clipped",
+    "rule": "margin"
+   },
+   "representation": "boolean",
+   "encoder_bytes": 960,
+   "model_bytes": 48536,
+   "rejection_bytes": 192,
+   "pipeline_bytes": 49688,
+   "model": {
+    "rows_per_s": 40636.86782890511,
+    "rows_per_s_iqr": [
+     40482.695801382404,
+     40723.34972706546
+    ],
+    "latency_us_median": 215.99989850074053,
+    "latency_us_p95": 220.70808336138725,
+    "rss_after_load_MB": 104.140625,
+    "peak_rss_MB": 150.03125,
+    "peak_inference_extra_MB": 45.890625,
+    "total_s": 3.534674584050663
+   },
+   "e2e": {
+    "rows_per_s": 37620.93371665774,
+    "rows_per_s_iqr": [
+     37463.04735871655,
+     37684.359339410425
+    ],
+    "latency_us_median": 293.87499671429396,
+    "latency_us_p95": 298.54108579456806,
+    "rss_after_load_MB": 104.375,
+    "peak_rss_MB": 174.234375,
+    "peak_inference_extra_MB": 69.859375,
+    "total_s": 3.9764004580210894
+   }
+  },
+  "DoS|1234|DoS|[\"bank\", \"none\", 300, 75]|0|two_stage|clipped|margin": {
+   "dataset": "cic",
+   "fold": "DoS",
+   "seed": 1234,
+   "used_by": [
+    [
+     "OpenSATM",
+     "256KB"
+    ],
+    [
+     "OpenSATM",
+     "512KB"
+    ],
+    [
+     "OpenSATM",
+     "1MB"
+    ],
+    [
+     "OpenSATM",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "none",
+     300,
+     75,
+     "two_stage",
+     "clipped",
+     "margin"
+    ],
+    "J": 0.29587166877373916,
+    "pu_recall": 0.345879496304048,
+    "katk_f1": 0.4731952375449921,
+    "size_compact": 123172.0,
+    "size_max": 129684.0,
+    "size_mean_v1": 123156.0,
+    "size_native": 150728.75,
+    "cfg": {
+     "clauses": 300,
+     "T": 75,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "none",
+    "arch": "two_stage",
+    "mech": "clipped",
+    "rule": "margin",
+    "best_J": 0.29587166877373916,
+    "n_candidates": 100
+   },
+   "representation": "boolean",
+   "encoder_bytes": 960,
+   "model_bytes": 157264,
+   "rejection_bytes": 192,
+   "pipeline_bytes": 158416,
+   "model": {
+    "rows_per_s": 15187.539535375943,
+    "rows_per_s_iqr": [
+     15180.547055277699,
+     15193.557971406717
+    ],
+    "latency_us_median": 371.4159829542041,
+    "latency_us_p95": 376.3330169022083,
+    "rss_after_load_MB": 112.140625,
+    "peak_rss_MB": 185.125,
+    "peak_inference_extra_MB": 72.984375,
+    "total_s": 8.129923000000417
+   },
+   "e2e": {
+    "rows_per_s": 14713.480696262213,
+    "rows_per_s_iqr": [
+     14704.480734225912,
+     14729.89979147859
+    ],
+    "latency_us_median": 453.08296103030443,
+    "latency_us_p95": 465.2520932722837,
+    "rss_after_load_MB": 110.296875,
+    "peak_rss_MB": 207.515625,
+    "peak_inference_extra_MB": 97.21875,
+    "total_s": 8.60037524998188
+   }
+  },
+  "DoS|1234|DoS|[\"rf\", \"boolean\", 100, 64, 0]|0|rf||global": {
+   "dataset": "cic",
+   "fold": "DoS",
+   "seed": 1234,
+   "used_by": [
+    [
+     "RF",
+     "128KB"
+    ],
+    [
+     "RF",
+     "256KB"
+    ],
+    [
+     "RF",
+     "512KB"
+    ],
+    [
+     "RF",
+     "1MB"
+    ],
+    [
+     "RF",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "rf",
+     "boolean",
+     100,
+     64,
+     "global"
+    ],
+    "J": 0.9847806587304543,
+    "pu_recall": 0.9787546526302338,
+    "katk_f1": 0.9915909655476363,
+    "size_compact": 31641.0,
+    "size_max": 36916.0,
+    "size_mean_v1": 31633.0,
+    "size_native": 217531.0,
+    "cfg": {
+     "n_estimators": 100,
+     "max_leaf_nodes": 64,
+     "max_features": 0.3,
+     "class_weight": "balanced"
+    },
+    "model": "rf",
+    "repr": "boolean",
+    "rule": "global",
+    "best_J": 0.9847806587304543,
+    "n_candidates": 48
+   },
+   "representation": "boolean",
+   "encoder_bytes": 960,
+   "model_bytes": 36704,
+   "rejection_bytes": 184,
+   "pipeline_bytes": 37848,
+   "model": {
+    "rows_per_s": 229737.61870625123,
+    "rows_per_s_iqr": [
+     229197.56369689782,
+     230453.97943010044
+    ],
+    "latency_us_median": 1744.8749858886003,
+    "latency_us_p95": 1774.0976065397263,
+    "rss_after_load_MB": 191.828125,
+    "peak_rss_MB": 192.5625,
+    "peak_inference_extra_MB": 0.734375,
+    "total_s": 7.390163999982178
+   },
+   "e2e": {
+    "rows_per_s": 152564.32030179136,
+    "rows_per_s_iqr": [
+     151888.38011370672,
+     152974.9912502738
+    ],
+    "latency_us_median": 1846.3334999978542,
+    "latency_us_p95": 1895.3812192194164,
+    "rss_after_load_MB": 191.8125,
+    "peak_rss_MB": 218.796875,
+    "peak_inference_extra_MB": 26.984375,
+    "total_s": 7.808359832968563
+   }
+  },
+  "DoS|1234|DoS|[\"bank\", \"smote\", 300, 15]|0|single_banks|clipped|global": {
+   "dataset": "cic",
+   "fold": "DoS",
+   "seed": 1234,
+   "used_by": [
+    [
+     "TM",
+     "128KB"
+    ],
+    [
+     "TM",
+     "256KB"
+    ],
+    [
+     "TM",
+     "512KB"
+    ],
+    [
+     "TM",
+     "1MB"
+    ],
+    [
+     "TM",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "smote",
+     300,
+     15,
+     "single_banks",
+     "clipped",
+     "global"
+    ],
+    "J": 0.9714138082800217,
+    "pu_recall": 0.9636277625509699,
+    "katk_f1": 0.9813730048404171,
+    "size_compact": 48687.0,
+    "size_max": 50456.0,
+    "size_mean_v1": 48679.0,
+    "size_native": 68280.75,
+    "cfg": {
+     "clauses": 300,
+     "T": 15,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "smote",
+    "arch": "single_banks",
+    "mech": "clipped",
+    "rule": "global",
+    "best_J": 0.9714138082800217,
+    "n_candidates": 220
+   },
+   "representation": "boolean",
+   "encoder_bytes": 960,
+   "model_bytes": 55944,
+   "rejection_bytes": 184,
+   "pipeline_bytes": 57088,
+   "model": {
+    "rows_per_s": 15177.162048789956,
+    "rows_per_s_iqr": [
+     15168.370180475746,
+     15187.633341531182
+    ],
+    "latency_us_median": 367.6250344142318,
+    "latency_us_p95": 390.75000677257776,
+    "rss_after_load_MB": 111.296875,
+    "peak_rss_MB": 178.578125,
+    "peak_inference_extra_MB": 67.28125,
+    "total_s": 8.15238533297088
+   },
+   "e2e": {
+    "rows_per_s": 14717.081596520016,
+    "rows_per_s_iqr": [
+     14699.472058667925,
+     14727.253162941548
+    ],
+    "latency_us_median": 438.8340748846531,
+    "latency_us_p95": 444.6249280590564,
+    "rss_after_load_MB": 110.296875,
+    "peak_rss_MB": 188.671875,
+    "peak_inference_extra_MB": 78.375,
+    "total_s": 8.552581917028874
+   }
+  },
+  "DoS|1234|DoS|[\"xgb\", \"boolean\", 10, 0, 6]|0|xgb||global": {
+   "dataset": "cic",
+   "fold": "DoS",
+   "seed": 1234,
+   "used_by": [
+    [
+     "XGBoost",
+     "128KB"
+    ],
+    [
+     "XGBoost",
+     "256KB"
+    ],
+    [
+     "XGBoost",
+     "512KB"
+    ],
+    [
+     "XGBoost",
+     "1MB"
+    ],
+    [
+     "XGBoost",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "xgb",
+     "boolean",
+     10,
+     6,
+     "global"
+    ],
+    "J": 0.9941858635578882,
+    "pu_recall": 1.0,
+    "katk_f1": 0.9884656617244414,
+    "size_compact": 4884.0,
+    "size_max": 5092.0,
+    "size_mean_v1": 4876.0,
+    "size_native": 17428.0,
+    "cfg": {
+     "n_estimators": 10,
+     "max_depth": 6,
+     "learning_rate": 0.1,
+     "subsample": 0.9,
+     "colsample_bytree": 0.8
+    },
+    "model": "xgb",
+    "repr": "boolean",
+    "rule": "global",
+    "best_J": 0.9941858635578882,
+    "n_candidates": 24
+   },
+   "representation": "boolean",
+   "encoder_bytes": 960,
+   "model_bytes": 4712,
+   "rejection_bytes": 184,
+   "pipeline_bytes": 5856,
+   "model": {
+    "rows_per_s": 667701.6036379148,
+    "rows_per_s_iqr": [
+     666480.1307993091,
+     668536.7545459293
+    ],
+    "latency_us_median": 108.20792522281408,
+    "latency_us_p95": 114.96013030409812,
+    "rss_after_load_MB": 181.109375,
+    "peak_rss_MB": 181.109375,
+    "peak_inference_extra_MB": 0.0,
+    "total_s": 1.7231355829862878
+   },
+   "e2e": {
+    "rows_per_s": 283593.08265050215,
+    "rows_per_s_iqr": [
+     281916.337840418,
+     285310.8534867923
+    ],
+    "latency_us_median": 206.00005518645048,
+    "latency_us_p95": 219.7090070694685,
+    "rss_after_load_MB": 179.40625,
+    "peak_rss_MB": 204.375,
+    "peak_inference_extra_MB": 24.96875,
+    "total_s": 2.195100999902934
+   }
+  },
+  "PortScan|42|PortScan|[\"bank\", \"smote\", 300, 15]|0|two_stage|clipped|margin": {
+   "dataset": "cic",
+   "fold": "PortScan",
+   "seed": 42,
+   "used_by": [
+    [
+     "OpenSATM",
+     "128KB"
+    ],
+    [
+     "OpenSATM",
+     "256KB"
+    ],
+    [
+     "OpenSATM",
+     "512KB"
+    ],
+    [
+     "OpenSATM",
+     "1MB"
+    ],
+    [
+     "OpenSATM",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "smote",
+     300,
+     15,
+     "two_stage",
+     "clipped",
+     "margin"
+    ],
+    "J": 0.2436950066593374,
+    "pu_recall": 0.24005784141643535,
+    "katk_f1": 0.8236370020734466,
+    "size_compact": 46386.0,
+    "size_max": 50464.0,
+    "size_mean_v1": 46370.0,
+    "size_native": 65725.0,
+    "cfg": {
+     "clauses": 300,
+     "T": 15,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "smote",
+    "arch": "two_stage",
+    "mech": "clipped",
+    "rule": "margin",
+    "best_J": 0.2436950066593374,
+    "n_candidates": 70
+   },
+   "representation": "boolean",
+   "encoder_bytes": 1012,
+   "model_bytes": 57300,
+   "rejection_bytes": 192,
+   "pipeline_bytes": 58504,
+   "model": {
+    "rows_per_s": 15194.328809400451,
+    "rows_per_s_iqr": [
+     15176.018205773868,
+     15197.593417477074
+    ],
+    "latency_us_median": 376.0829567909241,
+    "latency_us_p95": 384.5440922304988,
+    "rss_after_load_MB": 111.1875,
+    "peak_rss_MB": 181.5,
+    "peak_inference_extra_MB": 70.3125,
+    "total_s": 8.161434500012547
+   },
+   "e2e": {
+    "rows_per_s": 14713.632259699172,
+    "rows_per_s_iqr": [
+     14699.259719678223,
+     14723.455004981282
+    ],
+    "latency_us_median": 457.9169908538461,
+    "latency_us_p95": 466.00198838859797,
+    "rss_after_load_MB": 110.296875,
+    "peak_rss_MB": 198.328125,
+    "peak_inference_extra_MB": 88.03125,
+    "total_s": 8.606210749945603
+   }
+  },
+  "PortScan|42|PortScan|[\"rf\", \"continuous\", 30, 0, 0]|0|rf||global": {
+   "dataset": "cic",
+   "fold": "PortScan",
+   "seed": 42,
+   "used_by": [
+    [
+     "RF",
+     "128KB"
+    ],
+    [
+     "RF",
+     "256KB"
+    ],
+    [
+     "RF",
+     "512KB"
+    ],
+    [
+     "RF",
+     "1MB"
+    ],
+    [
+     "RF",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "rf",
+     "continuous",
+     30,
+     0,
+     "global"
+    ],
+    "J": 0.9765661544883681,
+    "pu_recall": 0.9702480276553733,
+    "katk_f1": 0.9841961517735818,
+    "size_compact": 17629.0,
+    "size_max": 21860.0,
+    "size_mean_v1": 17621.0,
+    "size_native": 93039.0,
+    "cfg": {
+     "n_estimators": 30,
+     "max_leaf_nodes": null,
+     "max_features": 0.3,
+     "class_weight": "balanced"
+    },
+    "model": "rf",
+    "repr": "continuous",
+    "rule": "global",
+    "best_J": 0.9765661544883681,
+    "n_candidates": 48
+   },
+   "representation": "continuous",
+   "encoder_bytes": 104,
+   "model_bytes": 21476,
+   "rejection_bytes": 184,
+   "pipeline_bytes": 21764,
+   "model": {
+    "rows_per_s": 1452450.5236884903,
+    "rows_per_s_iqr": [
+     1447941.5701502608,
+     1457664.3005408542
+    ],
+    "latency_us_median": 591.7089874856174,
+    "latency_us_p95": 604.5830028597265,
+    "rss_after_load_MB": 178.9375,
+    "peak_rss_MB": 178.9375,
+    "peak_inference_extra_MB": 0.0,
+    "total_s": 3.295648125000298
+   },
+   "e2e": {
+    "rows_per_s": 1036931.9954418585,
+    "rows_per_s_iqr": [
+     1030681.5303097989,
+     1038229.9489446303
+    ],
+    "latency_us_median": 783.249968662858,
+    "latency_us_p95": 827.1984988823527,
+    "rss_after_load_MB": 177.28125,
+    "peak_rss_MB": 187.390625,
+    "peak_inference_extra_MB": 10.109375,
+    "total_s": 3.903777166036889
+   }
+  },
+  "PortScan|42|PortScan|[\"bank\", \"smote\", 300, 15]|0|single_banks|unclipped|classcond": {
+   "dataset": "cic",
+   "fold": "PortScan",
+   "seed": 42,
+   "used_by": [
+    [
+     "TM",
+     "128KB"
+    ],
+    [
+     "TM",
+     "256KB"
+    ],
+    [
+     "TM",
+     "512KB"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "smote",
+     300,
+     15,
+     "single_banks",
+     "unclipped",
+     "classcond"
+    ],
+    "J": 0.9693260197873337,
+    "pu_recall": 0.9643563972312078,
+    "katk_f1": 0.9749557398505622,
+    "size_compact": 46422.0,
+    "size_max": 50500.0,
+    "size_mean_v1": 46370.0,
+    "size_native": 65761.0,
+    "cfg": {
+     "clauses": 300,
+     "T": 15,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "smote",
+    "arch": "single_banks",
+    "mech": "unclipped",
+    "rule": "classcond",
+    "best_J": 0.9693260197873337,
+    "n_candidates": 200
+   },
+   "representation": "boolean",
+   "encoder_bytes": 1012,
+   "model_bytes": 57300,
+   "rejection_bytes": 228,
+   "pipeline_bytes": 58540,
+   "model": {
+    "rows_per_s": 15196.807208086444,
+    "rows_per_s_iqr": [
+     15189.9964586989,
+     15197.94040634309
+    ],
+    "latency_us_median": 364.58310205489397,
+    "latency_us_p95": 410.1271100807935,
+    "rss_after_load_MB": 110.828125,
+    "peak_rss_MB": 184.15625,
+    "peak_inference_extra_MB": 73.328125,
+    "total_s": 8.129666083026677
+   },
+   "e2e": {
+    "rows_per_s": 14718.855161510943,
+    "rows_per_s_iqr": [
+     14705.64420319393,
+     14725.806345718265
+    ],
+    "latency_us_median": 444.3340003490448,
+    "latency_us_p95": 452.25200010463595,
+    "rss_after_load_MB": 112.21875,
+    "peak_rss_MB": 195.78125,
+    "peak_inference_extra_MB": 83.5625,
+    "total_s": 8.566465999931097
+   }
+  },
+  "PortScan|42|PortScan|[\"bank\", \"smote\", 3000, 150]|0|single_banks|unclipped|classcond": {
+   "dataset": "cic",
+   "fold": "PortScan",
+   "seed": 42,
+   "used_by": [
+    [
+     "TM",
+     "1MB"
+    ],
+    [
+     "TM",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "smote",
+     3000,
+     150,
+     "single_banks",
+     "unclipped",
+     "classcond"
+    ],
+    "J": 0.979261294199283,
+    "pu_recall": 0.980260756830529,
+    "katk_f1": 0.9787436186384411,
+    "size_compact": 459564.0,
+    "size_max": 497304.0,
+    "size_mean_v1": 459512.0,
+    "size_native": 577773.75,
+    "cfg": {
+     "clauses": 3000,
+     "T": 150,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "smote",
+    "arch": "single_banks",
+    "mech": "unclipped",
+    "rule": "classcond",
+    "best_J": 0.979261294199283,
+    "n_candidates": 360
+   },
+   "representation": "boolean",
+   "encoder_bytes": 1012,
+   "model_bytes": 575876,
+   "rejection_bytes": 228,
+   "pipeline_bytes": 577116,
+   "model": {
+    "rows_per_s": 1698.1873229975254,
+    "rows_per_s_iqr": [
+     1697.181281118094,
+     1698.8922559359823
+    ],
+    "latency_us_median": 2616.749959997833,
+    "latency_us_p95": 3323.7749885302037,
+    "rss_after_load_MB": 194.140625,
+    "peak_rss_MB": 421.96875,
+    "peak_inference_extra_MB": 227.828125,
+    "total_s": 67.85533341707196
+   },
+   "e2e": {
+    "rows_per_s": 1689.909351201742,
+    "rows_per_s_iqr": [
+     1685.0677192985104,
+     1690.4166767427655
+    ],
+    "latency_us_median": 3034.208028111607,
+    "latency_us_p95": 3527.1833476144816,
+    "rss_after_load_MB": 193.9375,
+    "peak_rss_MB": 464.359375,
+    "peak_inference_extra_MB": 270.421875,
+    "total_s": 68.99737366696354
+   }
+  },
+  "PortScan|42|PortScan|[\"xgb\", \"continuous\", 100, 0, 3]|0|xgb||global": {
+   "dataset": "cic",
+   "fold": "PortScan",
+   "seed": 42,
+   "used_by": [
+    [
+     "XGBoost",
+     "128KB"
+    ],
+    [
+     "XGBoost",
+     "256KB"
+    ],
+    [
+     "XGBoost",
+     "512KB"
+    ],
+    [
+     "XGBoost",
+     "1MB"
+    ],
+    [
+     "XGBoost",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "xgb",
+     "continuous",
+     100,
+     3,
+     "global"
+    ],
+    "J": 0.9919697485797043,
+    "pu_recall": 0.9970726848588931,
+    "katk_f1": 0.9869495322322672,
+    "size_compact": 18094.0,
+    "size_max": 19592.0,
+    "size_mean_v1": 18086.0,
+    "size_native": 66067.0,
+    "cfg": {
+     "n_estimators": 100,
+     "max_depth": 3,
+     "learning_rate": 0.1,
+     "subsample": 0.9,
+     "colsample_bytree": 0.8
+    },
+    "model": "xgb",
+    "repr": "continuous",
+    "rule": "global",
+    "best_J": 0.9919697485797043,
+    "n_candidates": 24
+   },
+   "representation": "continuous",
+   "encoder_bytes": 104,
+   "model_bytes": 21132,
+   "rejection_bytes": 184,
+   "pipeline_bytes": 21420,
+   "model": {
+    "rows_per_s": 239500.88015710172,
+    "rows_per_s_iqr": [
+     238360.63917446422,
+     239824.47196935577
+    ],
+    "latency_us_median": 144.8750263080001,
+    "latency_us_p95": 152.12707221508026,
+    "rss_after_load_MB": 167.1875,
+    "peak_rss_MB": 167.1875,
+    "peak_inference_extra_MB": 0.0,
+    "total_s": 2.3945704580983147
+   },
+   "e2e": {
+    "rows_per_s": 222061.84394476042,
+    "rows_per_s_iqr": [
+     221699.09842801545,
+     222591.52626240143
+    ],
+    "latency_us_median": 387.1460212394595,
+    "latency_us_p95": 408.8370711542666,
+    "rss_after_load_MB": 168.421875,
+    "peak_rss_MB": 203.78125,
+    "peak_inference_extra_MB": 35.359375,
+    "total_s": 2.7724671660689637
+   }
+  },
+  "PortScan|1234|PortScan|[\"bank\", \"smote\", 300, 15]|0|two_stage|clipped|margin": {
+   "dataset": "cic",
+   "fold": "PortScan",
+   "seed": 1234,
+   "used_by": [
+    [
+     "OpenSATM",
+     "128KB"
+    ],
+    [
+     "OpenSATM",
+     "256KB"
+    ],
+    [
+     "OpenSATM",
+     "512KB"
+    ],
+    [
+     "OpenSATM",
+     "1MB"
+    ],
+    [
+     "OpenSATM",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "smote",
+     300,
+     15,
+     "two_stage",
+     "clipped",
+     "margin"
+    ],
+    "J": 0.2436950066593374,
+    "pu_recall": 0.24005784141643535,
+    "katk_f1": 0.8236370020734466,
+    "size_compact": 46386.0,
+    "size_max": 50464.0,
+    "size_mean_v1": 46370.0,
+    "size_native": 65725.0,
+    "cfg": {
+     "clauses": 300,
+     "T": 15,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "smote",
+    "arch": "two_stage",
+    "mech": "clipped",
+    "rule": "margin",
+    "best_J": 0.2436950066593374,
+    "n_candidates": 70
+   },
+   "representation": "boolean",
+   "encoder_bytes": 1012,
+   "model_bytes": 52088,
+   "rejection_bytes": 192,
+   "pipeline_bytes": 53292,
+   "model": {
+    "rows_per_s": 15168.618137404945,
+    "rows_per_s_iqr": [
+     15163.924548690438,
+     15171.422383192035
+    ],
+    "latency_us_median": 376.33394822478294,
+    "latency_us_p95": 388.21222842670977,
+    "rss_after_load_MB": 111.890625,
+    "peak_rss_MB": 184.921875,
+    "peak_inference_extra_MB": 73.03125,
+    "total_s": 8.172061000019312
+   },
+   "e2e": {
+    "rows_per_s": 14706.674456752715,
+    "rows_per_s_iqr": [
+     14690.691931683217,
+     14710.442906005279
+    ],
+    "latency_us_median": 454.87494207918644,
+    "latency_us_p95": 464.6681481972337,
+    "rss_after_load_MB": 111.1875,
+    "peak_rss_MB": 208.796875,
+    "peak_inference_extra_MB": 97.609375,
+    "total_s": 8.616453249938786
+   }
+  },
+  "PortScan|1234|PortScan|[\"rf\", \"continuous\", 30, 0, 0]|0|rf||global": {
+   "dataset": "cic",
+   "fold": "PortScan",
+   "seed": 1234,
+   "used_by": [
+    [
+     "RF",
+     "128KB"
+    ],
+    [
+     "RF",
+     "256KB"
+    ],
+    [
+     "RF",
+     "512KB"
+    ],
+    [
+     "RF",
+     "1MB"
+    ],
+    [
+     "RF",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "rf",
+     "continuous",
+     30,
+     0,
+     "global"
+    ],
+    "J": 0.9765661544883681,
+    "pu_recall": 0.9702480276553733,
+    "katk_f1": 0.9841961517735818,
+    "size_compact": 17629.0,
+    "size_max": 21860.0,
+    "size_mean_v1": 17621.0,
+    "size_native": 93039.0,
+    "cfg": {
+     "n_estimators": 30,
+     "max_leaf_nodes": null,
+     "max_features": 0.3,
+     "class_weight": "balanced"
+    },
+    "model": "rf",
+    "repr": "continuous",
+    "rule": "global",
+    "best_J": 0.9765661544883681,
+    "n_candidates": 48
+   },
+   "representation": "continuous",
+   "encoder_bytes": 104,
+   "model_bytes": 22012,
+   "rejection_bytes": 184,
+   "pipeline_bytes": 22300,
+   "model": {
+    "rows_per_s": 1485589.6262786654,
+    "rows_per_s_iqr": [
+     1477442.5537463324,
+     1488420.4954424375
+    ],
+    "latency_us_median": 589.9170646443963,
+    "latency_us_p95": 601.6271654516459,
+    "rss_after_load_MB": 179.15625,
+    "peak_rss_MB": 179.15625,
+    "peak_inference_extra_MB": 0.0,
+    "total_s": 3.2882912090281025
+   },
+   "e2e": {
+    "rows_per_s": 1032142.5816223727,
+    "rows_per_s_iqr": [
+     1031756.6932685217,
+     1034527.07988157
+    ],
+    "latency_us_median": 779.9164741300046,
+    "latency_us_p95": 793.7110087368637,
+    "rss_after_load_MB": 177.484375,
+    "peak_rss_MB": 196.296875,
+    "peak_inference_extra_MB": 18.8125,
+    "total_s": 3.8779347500531003
+   }
+  },
+  "PortScan|1234|PortScan|[\"bank\", \"smote\", 300, 15]|0|single_banks|unclipped|classcond": {
+   "dataset": "cic",
+   "fold": "PortScan",
+   "seed": 1234,
+   "used_by": [
+    [
+     "TM",
+     "128KB"
+    ],
+    [
+     "TM",
+     "256KB"
+    ],
+    [
+     "TM",
+     "512KB"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "smote",
+     300,
+     15,
+     "single_banks",
+     "unclipped",
+     "classcond"
+    ],
+    "J": 0.9693260197873337,
+    "pu_recall": 0.9643563972312078,
+    "katk_f1": 0.9749557398505622,
+    "size_compact": 46422.0,
+    "size_max": 50500.0,
+    "size_mean_v1": 46370.0,
+    "size_native": 65761.0,
+    "cfg": {
+     "clauses": 300,
+     "T": 15,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "smote",
+    "arch": "single_banks",
+    "mech": "unclipped",
+    "rule": "classcond",
+    "best_J": 0.9693260197873337,
+    "n_candidates": 200
+   },
+   "representation": "boolean",
+   "encoder_bytes": 1012,
+   "model_bytes": 52088,
+   "rejection_bytes": 228,
+   "pipeline_bytes": 53328,
+   "model": {
+    "rows_per_s": 15172.782908895622,
+    "rows_per_s_iqr": [
+     15164.881311528468,
+     15180.621206346474
+    ],
+    "latency_us_median": 361.4579327404499,
+    "latency_us_p95": 365.83305336534977,
+    "rss_after_load_MB": 111.28125,
+    "peak_rss_MB": 181.28125,
+    "peak_inference_extra_MB": 70.0,
+    "total_s": 8.124455290962942
+   },
+   "e2e": {
+    "rows_per_s": 14711.495608892714,
+    "rows_per_s_iqr": [
+     14690.288906533635,
+     14742.464976324512
+    ],
+    "latency_us_median": 442.37496331334114,
+    "latency_us_p95": 452.08605006337166,
+    "rss_after_load_MB": 111.015625,
+    "peak_rss_MB": 190.4375,
+    "peak_inference_extra_MB": 79.421875,
+    "total_s": 8.557470500003546
+   }
+  },
+  "PortScan|1234|PortScan|[\"bank\", \"smote\", 3000, 150]|0|single_banks|unclipped|classcond": {
+   "dataset": "cic",
+   "fold": "PortScan",
+   "seed": 1234,
+   "used_by": [
+    [
+     "TM",
+     "1MB"
+    ],
+    [
+     "TM",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "banks",
+     "smote",
+     3000,
+     150,
+     "single_banks",
+     "unclipped",
+     "classcond"
+    ],
+    "J": 0.979261294199283,
+    "pu_recall": 0.980260756830529,
+    "katk_f1": 0.9787436186384411,
+    "size_compact": 459564.0,
+    "size_max": 497304.0,
+    "size_mean_v1": 459512.0,
+    "size_native": 577773.75,
+    "cfg": {
+     "clauses": 3000,
+     "T": 150,
+     "s": 5.0,
+     "epochs": 1
+    },
+    "family": "banks",
+    "resampling": "smote",
+    "arch": "single_banks",
+    "mech": "unclipped",
+    "rule": "classcond",
+    "best_J": 0.979261294199283,
+    "n_candidates": 360
+   },
+   "representation": "boolean",
+   "encoder_bytes": 1012,
+   "model_bytes": 535956,
+   "rejection_bytes": 228,
+   "pipeline_bytes": 537196,
+   "model": {
+    "rows_per_s": 1696.9073466823531,
+    "rows_per_s_iqr": [
+     1696.3901672572622,
+     1697.0489761112694
+    ],
+    "latency_us_median": 2865.604474209249,
+    "latency_us_p95": 2897.016756469384,
+    "rss_after_load_MB": 194.265625,
+    "peak_rss_MB": 422.28125,
+    "peak_inference_extra_MB": 228.015625,
+    "total_s": 68.17645966704004
+   },
+   "e2e": {
+    "rows_per_s": 1691.0548005458418,
+    "rows_per_s_iqr": [
+     1687.6439480205709,
+     1692.449749887037
+    ],
+    "latency_us_median": 3043.5839435085654,
+    "latency_us_p95": 3568.3770023752004,
+    "rss_after_load_MB": 193.21875,
+    "peak_rss_MB": 477.203125,
+    "peak_inference_extra_MB": 283.984375,
+    "total_s": 69.00145187496673
+   }
+  },
+  "PortScan|1234|PortScan|[\"xgb\", \"continuous\", 100, 0, 3]|0|xgb||global": {
+   "dataset": "cic",
+   "fold": "PortScan",
+   "seed": 1234,
+   "used_by": [
+    [
+     "XGBoost",
+     "128KB"
+    ],
+    [
+     "XGBoost",
+     "256KB"
+    ],
+    [
+     "XGBoost",
+     "512KB"
+    ],
+    [
+     "XGBoost",
+     "1MB"
+    ],
+    [
+     "XGBoost",
+     "unrestricted"
+    ]
+   ],
+   "config": {
+    "cand": [
+     "xgb",
+     "continuous",
+     100,
+     3,
+     "global"
+    ],
+    "J": 0.9919697485797043,
+    "pu_recall": 0.9970726848588931,
+    "katk_f1": 0.9869495322322672,
+    "size_compact": 18094.0,
+    "size_max": 19592.0,
+    "size_mean_v1": 18086.0,
+    "size_native": 66067.0,
+    "cfg": {
+     "n_estimators": 100,
+     "max_depth": 3,
+     "learning_rate": 0.1,
+     "subsample": 0.9,
+     "colsample_bytree": 0.8
+    },
+    "model": "xgb",
+    "repr": "continuous",
+    "rule": "global",
+    "best_J": 0.9919697485797043,
+    "n_candidates": 24
+   },
+   "representation": "continuous",
+   "encoder_bytes": 104,
+   "model_bytes": 21196,
+   "rejection_bytes": 184,
+   "pipeline_bytes": 21484,
+   "model": {
+    "rows_per_s": 240379.31663675176,
+    "rows_per_s_iqr": [
+     240252.2814588573,
+     240734.85109260256
+    ],
+    "latency_us_median": 144.24999244511127,
+    "latency_us_p95": 150.49998764880002,
+    "rss_after_load_MB": 166.84375,
+    "peak_rss_MB": 166.84375,
+    "peak_inference_extra_MB": 0.0,
+    "total_s": 2.3306598330382258
+   },
+   "e2e": {
+    "rows_per_s": 224898.72220265318,
+    "rows_per_s_iqr": [
+     224210.6234745679,
+     225330.25264535836
+    ],
+    "latency_us_median": 323.1454757042229,
+    "latency_us_p95": 373.43991571105937,
+    "rss_after_load_MB": 168.765625,
+    "peak_rss_MB": 189.59375,
+    "peak_inference_extra_MB": 20.828125,
+    "total_s": 2.654524957993999
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+  medium: 4.1s
+  medium: 3.8s
+  medium: 3.3s
+cic {BruteForce,PortScan}: fit (1386373, 443) val (71428, 443) pu [12732, 556] prep 27s
+  TM trained in 127s
+  TM scored in 193s
+  trees in 230s
+  done in 577s -> /Users/vikram/tm_scratch/phase6/cic/pair_bruteforce__portscan

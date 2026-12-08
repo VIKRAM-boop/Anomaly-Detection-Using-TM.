@@ -1,0 +1,208 @@
+
+== OpenSATM
+  128KB:
+    Analysis        J=0.462 (pu_rec 0.59, katkF1 0.397)      61 KB  banks smote C=100 T=25 two_stage clipped global
+    Backdoor        J=0.424 (pu_rec 0.46, katkF1 0.422)      51 KB  banks none C=100 T=25 two_stage clipped global
+    DoS             J=0.463 (pu_rec 0.64, katkF1 0.382)      62 KB  banks smote C=100 T=25 two_stage clipped global
+    Exploits        J=0.470 (pu_rec 0.71, katkF1 0.362)      61 KB  banks smote C=100 T=25 two_stage clipped global
+    Fuzzers         J=0.431 (pu_rec 0.58, katkF1 0.351)      14 KB  banks smote C=100 T=5 two_stage clipped global
+    Generic         J=0.356 (pu_rec 0.39, katkF1 0.343)      43 KB  banks none C=300 T=15 two_stage unclipped classcond
+    Reconnaissance  J=0.455 (pu_rec 0.65, katkF1 0.364)      43 KB  banks none C=300 T=15 two_stage unclipped global
+    Shellcode       J=0.471 (pu_rec 0.66, katkF1 0.385)      59 KB  banks smote C=100 T=25 two_stage clipped global
+    Worms           J=0.481 (pu_rec 0.60, katkF1 0.423)      53 KB  banks none C=100 T=25 two_stage clipped global
+  256KB:
+    Analysis        J=0.462 (pu_rec 0.59, katkF1 0.397)      61 KB  banks smote C=100 T=25 two_stage clipped global
+    Backdoor        J=0.463 (pu_rec 0.59, katkF1 0.421)     192 KB  banks smote C=300 T=75 two_stage clipped global
+    DoS             J=0.463 (pu_rec 0.64, katkF1 0.382)      62 KB  banks smote C=100 T=25 two_stage clipped global
+    Exploits        J=0.470 (pu_rec 0.71, katkF1 0.362)      61 KB  banks smote C=100 T=25 two_stage clipped global
+    Fuzzers         J=0.431 (pu_rec 0.58, katkF1 0.351)      14 KB  banks smote C=100 T=5 two_stage clipped global
+    Generic         J=0.371 (pu_rec 0.42, katkF1 0.356)     174 KB  banks smote C=1000 T=50 two_stage zcal global
+    Reconnaissance  J=0.455 (pu_rec 0.65, katkF1 0.364)      43 KB  banks none C=300 T=15 two_stage unclipped global
+    Shellcode       J=0.476 (pu_rec 0.65, katkF1 0.391)     152 KB  banks none C=300 T=75 two_stage clipped global
+    Worms           J=0.481 (pu_rec 0.60, katkF1 0.423)      53 KB  banks none C=100 T=25 two_stage clipped global
+  512KB:
+    Analysis        J=0.462 (pu_rec 0.59, katkF1 0.397)      61 KB  banks smote C=100 T=25 two_stage clipped global
+    Backdoor        J=0.468 (pu_rec 0.58, katkF1 0.423)     510 KB  banks none C=1000 T=250 two_stage clipped global
+    DoS             J=0.463 (pu_rec 0.64, katkF1 0.382)      62 KB  banks smote C=100 T=25 two_stage clipped global
+    Exploits        J=0.470 (pu_rec 0.71, katkF1 0.362)      61 KB  banks smote C=100 T=25 two_stage clipped global
+    Fuzzers         J=0.431 (pu_rec 0.58, katkF1 0.351)      14 KB  banks smote C=100 T=5 two_stage clipped global
+    Generic         J=0.371 (pu_rec 0.42, katkF1 0.356)     174 KB  banks smote C=1000 T=50 two_stage zcal global
+    Reconnaissance  J=0.458 (pu_rec 0.63, katkF1 0.361)      51 KB  banks none C=100 T=25 two_stage clipped margin
+    Shellcode       J=0.476 (pu_rec 0.65, katkF1 0.391)     152 KB  banks none C=300 T=75 two_stage clipped global
+    Worms           J=0.481 (pu_rec 0.60, katkF1 0.423)      53 KB  banks none C=100 T=25 two_stage clipped global
+  1MB:
+    Analysis        J=0.462 (pu_rec 0.59, katkF1 0.397)      61 KB  banks smote C=100 T=25 two_stage clipped global
+    Backdoor        J=0.481 (pu_rec 0.62, katkF1 0.427)     639 KB  banks smote C=1000 T=250 two_stage clipped global
+    DoS             J=0.463 (pu_rec 0.64, katkF1 0.382)      62 KB  banks smote C=100 T=25 two_stage clipped global
+    Exploits        J=0.470 (pu_rec 0.71, katkF1 0.362)      61 KB  banks smote C=100 T=25 two_stage clipped global
+    Fuzzers         J=0.431 (pu_rec 0.58, katkF1 0.351)      14 KB  banks smote C=100 T=5 two_stage clipped global
+    Generic         J=0.371 (pu_rec 0.42, katkF1 0.356)     174 KB  banks smote C=1000 T=50 two_stage zcal global
+    Reconnaissance  J=0.458 (pu_rec 0.63, katkF1 0.361)      51 KB  banks none C=100 T=25 two_stage clipped margin
+    Shellcode       J=0.476 (pu_rec 0.65, katkF1 0.391)     152 KB  banks none C=300 T=75 two_stage clipped global
+    Worms           J=0.481 (pu_rec 0.60, katkF1 0.423)      53 KB  banks none C=100 T=25 two_stage clipped global
+  unrestricted:
+    Analysis        J=0.462 (pu_rec 0.59, katkF1 0.397)      61 KB  banks smote C=100 T=25 two_stage clipped global
+    Backdoor        J=0.481 (pu_rec 0.62, katkF1 0.427)     639 KB  banks smote C=1000 T=250 two_stage clipped global
+    DoS             J=0.463 (pu_rec 0.64, katkF1 0.382)      62 KB  banks smote C=100 T=25 two_stage clipped global
+    Exploits        J=0.470 (pu_rec 0.71, katkF1 0.362)      61 KB  banks smote C=100 T=25 two_stage clipped global
+    Fuzzers         J=0.431 (pu_rec 0.58, katkF1 0.351)      14 KB  banks smote C=100 T=5 two_stage clipped global
+    Generic         J=0.371 (pu_rec 0.42, katkF1 0.356)     174 KB  banks smote C=1000 T=50 two_stage zcal global
+    Reconnaissance  J=0.458 (pu_rec 0.63, katkF1 0.361)      51 KB  banks none C=100 T=25 two_stage clipped margin
+    Shellcode       J=0.476 (pu_rec 0.65, katkF1 0.391)     152 KB  banks none C=300 T=75 two_stage clipped global
+    Worms           J=0.481 (pu_rec 0.60, katkF1 0.423)      53 KB  banks none C=100 T=25 two_stage clipped global
+
+== RF
+  128KB:
+    Analysis        J=0.553 (pu_rec 0.54, katkF1 0.595)     103 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Backdoor        J=0.554 (pu_rec 0.54, katkF1 0.595)     102 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    DoS             J=0.602 (pu_rec 0.67, katkF1 0.574)     100 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Exploits        J=0.634 (pu_rec 0.79, katkF1 0.538)      97 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Fuzzers         J=0.505 (pu_rec 0.55, katkF1 0.507)     102 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Generic         J=0.396 (pu_rec 0.35, katkF1 0.498)     105 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Reconnaissance  J=0.497 (pu_rec 0.61, katkF1 0.429)      51 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Shellcode       J=0.540 (pu_rec 0.58, katkF1 0.521)     113 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    Worms           J=0.491 (pu_rec 0.48, katkF1 0.526)     114 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+  256KB:
+    Analysis        J=0.553 (pu_rec 0.54, katkF1 0.595)     103 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Backdoor        J=0.554 (pu_rec 0.54, katkF1 0.595)     102 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    DoS             J=0.602 (pu_rec 0.67, katkF1 0.574)     100 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Exploits        J=0.634 (pu_rec 0.79, katkF1 0.538)      97 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Fuzzers         J=0.505 (pu_rec 0.55, katkF1 0.507)     102 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Generic         J=0.396 (pu_rec 0.35, katkF1 0.498)     105 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Reconnaissance  J=0.506 (pu_rec 0.64, katkF1 0.433)     166 KB  continuous {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Shellcode       J=0.540 (pu_rec 0.58, katkF1 0.521)     113 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    Worms           J=0.491 (pu_rec 0.48, katkF1 0.526)     114 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+  512KB:
+    Analysis        J=0.570 (pu_rec 0.57, katkF1 0.600)     301 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Backdoor        J=0.554 (pu_rec 0.54, katkF1 0.595)     102 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    DoS             J=0.607 (pu_rec 0.74, katkF1 0.526)     387 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 4096, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Exploits        J=0.641 (pu_rec 0.80, katkF1 0.543)     280 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Fuzzers         J=0.520 (pu_rec 0.57, katkF1 0.516)     296 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    Generic         J=0.445 (pu_rec 0.40, katkF1 0.519)     426 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 4096, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    Reconnaissance  J=0.506 (pu_rec 0.64, katkF1 0.433)     166 KB  continuous {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Shellcode       J=0.540 (pu_rec 0.58, katkF1 0.521)     113 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    Worms           J=0.505 (pu_rec 0.51, katkF1 0.533)     447 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 4096, 'max_features': 0.3, 'class_weight': 'balanced'} global
+  1MB:
+    Analysis        J=0.570 (pu_rec 0.57, katkF1 0.600)     301 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Backdoor        J=0.554 (pu_rec 0.54, katkF1 0.595)     102 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    DoS             J=0.607 (pu_rec 0.74, katkF1 0.526)     387 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 4096, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Exploits        J=0.641 (pu_rec 0.80, katkF1 0.543)     280 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Fuzzers         J=0.527 (pu_rec 0.57, katkF1 0.501)     649 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Generic         J=0.445 (pu_rec 0.40, katkF1 0.519)     426 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 4096, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    Reconnaissance  J=0.542 (pu_rec 0.64, katkF1 0.483)     701 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Shellcode       J=0.540 (pu_rec 0.58, katkF1 0.521)     113 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    Worms           J=0.519 (pu_rec 0.55, katkF1 0.511)     802 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} global
+  unrestricted:
+    Analysis        J=0.570 (pu_rec 0.57, katkF1 0.600)     301 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Backdoor        J=0.554 (pu_rec 0.54, katkF1 0.595)     102 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    DoS             J=0.621 (pu_rec 0.75, katkF1 0.542)    1156 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': 4096, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Exploits        J=0.641 (pu_rec 0.80, katkF1 0.543)     280 KB  continuous {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Fuzzers         J=0.543 (pu_rec 0.61, katkF1 0.533)    3981 KB  continuous {'n_estimators': 100, 'max_leaf_nodes': 4096, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Generic         J=0.445 (pu_rec 0.40, katkF1 0.519)     426 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 4096, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    Reconnaissance  J=0.542 (pu_rec 0.64, katkF1 0.483)     701 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} global
+    Shellcode       J=0.540 (pu_rec 0.58, katkF1 0.521)     113 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} margin
+    Worms           J=0.519 (pu_rec 0.55, katkF1 0.511)     802 KB  continuous {'n_estimators': 10, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} global
+
+== TM
+  128KB:
+    Analysis        J=0.479 (pu_rec 0.63, katkF1 0.415)      48 KB  banks smote C=300 T=15 single_banks clipped global
+    Backdoor        J=0.459 (pu_rec 0.51, katkF1 0.440)      44 KB  banks none C=300 T=15 single_banks unclipped global
+    DoS             J=0.500 (pu_rec 0.71, katkF1 0.402)      24 KB  mc smote C=300 T=15 single_mc clipped global
+    Exploits        J=0.473 (pu_rec 0.71, katkF1 0.367)      14 KB  banks none C=100 T=5 single_banks clipped global
+    Fuzzers         J=0.437 (pu_rec 0.59, katkF1 0.363)      14 KB  banks smote C=100 T=5 single_banks clipped global
+    Generic         J=0.356 (pu_rec 0.39, katkF1 0.343)      43 KB  banks none C=300 T=15 two_stage unclipped classcond
+    Reconnaissance  J=0.479 (pu_rec 0.64, katkF1 0.385)      43 KB  banks none C=300 T=15 single_banks unclipped global
+    Shellcode       J=0.471 (pu_rec 0.66, katkF1 0.385)      59 KB  banks smote C=100 T=25 two_stage clipped global
+    Worms           J=0.485 (pu_rec 0.61, katkF1 0.431)      13 KB  banks none C=100 T=5 single_banks unclipped global
+  256KB:
+    Analysis        J=0.479 (pu_rec 0.63, katkF1 0.415)      48 KB  banks smote C=300 T=15 single_banks clipped global
+    Backdoor        J=0.459 (pu_rec 0.51, katkF1 0.440)      44 KB  banks none C=300 T=15 single_banks unclipped global
+    DoS             J=0.500 (pu_rec 0.71, katkF1 0.402)      24 KB  mc smote C=300 T=15 single_mc clipped global
+    Exploits        J=0.473 (pu_rec 0.71, katkF1 0.367)      14 KB  banks none C=100 T=5 single_banks clipped global
+    Fuzzers         J=0.437 (pu_rec 0.59, katkF1 0.363)      14 KB  banks smote C=100 T=5 single_banks clipped global
+    Generic         J=0.371 (pu_rec 0.42, katkF1 0.356)     174 KB  banks smote C=1000 T=50 two_stage zcal global
+    Reconnaissance  J=0.479 (pu_rec 0.64, katkF1 0.385)      43 KB  banks none C=300 T=15 single_banks unclipped global
+    Shellcode       J=0.476 (pu_rec 0.65, katkF1 0.391)     152 KB  banks none C=300 T=75 two_stage clipped global
+    Worms           J=0.485 (pu_rec 0.61, katkF1 0.431)      13 KB  banks none C=100 T=5 single_banks unclipped global
+  512KB:
+    Analysis        J=0.479 (pu_rec 0.63, katkF1 0.415)      48 KB  banks smote C=300 T=15 single_banks clipped global
+    Backdoor        J=0.468 (pu_rec 0.58, katkF1 0.423)     510 KB  banks none C=1000 T=250 two_stage clipped global
+    DoS             J=0.500 (pu_rec 0.71, katkF1 0.402)      24 KB  mc smote C=300 T=15 single_mc clipped global
+    Exploits        J=0.473 (pu_rec 0.71, katkF1 0.367)      14 KB  banks none C=100 T=5 single_banks clipped global
+    Fuzzers         J=0.437 (pu_rec 0.59, katkF1 0.363)      14 KB  banks smote C=100 T=5 single_banks clipped global
+    Generic         J=0.371 (pu_rec 0.42, katkF1 0.356)     174 KB  banks smote C=1000 T=50 two_stage zcal global
+    Reconnaissance  J=0.479 (pu_rec 0.64, katkF1 0.385)      43 KB  banks none C=300 T=15 single_banks unclipped global
+    Shellcode       J=0.476 (pu_rec 0.65, katkF1 0.391)     152 KB  banks none C=300 T=75 two_stage clipped global
+    Worms           J=0.485 (pu_rec 0.61, katkF1 0.431)      13 KB  banks none C=100 T=5 single_banks unclipped global
+  1MB:
+    Analysis        J=0.479 (pu_rec 0.63, katkF1 0.415)      48 KB  banks smote C=300 T=15 single_banks clipped global
+    Backdoor        J=0.481 (pu_rec 0.62, katkF1 0.427)     639 KB  banks smote C=1000 T=250 two_stage clipped global
+    DoS             J=0.500 (pu_rec 0.71, katkF1 0.402)      24 KB  mc smote C=300 T=15 single_mc clipped global
+    Exploits        J=0.473 (pu_rec 0.71, katkF1 0.367)      14 KB  banks none C=100 T=5 single_banks clipped global
+    Fuzzers         J=0.437 (pu_rec 0.59, katkF1 0.363)      14 KB  banks smote C=100 T=5 single_banks clipped global
+    Generic         J=0.371 (pu_rec 0.42, katkF1 0.356)     174 KB  banks smote C=1000 T=50 two_stage zcal global
+    Reconnaissance  J=0.479 (pu_rec 0.64, katkF1 0.385)      43 KB  banks none C=300 T=15 single_banks unclipped global
+    Shellcode       J=0.476 (pu_rec 0.65, katkF1 0.391)     152 KB  banks none C=300 T=75 two_stage clipped global
+    Worms           J=0.485 (pu_rec 0.61, katkF1 0.431)      13 KB  banks none C=100 T=5 single_banks unclipped global
+  unrestricted:
+    Analysis        J=0.479 (pu_rec 0.63, katkF1 0.415)      48 KB  banks smote C=300 T=15 single_banks clipped global
+    Backdoor        J=0.481 (pu_rec 0.62, katkF1 0.427)     639 KB  banks smote C=1000 T=250 two_stage clipped global
+    DoS             J=0.500 (pu_rec 0.71, katkF1 0.402)      24 KB  mc smote C=300 T=15 single_mc clipped global
+    Exploits        J=0.473 (pu_rec 0.71, katkF1 0.367)      14 KB  banks none C=100 T=5 single_banks clipped global
+    Fuzzers         J=0.437 (pu_rec 0.59, katkF1 0.363)      14 KB  banks smote C=100 T=5 single_banks clipped global
+    Generic         J=0.371 (pu_rec 0.42, katkF1 0.356)     174 KB  banks smote C=1000 T=50 two_stage zcal global
+    Reconnaissance  J=0.479 (pu_rec 0.64, katkF1 0.385)      43 KB  banks none C=300 T=15 single_banks unclipped global
+    Shellcode       J=0.476 (pu_rec 0.65, katkF1 0.391)     152 KB  banks none C=300 T=75 two_stage clipped global
+    Worms           J=0.485 (pu_rec 0.61, katkF1 0.431)      13 KB  banks none C=100 T=5 single_banks unclipped global
+
+== XGBoost
+  128KB:
+    Analysis        J=0.520 (pu_rec 0.53, katkF1 0.534)      26 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Backdoor        J=0.542 (pu_rec 0.57, katkF1 0.538)      26 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    DoS             J=0.612 (pu_rec 0.72, katkF1 0.551)      68 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Exploits        J=0.610 (pu_rec 0.74, katkF1 0.529)      69 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Fuzzers         J=0.466 (pu_rec 0.49, katkF1 0.477)      67 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Generic         J=0.380 (pu_rec 0.37, katkF1 0.416)      41 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Reconnaissance  J=0.519 (pu_rec 0.58, katkF1 0.484)      68 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Shellcode       J=0.519 (pu_rec 0.62, katkF1 0.456)      41 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Worms           J=0.489 (pu_rec 0.51, katkF1 0.492)      40 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+  256KB:
+    Analysis        J=0.520 (pu_rec 0.53, katkF1 0.534)      26 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Backdoor        J=0.542 (pu_rec 0.57, katkF1 0.538)      26 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    DoS             J=0.612 (pu_rec 0.72, katkF1 0.551)      68 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Exploits        J=0.639 (pu_rec 0.78, katkF1 0.551)     213 KB  continuous {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Fuzzers         J=0.478 (pu_rec 0.49, katkF1 0.525)     208 KB  continuous {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Generic         J=0.380 (pu_rec 0.37, katkF1 0.416)      41 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Reconnaissance  J=0.519 (pu_rec 0.58, katkF1 0.484)      68 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Shellcode       J=0.519 (pu_rec 0.62, katkF1 0.456)      41 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Worms           J=0.489 (pu_rec 0.51, katkF1 0.492)      40 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+  512KB:
+    Analysis        J=0.520 (pu_rec 0.53, katkF1 0.534)      26 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Backdoor        J=0.542 (pu_rec 0.57, katkF1 0.538)      26 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    DoS             J=0.612 (pu_rec 0.72, katkF1 0.551)      68 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Exploits        J=0.639 (pu_rec 0.78, katkF1 0.551)     213 KB  continuous {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Fuzzers         J=0.478 (pu_rec 0.49, katkF1 0.525)     208 KB  continuous {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Generic         J=0.380 (pu_rec 0.37, katkF1 0.416)      41 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Reconnaissance  J=0.519 (pu_rec 0.58, katkF1 0.484)      68 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Shellcode       J=0.519 (pu_rec 0.62, katkF1 0.456)      41 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Worms           J=0.489 (pu_rec 0.51, katkF1 0.492)      40 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+  1MB:
+    Analysis        J=0.520 (pu_rec 0.53, katkF1 0.534)      26 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Backdoor        J=0.542 (pu_rec 0.57, katkF1 0.538)      26 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    DoS             J=0.612 (pu_rec 0.72, katkF1 0.551)      68 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Exploits        J=0.639 (pu_rec 0.78, katkF1 0.551)     213 KB  continuous {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Fuzzers         J=0.478 (pu_rec 0.49, katkF1 0.525)     208 KB  continuous {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Generic         J=0.380 (pu_rec 0.37, katkF1 0.416)      41 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Reconnaissance  J=0.519 (pu_rec 0.58, katkF1 0.484)      68 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Shellcode       J=0.519 (pu_rec 0.62, katkF1 0.456)      41 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Worms           J=0.489 (pu_rec 0.51, katkF1 0.492)      40 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+  unrestricted:
+    Analysis        J=0.520 (pu_rec 0.53, katkF1 0.534)      26 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Backdoor        J=0.542 (pu_rec 0.57, katkF1 0.538)      26 KB  continuous {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    DoS             J=0.612 (pu_rec 0.72, katkF1 0.551)      68 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Exploits        J=0.639 (pu_rec 0.78, katkF1 0.551)     213 KB  continuous {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Fuzzers         J=0.478 (pu_rec 0.49, katkF1 0.525)     208 KB  continuous {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Generic         J=0.380 (pu_rec 0.37, katkF1 0.416)      41 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Reconnaissance  J=0.519 (pu_rec 0.58, katkF1 0.484)      68 KB  continuous {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Shellcode       J=0.519 (pu_rec 0.62, katkF1 0.456)      41 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+    Worms           J=0.489 (pu_rec 0.51, katkF1 0.492)      40 KB  continuous {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global

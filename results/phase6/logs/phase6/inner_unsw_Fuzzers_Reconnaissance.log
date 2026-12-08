@@ -1,0 +1,8 @@
+  medium: 1.7s
+  medium: 0.9s
+  medium: 1.0s
+unsw {Fuzzers,Reconnaissance}: fit (1804085, 425) val (91919, 425) pu [1822, 2188] prep 21s
+  TM trained in 251s
+  TM scored in 335s
+  trees in 521s
+  done in 1128s -> /Users/vikram/tm_scratch/phase6/unsw/pair_fuzzers__reconnaissance

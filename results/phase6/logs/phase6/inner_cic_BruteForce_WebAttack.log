@@ -1,0 +1,8 @@
+  medium: 9.8s
+  medium: 8.5s
+  medium: 8.3s
+cic {BruteForce,WebAttack}: fit (1500825, 443) val (84144, 443) pu [16, 556] prep 44s
+  TM trained in 132s
+  TM scored in 194s
+  trees in 315s
+  done in 685s -> /Users/vikram/tm_scratch/phase6/cic/pair_bruteforce__webattack

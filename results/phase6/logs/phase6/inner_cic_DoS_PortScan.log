@@ -1,0 +1,8 @@
+  medium: 3.0s
+  medium: 2.7s
+  medium: 2.3s
+cic {DoS,PortScan}: fit (1267699, 443) val (58241, 443) pu [12732, 13743] prep 22s
+  TM trained in 122s
+  TM scored in 177s
+  trees in 124s
+  done in 445s -> /Users/vikram/tm_scratch/phase6/cic/pair_dos__portscan

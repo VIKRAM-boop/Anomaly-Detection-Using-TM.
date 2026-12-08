@@ -1,0 +1,1 @@
+{"best": {"clauses": 1000, "T": 50, "s": 5.0, "epochs": 1}, "note": "not tuned on CICIDS2017: the modal UNSW-NB15 open-set configuration (6 of 9 folds)"}

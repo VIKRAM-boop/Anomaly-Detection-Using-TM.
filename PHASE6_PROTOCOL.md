@@ -211,3 +211,109 @@ pipeline that exceeds its budget is reported as such.
    - The module is now registered when the script loads.
    - The benchmark was re-run alone on an idle machine, with the same fold,
      seed and measurements as specified.
+
+## Revision 1 (2026-12-07): corrections requested after the first results
+
+These rules were fixed and written down before any revised outer result was
+produced. The version-1 outputs are kept unchanged as the "before" results:
+`selection_v1_meansize.json`, `outer_v1_3seed_meansize.json`,
+`outer_cache_v1.json` and `benchmark_v1.json`.
+
+### R1. Five seeds
+
+- The outer refits (55) and Task 2 (50, 53, 32) use seeds 7, 42, 99, 1234
+  and 2024 for every TM, OpenSATM, RF and XGBoost model. Version 1 used
+  7, 42 and 1234.
+- These are the five seeds of Phases 3–4.
+- The Phase 5 models used by Task 2 were trained for seeds 99 and 2024 with
+  the unchanged Phase 5 commands (10, 25).
+- Results are reported as the mean ± sd over seeds, together with per-seed
+  and per-family values.
+- The inner loop (51) is unchanged: one model per candidate, seed 42. The
+  hyperparameter search was not repeated.
+
+### R2. Strict size budgets (54, 55)
+
+1. **Inner eligibility.** A candidate is eligible under a budget only if
+   its largest pipeline over the inner runs fits. Version 1 used the mean.
+2. **What the pipeline counts:**
+   - the encoder;
+   - the compact model;
+   - the rejection and calibration state: the gate threshold (two-stage),
+     the rule threshold (one per class for classcond), and the zcal mean
+     and sd for each score column.
+
+   The rejection and calibration state is sized as incompressible float64
+   values for the largest number of known classes
+   (`54_nested_select.rejection_bytes`). The serialisation is the same for
+   every system: pickle protocol 5, then LZMA preset 9, over the arrays
+   that inference needs.
+3. **Fixed fallback order**, decided on inner results only. The selection
+   rule is applied repeatedly: the highest J, with ties within 0.005 broken
+   by the smaller largest size. The order is stored as `fallback` in
+   `selection.json`.
+4. **Outer verification.**
+   - Each selected configuration is refitted for all five seeds.
+   - Its actual pipeline is sized. The encoder is refitted on the outer
+     fold's fit rows and checked to reproduce the stored encodings exactly.
+   - If the largest seed's pipeline exceeds the budget, the configuration
+     is discarded without being evaluated, and the next one in the fixed
+     order is tried.
+   - Sizes are the only information used. No outer test result is computed
+     for a rejected configuration, or consulted in choosing.
+5. **Infeasible budgets.** If no eligible configuration remains, the budget
+   is reported as infeasible for that fold, and the system's family average
+   under that budget is reported only together with this note.
+
+### R3. Inference cost (56)
+
+- **Scope:** both datasets.
+  - UNSW-NB15 folds: DoS, Fuzzers and Reconnaissance.
+  - CICIDS2017 folds: DoS and PortScan.
+  - Seeds 42 and 1234.
+  - Every distinct configuration accepted under any budget.
+- **Two measurements:**
+  - model-only: encoded input, then scores, the score transform and the
+    rejection decision;
+  - end-to-end: raw per-flow record with its window features, then the
+    encoder transform, then everything in model-only.
+
+  The window computation itself is upstream and excluded.
+- **Procedure:**
+  - a fresh process, one thread, a batch of 10,000 rows;
+  - 3 warm-up batches, then 7 timed batches (median and IQR);
+  - 50 warm-up rows, then 3 × 1,000 single-row calls (median and p95);
+  - peak RSS increase, and RSS after load;
+  - the same machine for every model.
+- **TM implementation.** The TM is run with this framework's NumPy clause
+  evaluation. The results describe that implementation, not
+  Tsetlin-machine inference in general.
+
+### R4. CICIDS2017 chronology (59)
+
+- **Test performed.** A single global time cut was examined in two forms:
+  - global 72/8/20 time quantiles;
+  - every weekday boundary.
+
+  For each, the per-partition class counts were taken, and each held-out
+  fold was checked for:
+  - test rows of the held-out family (at least 30);
+  - fit rows for every known attack family (at least 100).
+- **Rule fixed in advance.** If no candidate makes every fold feasible, the
+  per-class chronological protocol is kept and reported as a limitation.
+  It is never described as a chronological evaluation of future traffic.
+
+### R5. Reproducibility (60, 58)
+
+- **Raw outputs in the repository.** `results/phase6/` holds:
+  - the JSON outputs;
+  - per-seed and per-family CSV;
+  - the selection and fallback records;
+  - thresholds;
+  - sizes;
+  - benchmark runs;
+  - logs and drivers.
+- **Tables and figures from those outputs alone.** `58_phase6_tables.py`
+  rebuilds every table and figure from `results/phase6/`.
+- **Commands, dependencies and hardware** are in `REPRODUCE_PHASE6.md` and
+  `requirements-phase6.txt`.
