@@ -1,0 +1,860 @@
+{
+ "unsw": {
+  "tol": 0.005,
+  "selection_budget": 0.05,
+  "violations": {
+   "single_banks|classcond|0.01": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "single_banks|classcond|0.05": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "single_banks|classcond|0.10": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "single_banks|global|0.01": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "single_banks|global|0.05": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "single_banks|global|0.10": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "single_banks|margin|0.01": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "single_banks|margin|0.05": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "single_banks|margin|0.10": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "single_banks|relmargin|0.01": {
+    "over": 0,
+    "of": 1152,
+    "max_known_rej": 0.0
+   },
+   "single_banks|relmargin|0.05": {
+    "over": 0,
+    "of": 1152,
+    "max_known_rej": 0.0
+   },
+   "single_banks|relmargin|0.10": {
+    "over": 0,
+    "of": 1152,
+    "max_known_rej": 0.0
+   },
+   "single_mc|classcond|0.01": {
+    "over": 0,
+    "of": 1728,
+    "max_known_rej": 0.0
+   },
+   "single_mc|classcond|0.05": {
+    "over": 0,
+    "of": 1728,
+    "max_known_rej": 0.0
+   },
+   "single_mc|classcond|0.10": {
+    "over": 0,
+    "of": 1728,
+    "max_known_rej": 0.0
+   },
+   "single_mc|global|0.01": {
+    "over": 0,
+    "of": 1728,
+    "max_known_rej": 0.0
+   },
+   "single_mc|global|0.05": {
+    "over": 0,
+    "of": 1728,
+    "max_known_rej": 0.0
+   },
+   "single_mc|global|0.10": {
+    "over": 0,
+    "of": 1728,
+    "max_known_rej": 0.0
+   },
+   "single_mc|margin|0.01": {
+    "over": 0,
+    "of": 1728,
+    "max_known_rej": 0.0
+   },
+   "single_mc|margin|0.05": {
+    "over": 0,
+    "of": 1728,
+    "max_known_rej": 0.0
+   },
+   "single_mc|margin|0.10": {
+    "over": 0,
+    "of": 1728,
+    "max_known_rej": 0.0
+   },
+   "single_mc|relmargin|0.01": {
+    "over": 0,
+    "of": 576,
+    "max_known_rej": 0.0
+   },
+   "single_mc|relmargin|0.05": {
+    "over": 0,
+    "of": 576,
+    "max_known_rej": 0.0
+   },
+   "single_mc|relmargin|0.10": {
+    "over": 0,
+    "of": 576,
+    "max_known_rej": 0.0
+   },
+   "tree|global|0.01": {
+    "over": 0,
+    "of": 2600,
+    "max_known_rej": 0.0
+   },
+   "tree|global|0.05": {
+    "over": 0,
+    "of": 2600,
+    "max_known_rej": 0.0
+   },
+   "tree|global|0.10": {
+    "over": 0,
+    "of": 2600,
+    "max_known_rej": 0.0
+   },
+   "tree|margin|0.01": {
+    "over": 0,
+    "of": 2600,
+    "max_known_rej": 0.0
+   },
+   "tree|margin|0.05": {
+    "over": 0,
+    "of": 2600,
+    "max_known_rej": 0.0
+   },
+   "tree|margin|0.10": {
+    "over": 0,
+    "of": 2600,
+    "max_known_rej": 0.0
+   },
+   "two_stage|classcond|0.01": {
+    "over": 2,
+    "of": 3456,
+    "max_known_rej": 0.05814820673913535
+   },
+   "two_stage|classcond|0.05": {
+    "over": 2,
+    "of": 3456,
+    "max_known_rej": 0.05814820673913535
+   },
+   "two_stage|classcond|0.10": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "two_stage|global|0.01": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "two_stage|global|0.05": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "two_stage|global|0.10": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "two_stage|margin|0.01": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "two_stage|margin|0.05": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "two_stage|margin|0.10": {
+    "over": 0,
+    "of": 3456,
+    "max_known_rej": 0.0
+   },
+   "two_stage|relmargin|0.01": {
+    "over": 0,
+    "of": 1152,
+    "max_known_rej": 0.0
+   },
+   "two_stage|relmargin|0.05": {
+    "over": 0,
+    "of": 1152,
+    "max_known_rej": 0.0
+   },
+   "two_stage|relmargin|0.10": {
+    "over": 0,
+    "of": 1152,
+    "max_known_rej": 0.0
+   }
+  },
+  "selection_reproduced": true,
+  "phase6_picks_over_budget_inner": [],
+  "changes": [],
+  "n_bad_candidates": 4
+ },
+ "cic": {
+  "tol": 0.005,
+  "selection_budget": 0.05,
+  "violations": {
+   "single_banks|classcond|0.01": {
+    "over": 472,
+    "of": 1440,
+    "max_known_rej": 0.41345884984621123
+   },
+   "single_banks|classcond|0.05": {
+    "over": 254,
+    "of": 1440,
+    "max_known_rej": 0.41345884984621123
+   },
+   "single_banks|classcond|0.10": {
+    "over": 168,
+    "of": 1440,
+    "max_known_rej": 0.41345884984621123
+   },
+   "single_banks|global|0.01": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "single_banks|global|0.05": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "single_banks|global|0.10": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "single_banks|margin|0.01": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "single_banks|margin|0.05": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "single_banks|margin|0.10": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "single_banks|relmargin|0.01": {
+    "over": 0,
+    "of": 480,
+    "max_known_rej": 0.0
+   },
+   "single_banks|relmargin|0.05": {
+    "over": 0,
+    "of": 480,
+    "max_known_rej": 0.0
+   },
+   "single_banks|relmargin|0.10": {
+    "over": 0,
+    "of": 480,
+    "max_known_rej": 0.0
+   },
+   "single_mc|classcond|0.01": {
+    "over": 236,
+    "of": 720,
+    "max_known_rej": 0.4089073228321993
+   },
+   "single_mc|classcond|0.05": {
+    "over": 114,
+    "of": 720,
+    "max_known_rej": 0.4089073228321993
+   },
+   "single_mc|classcond|0.10": {
+    "over": 68,
+    "of": 720,
+    "max_known_rej": 0.4089073228321993
+   },
+   "single_mc|global|0.01": {
+    "over": 0,
+    "of": 720,
+    "max_known_rej": 0.0
+   },
+   "single_mc|global|0.05": {
+    "over": 0,
+    "of": 720,
+    "max_known_rej": 0.0
+   },
+   "single_mc|global|0.10": {
+    "over": 0,
+    "of": 720,
+    "max_known_rej": 0.0
+   },
+   "single_mc|margin|0.01": {
+    "over": 0,
+    "of": 720,
+    "max_known_rej": 0.0
+   },
+   "single_mc|margin|0.05": {
+    "over": 0,
+    "of": 720,
+    "max_known_rej": 0.0
+   },
+   "single_mc|margin|0.10": {
+    "over": 0,
+    "of": 720,
+    "max_known_rej": 0.0
+   },
+   "single_mc|relmargin|0.01": {
+    "over": 0,
+    "of": 240,
+    "max_known_rej": 0.0
+   },
+   "single_mc|relmargin|0.05": {
+    "over": 0,
+    "of": 240,
+    "max_known_rej": 0.0
+   },
+   "single_mc|relmargin|0.10": {
+    "over": 0,
+    "of": 240,
+    "max_known_rej": 0.0
+   },
+   "tree|global|0.01": {
+    "over": 0,
+    "of": 1080,
+    "max_known_rej": 0.0
+   },
+   "tree|global|0.05": {
+    "over": 0,
+    "of": 1080,
+    "max_known_rej": 0.0
+   },
+   "tree|global|0.10": {
+    "over": 0,
+    "of": 1080,
+    "max_known_rej": 0.0
+   },
+   "tree|margin|0.01": {
+    "over": 0,
+    "of": 1080,
+    "max_known_rej": 0.0
+   },
+   "tree|margin|0.05": {
+    "over": 0,
+    "of": 1080,
+    "max_known_rej": 0.0
+   },
+   "tree|margin|0.10": {
+    "over": 0,
+    "of": 1080,
+    "max_known_rej": 0.0
+   },
+   "two_stage|classcond|0.01": {
+    "over": 262,
+    "of": 1440,
+    "max_known_rej": 0.3883670520231214
+   },
+   "two_stage|classcond|0.05": {
+    "over": 216,
+    "of": 1440,
+    "max_known_rej": 0.3883670520231214
+   },
+   "two_stage|classcond|0.10": {
+    "over": 168,
+    "of": 1440,
+    "max_known_rej": 0.3883670520231214
+   },
+   "two_stage|global|0.01": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "two_stage|global|0.05": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "two_stage|global|0.10": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "two_stage|margin|0.01": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "two_stage|margin|0.05": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "two_stage|margin|0.10": {
+    "over": 0,
+    "of": 1440,
+    "max_known_rej": 0.0
+   },
+   "two_stage|relmargin|0.01": {
+    "over": 0,
+    "of": 480,
+    "max_known_rej": 0.0
+   },
+   "two_stage|relmargin|0.05": {
+    "over": 0,
+    "of": 480,
+    "max_known_rej": 0.0
+   },
+   "two_stage|relmargin|0.10": {
+    "over": 0,
+    "of": 480,
+    "max_known_rej": 0.0
+   }
+  },
+  "selection_reproduced": true,
+  "phase6_picks_over_budget_inner": [
+   [
+    "OpenSATM",
+    "128KB",
+    "Bot"
+   ],
+   [
+    "OpenSATM",
+    "128KB",
+    "DDoS"
+   ],
+   [
+    "OpenSATM",
+    "1MB",
+    "Bot"
+   ],
+   [
+    "OpenSATM",
+    "1MB",
+    "DDoS"
+   ],
+   [
+    "OpenSATM",
+    "1MB",
+    "WebAttack"
+   ],
+   [
+    "OpenSATM",
+    "256KB",
+    "Bot"
+   ],
+   [
+    "OpenSATM",
+    "256KB",
+    "DDoS"
+   ],
+   [
+    "OpenSATM",
+    "512KB",
+    "Bot"
+   ],
+   [
+    "OpenSATM",
+    "512KB",
+    "DDoS"
+   ],
+   [
+    "OpenSATM",
+    "512KB",
+    "WebAttack"
+   ],
+   [
+    "OpenSATM",
+    "unrestricted",
+    "Bot"
+   ],
+   [
+    "OpenSATM",
+    "unrestricted",
+    "DDoS"
+   ],
+   [
+    "OpenSATM",
+    "unrestricted",
+    "WebAttack"
+   ]
+  ],
+  "changes": [
+   {
+    "system": "OpenSATM",
+    "size_budget": "128KB",
+    "fold": "Bot",
+    "phase6_pick": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.4019779224075486,
+    "phase6_max_inner_known_rej": 0.20959332638164754,
+    "new_pick": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "margin"
+    ],
+    "new_inner_J": 0.34346146516527215,
+    "new_max_inner_known_rej": 0.050004230476351635
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "128KB",
+    "fold": "DDoS",
+    "phase6_pick": [
+     "banks",
+     "smote",
+     300,
+     75,
+     "two_stage",
+     "clipped",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.25713127818365417,
+    "phase6_max_inner_known_rej": 0.22083605486610058,
+    "new_pick": [
+     "banks",
+     "smote",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "relmargin"
+    ],
+    "new_inner_J": 0.22974435815541117,
+    "new_max_inner_known_rej": 0.050006531678641414
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "256KB",
+    "fold": "Bot",
+    "phase6_pick": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.4019779224075486,
+    "phase6_max_inner_known_rej": 0.20959332638164754,
+    "new_pick": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "margin"
+    ],
+    "new_inner_J": 0.34346146516527215,
+    "new_max_inner_known_rej": 0.050004230476351635
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "256KB",
+    "fold": "DDoS",
+    "phase6_pick": [
+     "banks",
+     "smote",
+     300,
+     75,
+     "two_stage",
+     "clipped",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.25713127818365417,
+    "phase6_max_inner_known_rej": 0.22083605486610058,
+    "new_pick": [
+     "banks",
+     "smote",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "relmargin"
+    ],
+    "new_inner_J": 0.22974435815541117,
+    "new_max_inner_known_rej": 0.050006531678641414
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "512KB",
+    "fold": "Bot",
+    "phase6_pick": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.4019779224075486,
+    "phase6_max_inner_known_rej": 0.20959332638164754,
+    "new_pick": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "margin"
+    ],
+    "new_inner_J": 0.34346146516527215,
+    "new_max_inner_known_rej": 0.050004230476351635
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "512KB",
+    "fold": "DDoS",
+    "phase6_pick": [
+     "banks",
+     "smote",
+     300,
+     75,
+     "two_stage",
+     "clipped",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.25713127818365417,
+    "phase6_max_inner_known_rej": 0.22083605486610058,
+    "new_pick": [
+     "banks",
+     "smote",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "relmargin"
+    ],
+    "new_inner_J": 0.22974435815541117,
+    "new_max_inner_known_rej": 0.050006531678641414
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "512KB",
+    "fold": "WebAttack",
+    "phase6_pick": [
+     "banks",
+     "none",
+     1000,
+     250,
+     "two_stage",
+     "zcal",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.42130373777584396,
+    "phase6_max_inner_known_rej": 0.38511560693641617,
+    "new_pick": [
+     "banks",
+     "smote",
+     100,
+     5,
+     "two_stage",
+     "clipped",
+     "global"
+    ],
+    "new_inner_J": 0.35406557219500595,
+    "new_max_inner_known_rej": 0.05000211395633976
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "1MB",
+    "fold": "Bot",
+    "phase6_pick": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.4019779224075486,
+    "phase6_max_inner_known_rej": 0.20959332638164754,
+    "new_pick": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "margin"
+    ],
+    "new_inner_J": 0.34346146516527215,
+    "new_max_inner_known_rej": 0.050004230476351635
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "1MB",
+    "fold": "DDoS",
+    "phase6_pick": [
+     "banks",
+     "smote",
+     300,
+     75,
+     "two_stage",
+     "clipped",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.25713127818365417,
+    "phase6_max_inner_known_rej": 0.22083605486610058,
+    "new_pick": [
+     "banks",
+     "smote",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "relmargin"
+    ],
+    "new_inner_J": 0.22974435815541117,
+    "new_max_inner_known_rej": 0.050006531678641414
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "1MB",
+    "fold": "WebAttack",
+    "phase6_pick": [
+     "banks",
+     "none",
+     1000,
+     250,
+     "two_stage",
+     "zcal",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.42130373777584396,
+    "phase6_max_inner_known_rej": 0.38511560693641617,
+    "new_pick": [
+     "banks",
+     "smote",
+     100,
+     5,
+     "two_stage",
+     "clipped",
+     "global"
+    ],
+    "new_inner_J": 0.35406557219500595,
+    "new_max_inner_known_rej": 0.05000211395633976
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "unrestricted",
+    "fold": "Bot",
+    "phase6_pick": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.4019779224075486,
+    "phase6_max_inner_known_rej": 0.20959332638164754,
+    "new_pick": [
+     "banks",
+     "none",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "margin"
+    ],
+    "new_inner_J": 0.34346146516527215,
+    "new_max_inner_known_rej": 0.050004230476351635
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "unrestricted",
+    "fold": "DDoS",
+    "phase6_pick": [
+     "banks",
+     "smote",
+     300,
+     75,
+     "two_stage",
+     "clipped",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.25713127818365417,
+    "phase6_max_inner_known_rej": 0.22083605486610058,
+    "new_pick": [
+     "banks",
+     "smote",
+     100,
+     25,
+     "two_stage",
+     "unclipped",
+     "relmargin"
+    ],
+    "new_inner_J": 0.22974435815541117,
+    "new_max_inner_known_rej": 0.050006531678641414
+   },
+   {
+    "system": "OpenSATM",
+    "size_budget": "unrestricted",
+    "fold": "WebAttack",
+    "phase6_pick": [
+     "banks",
+     "none",
+     3000,
+     750,
+     "two_stage",
+     "zcal",
+     "classcond"
+    ],
+    "phase6_inner_J": 0.4852431080698917,
+    "phase6_max_inner_known_rej": 0.3883670520231214,
+    "new_pick": [
+     "banks",
+     "smote",
+     100,
+     5,
+     "two_stage",
+     "clipped",
+     "global"
+    ],
+    "new_inner_J": 0.35406557219500595,
+    "new_max_inner_known_rej": 0.05000211395633976
+   }
+  ],
+  "n_bad_candidates": 325
+ }
+}

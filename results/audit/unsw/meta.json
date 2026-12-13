@@ -1,0 +1,63 @@
+{
+ "ds": "unsw",
+ "pair": [
+  "DoS",
+  "Fuzzers"
+ ],
+ "names": [
+  "Analysis",
+  "Backdoor",
+  "DoS",
+  "Exploits",
+  "Fuzzers",
+  "Generic",
+  "Normal",
+  "Reconnaissance",
+  "Shellcode",
+  "Worms"
+ ],
+ "ni": 6,
+ "fams": [
+  0,
+  1,
+  3,
+  5,
+  7,
+  8,
+  9
+ ],
+ "dirs": [
+  "DoS>Fuzzers",
+  "Fuzzers>DoS"
+ ],
+ "n_fit": 1802935,
+ "n_val": 91201,
+ "n_cap": 118476,
+ "n_smote": 320000,
+ "n_pu": {
+  "DoS>Fuzzers": 2188,
+  "Fuzzers>DoS": 2570
+ },
+ "fit_counts": {
+  "0": 1659,
+  "1": 1316,
+  "3": 26391,
+  "5": 113761,
+  "6": 1650698,
+  "7": 8095,
+  "8": 912,
+  "9": 103
+ },
+ "val_counts": {
+  "0": 340,
+  "1": 311,
+  "3": 5284,
+  "5": 33260,
+  "6": 50000,
+  "7": 1828,
+  "8": 159,
+  "9": 19
+ },
+ "val_time": "2015-02-18T06:57:15.000000000",
+ "enc_bool_bytes": 1432
+}

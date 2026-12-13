@@ -137,18 +137,29 @@ def load_model(path):
             "include": inc, "weights": [z[f"w{i}"] for i in range(n)]}
 
 def verify_against_tmu(tm, X, n=2000):
-    """Asserts clause outputs and class sums match tmu on n rows."""
+    """Asserts that, on n rows, every clause output, every unclipped and
+    clipped class vote sum and every predicted label match tmu's own
+    prediction path (ClauseBank.calculate_clause_outputs_predict, the
+    weight bank, TMClassifier.predict). Before the implementation audit only
+    clause outputs and labels were compared."""
     X = np.ascontiguousarray(X[:n]).astype(np.uint32)
     model = extract_tm(tm)
     enc = tm.clause_banks[0].prepare_X(X)
+    T = int(tm.T)
+    mine_votes = class_votes(model, X).astype(np.int64)
     for i in range(tm.number_of_classes):
         # tmu's incremental evaluator keeps state between calls; a fresh
         # bank evaluation per class avoids carrying it across classes
+        tm.clause_banks[i].incremental_clause_evaluation_initialized = False
         ref = np.array([np.asarray(tm.clause_banks[i].calculate_clause_outputs_predict(enc, e)).copy()
                         for e in range(len(X))]) > 0
         mine = clause_outputs(model, X, i)
         mism = int((ref != mine).sum())
         assert mism == 0, f"class {i}: {mism} clause outputs differ from tmu"
+        w = np.asarray(tm.weight_banks[i].get_weights(), dtype=np.int64)
+        ref_votes = ref.astype(np.int64) @ w
+        assert (ref_votes == mine_votes[:, i]).all(), f"class {i}: unclipped votes differ from tmu"
+        assert (np.clip(ref_votes, -T, T) == np.clip(mine_votes[:, i], -T, T)).all()
     ref_pred = tm.predict(X)
     my_pred = class_sums(model, X).argmax(axis=1)
     agree = float((ref_pred == my_pred).mean())

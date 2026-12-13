@@ -52,8 +52,11 @@ def _train_one(job):
             tm.fit(X, y)
         done = ep
         checkpoints[ep] = tm_fast.extract_tm(tm)
-    if verify_X is not None:
-        tm_fast.verify_against_tmu(tm, verify_X, n=len(verify_X))
+    # every model is checked against tmu (audit: Phase 6 paths passed
+    # verify_X=None, so most banks were never checked); after training and
+    # extraction, so it cannot change the model
+    vX = verify_X if verify_X is not None else X[:300]
+    tm_fast.verify_against_tmu(tm, vX, n=len(vX))
     return name, checkpoints
 
 def train_banks(X_fit, y_fit, families, normal_idx, cfg, seed,

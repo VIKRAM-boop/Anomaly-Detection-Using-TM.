@@ -61,7 +61,8 @@ import tm_fast  # noqa: E402
 SEEDS = [7, 42, 99, 1234, 2024]
 SEEDS_V1 = [7, 42, 1234]
 UNK = 99
-ROOT = n51.OUT / DS
+# P6_ROOT (audit, 78_budget_refit.py): optional alternative working folder; default = Phase 6's
+ROOT = Path(os.environ["P6_ROOT"]) if os.environ.get("P6_ROOT") else n51.OUT / DS
 
 def mkey(s):
     """Model identity (what has to be trained), independent of the rule."""
@@ -161,6 +162,7 @@ def _dispatch(job):
         tm = TMClassifier(number_of_clauses=int(cfg["clauses"]), T=int(cfg["T"]), s=float(cfg["s"]),
                           weighted_clauses=False)
         tm.fit(np.ascontiguousarray(X, dtype=np.uint32), y.astype(np.uint32))
+        tm_fast.verify_against_tmu(tm, X[:300], n=300)      # audit: was not checked
         return ("MCS", k), tm_fast.extract_tm(tm)
     key, Xb, yb, cfg, seed = job
     return key, banks._train_one((key, Xb, yb, cfg, seed, None, None))[1][1]

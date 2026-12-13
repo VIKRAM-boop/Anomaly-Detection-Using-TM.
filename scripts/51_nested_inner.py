@@ -128,7 +128,13 @@ def tm_compact(models):
         cls = []
         for inc, w in zip(m["include"], m["weights"]):
             keep = inc.any(axis=1)
-            cls.append((np.packbits(inc[keep], axis=1), w[keep].astype(np.int8)))
+            # smallest signed integer type that holds the weights: int8 for
+            # unweighted clauses (+/-1); weighted clauses can exceed 127, and
+            # the int8 cast used before the audit wrapped them (audit issue A3)
+            wk = w[keep]
+            dt = next(t for t in (np.int8, np.int16, np.int32)
+                      if wk.size == 0 or np.abs(wk).max() <= np.iinfo(t).max)
+            cls.append((np.packbits(inc[keep], axis=1), wk.astype(dt)))
         out.append((int(m["T"]), cls))
     return out
 
@@ -375,6 +381,7 @@ def _mc_worker(job):
     tm = TMClassifier(number_of_clauses=int(cfg["clauses"]), T=int(cfg["T"]), s=float(cfg["s"]),
                       weighted_clauses=False)
     tm.fit(np.ascontiguousarray(X, dtype=np.uint32), y.astype(np.uint32))
+    tm_fast.verify_against_tmu(tm, X[:300], n=300)          # audit: was not checked
     return key, {1: tm_fast.extract_tm(tm)}
 
 def _bank_worker(job):
