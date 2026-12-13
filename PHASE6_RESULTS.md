@@ -42,6 +42,9 @@ requested on the first results.
      vs 0.777).
    - The two-stage OpenSATM fails (2–10%), because its Normal gate passes
      new attacks as Normal.
+   - *Retrospective correction (TM implementation audit):* with
+     rejection-budget-feasible selection, OpenSATM's CICIDS2017 range is
+     1–9%. See "Addendum: rejection-budget correction" under Task 3.
 4. **Size budgets hardly bind.** Every system is at or near its best result
    at 128 KB. Size does not separate the systems.
 5. **Score saturation (Task 2) is real but is not what limits detection.**
@@ -448,6 +451,48 @@ The 256 KB, 512 KB and 1 MB rows, and the 1% and 10% budgets, are in
 `PHASE6_TABLES.md`. The Pareto curves (pipeline size vs unknown recall and
 known-attack F1, with seed sd) are in `figures/phase6/pareto_{unsw,cic}.png`.
 
+### Addendum: rejection-budget correction (retrospective, CICIDS2017 OpenSATM)
+
+This addendum was added after Phase 6, from the TM implementation audit
+(`TM_IMPLEMENTATION_AUDIT.md`, issue A2). The tables above are left as
+originally reported.
+
+- **The problem.** The class-conditional rejection rule
+  (`18_openset_eval.Calibrated`, `24_single_stage.SingleStage`) can return a
+  threshold that rejects more known rows than its budget, without flagging
+  it. On CICIDS2017 some inner-loop evaluations rejected up to 41% of known
+  rows at a 1–10% budget. The global and margin rules cannot overshoot.
+- **What was rerun.** Selection was repeated with one change: a candidate
+  is eligible only if its validation rejection is within the 5% budget
+  (+0.005) in every inner run (`scripts/77_budget_reselect.py`). That
+  script first reproduces Phase 6's `selection.json` exactly. The changed
+  outer folds were then refit with the unchanged `55_outer_refit.py`, into
+  a separate folder (`scripts/78_budget_refit.py`). The Phase 6 outputs
+  were not modified.
+- **What changed.** Only CICIDS2017 OpenSATM picks changed, on the Bot,
+  DDoS and WebAttack folds. No TM, RF or XGBoost pick changed on either
+  dataset, and no UNSW-NB15 pick changed. The picks that did not change
+  reproduced identical outer results. Every new pick meets its validation
+  budget.
+
+**CICIDS2017 OpenSATM, outer test, 5% budget (family average, mean ± sd over 5 seeds)**
+
+| budget | unknown recall %, Phase 6 | unknown recall %, corrected | known-attack F1, Phase 6 | known-attack F1, corrected | known rejected % | AUROC |
+|---|---|---|---|---|---|---|
+| 128 KB | 9.8 ± 5.3 | 9.1 ± 5.1 | 0.615 ± 0.040 | 0.616 ± 0.040 | 3.7 → 3.3 | 0.294 → 0.297 |
+| 256 KB | 1.6 ± 1.0 | 0.8 ± 0.8 | 0.628 ± 0.017 | 0.620 ± 0.029 | 3.7 → 2.9 | 0.277 → 0.295 |
+| 512 KB | 3.5 ± 3.6 | 0.8 ± 0.8 | 0.595 ± 0.018 | 0.620 ± 0.029 | 3.0 → 2.9 | 0.392 → 0.295 |
+| 1 MB | 3.5 ± 3.6 | 0.8 ± 0.8 | 0.595 ± 0.018 | 0.620 ± 0.029 | 3.0 → 2.9 | 0.392 → 0.295 |
+| unrestricted | 4.9 ± 4.2 | 0.8 ± 0.8 | 0.591 ± 0.019 | 0.620 ± 0.029 | 3.2 → 2.9 | 0.380 → 0.295 |
+
+- **Effect.** OpenSATM's CICIDS2017 unknown recall falls further, to 1–9%.
+  Every conclusion is unchanged, and the conclusion that OpenSATM is not
+  viable on CICIDS2017 is strengthened.
+- **Where the numbers are.** `results/audit/task11_budget_refit.json`
+  (per-fold and family-average metrics), `results/audit/task7_budget_reselect.json`
+  (violation counts and changed picks), `results/audit/task11/` (the
+  retrospective selection and outer results).
+
 ### Before and after the corrections (5% budget, unknown recall %)
 
 v1: 3 seeds, eligibility on the mean inner size, refits not checked,
@@ -707,7 +752,9 @@ not comparable.
     Fuzzers.
 - **CICIDS2017.**
   - RF leads. The single-stage TM and XGBoost are not separable.
-  - The two-stage OpenSATM fails because of its Normal gate.
+  - The two-stage OpenSATM fails because of its Normal gate. The
+    retrospective rejection-budget correction (addendum under Task 3)
+    lowers it further and changes no other result.
   - Because of the per-class split, these results do not measure detection
     of future attacks.
 - **Score saturation** causes many ties but does not limit detection,
