@@ -79,6 +79,7 @@ from sklearn.metrics import precision_recall_fscore_support
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import banks  # noqa: E402
+import openset_core as core  # noqa: E402
 import tm_fast  # noqa: E402
 
 def _load(name, file):
@@ -374,15 +375,21 @@ def cic_cap(c40, y):
 
 # ======================= TM training =======================
 
+def fit_mc(cfg, X, y, seed, checkpoints=None):
+    """Multi-class TM with the configuration's epochs (or the given
+    checkpoints), clauses, T, s and weighting. Revision 2 (audit Task 6): the
+    original _mc_worker called fit() once whatever cfg["epochs"] said and
+    hard-coded weighted_clauses=False. Returns ({epoch: model}, tm)."""
+    np.random.seed(seed)
+    tm = banks.make_tm(cfg)
+    Xc = np.ascontiguousarray(X, dtype=np.uint32)
+    models = banks.fit_epochs(tm, Xc, np.asarray(y).astype(np.uint32), checkpoints or [banks.epochs_of(cfg)])
+    tm_fast.verify_against_tmu(tm, Xc[:300], n=300)
+    return models, tm
+
 def _mc_worker(job):
-    from tmu.tsetlin_machine import TMClassifier
     key, cfg, X, y = job
-    np.random.seed(SEED)
-    tm = TMClassifier(number_of_clauses=int(cfg["clauses"]), T=int(cfg["T"]), s=float(cfg["s"]),
-                      weighted_clauses=False)
-    tm.fit(np.ascontiguousarray(X, dtype=np.uint32), y.astype(np.uint32))
-    tm_fast.verify_against_tmu(tm, X[:300], n=300)          # audit: was not checked
-    return key, {1: tm_fast.extract_tm(tm)}
+    return key, fit_mc(cfg, X, y, SEED)[0]
 
 def _bank_worker(job):
     name, Xb, yb, cfg, seed = job
@@ -419,12 +426,12 @@ def train_all(fit_sets, fams, ni):
     with ctx.Pool(N_WORKERS, maxtasksperchild=1) as pool:
         res = pool.map(_dispatch, jobs, chunksize=1)
     out = {}
-    for key, m in res:
+    for key, m in res:                         # the model after the configured number of epochs
         if key[0] == "mc":
-            out[key] = (m[1], mc_classes[key])
+            out[key] = (m[max(m)], mc_classes[key])
         else:
             (k, bank) = key
-            out.setdefault(k, {})[bank] = m[1]
+            out.setdefault(k, {})[bank] = m[max(m)]
     return out
 
 def _dispatch(job):
@@ -452,12 +459,44 @@ class RelSingle(ss.SingleStage):
         return top[:, -1], m, self.classes[j], j
 
 def jit(x, seed):
+    """LEGACY ONLY (TM_LEGACY_DECISIONS=1): Phases 5-6 added this seeded
+    perturbation to every score matrix. It decided class ties at random and
+    depended on each row's position in its array (audit revision 2, Task 3)."""
     return x + np.random.default_rng(seed).uniform(0, 1e-3, x.shape)
 
-def mech_scores(votes_val, votes_pu, T, y_val, own_rows):
+def _margin(V, clip, T):
+    if V.ndim == 2:
+        return np.clip(V, -T, T).astype(np.float64) if clip else V.astype(np.float64)
+    if clip:
+        c = np.clip(V, -T, T)
+        return (c[..., 1] - c[..., 0]).astype(np.float64)
+    return (V[..., 1] - V[..., 0]).astype(np.float64)
+
+def mech_scores(votes_val, votes_pu, T, y_val, own_rows, return_params=False):
     """votes: (N, K, 2) for banks -> margins, or (N, K) for mc. Returns
-    {mechanism: (val (N, K), [pu (n, K)...])}; jitter is added on the
-    integer scale before any transformation, so it never reorders."""
+    {mechanism: (val (N, K), [pu (n, K)...])}.
+
+    Revision 2 (default): the ORIGINAL TM scores, no perturbation. zcal's
+    location and scale come from the unperturbed unclipped validation scores
+    (own-class rows when there are >= 20 of them, else all validation rows),
+    with the scale floored at one vote (openset_core.standardise_params), and
+    the same fitted parameters are applied to every other array. With
+    return_params, also returns the fitted zcal parameters."""
+    if core.LEGACY:
+        out = mech_scores_legacy(votes_val, votes_pu, T, y_val, own_rows)
+        return (out, None) if return_params else out
+    out = {}
+    for mech, clip in (("clipped", True), ("unclipped", False)):
+        out[mech] = (_margin(votes_val, clip, T), [_margin(x, clip, T) for x in votes_pu])
+    v, p = out["unclipped"]
+    mu, sd, info = core.standardise_params(v, own_rows)
+    out["zcal"] = ((v - mu) / sd, [(x - mu) / sd for x in p])
+    return (out, info) if return_params else out
+
+def mech_scores_legacy(votes_val, votes_pu, T, y_val, own_rows):
+    """ORIGINAL (Phase 6): jitter is added on the integer scale before any
+    transformation, and zcal's mean / sd are computed from the JITTERED
+    scores with an sd floor of 1e-6 (audit revision 2, Tasks 3-4)."""
     def margin(V, clip):
         if V.ndim == 2:
             return np.clip(V, -T, T) if clip else V.astype(np.float64)
@@ -486,6 +525,14 @@ def inner_metrics(y_val, vp, hp, fams, ni):
             "known_rej": float((vp == UNK).mean()),
             "normal_fa": float((vp[y_val == ni] != ni).mean()), "n_pu": int(len(hp))}
 
+def infeasible_row(thr, n_pu):
+    """Revision 2: a calibration that cannot meet its budget is recorded, with
+    no metrics, and excluded from selection (54 drops candidates with any
+    infeasible row)."""
+    nan = float("nan")
+    return {"feasible": False, "pu_recall": nan, "katk_f1": nan, "J": nan, "known_rej": nan,
+            "normal_fa": nan, "n_pu": int(n_pu), "min_rejected": thr.get("min_rejected"), "kmax": thr.get("kmax")}
+
 def eval_banks(vs, pus, keys, y_val, fams, ni):
     """vs: (N, 1+F) scores [normal, fams...]; two_stage and single_banks."""
     rows = []
@@ -498,17 +545,21 @@ def eval_banks(vs, pus, keys, y_val, fams, ni):
         rr = "margin" if rule == "relmargin" else rule
         for b in BUDGETS:
             thr = cal.calibrate(rr, b)
-            vp = cal.predict(rr, vs[:, 0], vs[:, 1:], thr)[0]
+            if thr.get("feasible", True):
+                vp = cal.predict(rr, vs[:, 0], vs[:, 1:], thr)[0]
             for k, ps in zip(keys, pus):
-                hp = cal.predict(rr, ps[:, 0], ps[:, 1:], thr)[0]
+                met = (inner_metrics(y_val, vp, cal.predict(rr, ps[:, 0], ps[:, 1:], thr)[0], fams, ni)
+                       if thr.get("feasible", True) else infeasible_row(thr, len(ps)))
                 rows.append({"arch": "two_stage", "rule": rule, "budget": b, "outer": k[0], "inner": k[1],
-                             **inner_metrics(y_val, vp, hp, fams, ni)})
+                             "feasible": True, **met})
             thr = sgl.calibrate(rr, b)
-            vp = sgl.predict(rr, vs, thr)[0]
+            if thr.get("feasible", True):
+                vp = sgl.predict(rr, vs, thr)[0]
             for k, ps in zip(keys, pus):
-                hp = sgl.predict(rr, ps, thr)[0]
+                met = (inner_metrics(y_val, vp, sgl.predict(rr, ps, thr)[0], fams, ni)
+                       if thr.get("feasible", True) else infeasible_row(thr, len(ps)))
                 rows.append({"arch": "single_banks", "rule": rule, "budget": b, "outer": k[0], "inner": k[1],
-                             **inner_metrics(y_val, vp, hp, fams, ni)})
+                             "feasible": True, **met})
     return rows
 
 def eval_single(classes, vs, pus, keys, y_val, fams, ni, arch, rules):
@@ -518,11 +569,13 @@ def eval_single(classes, vs, pus, keys, y_val, fams, ni, arch, rules):
         rr = "margin" if rule == "relmargin" else rule
         for b in BUDGETS:
             thr = sgl.calibrate(rr, b)
-            vp = sgl.predict(rr, vs, thr)[0]
+            if thr.get("feasible", True):
+                vp = sgl.predict(rr, vs, thr)[0]
             for k, ps in zip(keys, pus):
-                hp = sgl.predict(rr, ps, thr)[0]
+                met = (inner_metrics(y_val, vp, sgl.predict(rr, ps, thr)[0], fams, ni)
+                       if thr.get("feasible", True) else infeasible_row(thr, len(ps)))
                 rows.append({"arch": arch, "rule": rule, "budget": b, "outer": k[0], "inner": k[1],
-                             **inner_metrics(y_val, vp, hp, fams, ni)})
+                             "feasible": True, **met})
     return rows
 
 def tree_eval(proba_val, proba_pu, classes, keys, y_val, fams, ni):
@@ -535,11 +588,18 @@ def tree_eval(proba_val, proba_pu, classes, keys, y_val, fams, ni):
     vt, vm, va = parts(proba_val)
     pp = [parts(p) for p in proba_pu]
     for rule in ("global", "margin"):
-        nv = (-vt if rule == "global" else -vm) + rng.uniform(0, 1e-7, len(vt))
-        nps = [(-t if rule == "global" else -m) + rng.uniform(0, 1e-7, len(t)) for t, m, _ in pp]
+        if core.LEGACY:        # original: 1e-7 jitter and round()
+            nv = (-vt if rule == "global" else -vm) + rng.uniform(0, 1e-7, len(vt))
+            nps = [(-t if rule == "global" else -m) + rng.uniform(0, 1e-7, len(t)) for t, m, _ in pp]
+        else:                  # revision 2: original probabilities, strict floor budget, ties kept
+            nv = (-vt if rule == "global" else -vm).astype(np.float64)
+            nps = [(-t if rule == "global" else -m).astype(np.float64) for t, m, _ in pp]
         for b in BUDGETS:
-            kk = int(round(b * len(nv)))
-            theta = float(np.sort(nv)[::-1][kk])
+            if core.LEGACY:
+                kk = int(round(b * len(nv)))
+                theta = float(np.sort(nv)[::-1][kk])
+            else:
+                theta = core.topk_threshold(nv, core.max_rejections(b, len(nv)))["theta"]
             vp = np.where(nv > theta, UNK, va)
             for k, n, (_, _, a) in zip(keys, nps, pp):
                 hp = np.where(n > theta, UNK, a)

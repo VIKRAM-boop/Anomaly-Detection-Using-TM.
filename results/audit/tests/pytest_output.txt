@@ -1,0 +1,22 @@
+........................................................................ [ 55%]
+.........................................................                [100%]
+=============================== warnings summary ===============================
+tests/test_tm_audit.py: 32 warnings
+tests/test_revision2.py: 11 warnings
+  /opt/anaconda3/lib/python3.12/site-packages/tmu/clause_bank.py:80: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of -1 to uint32 will fail in the future.
+  For the old behavior, usually:
+      np.array(value).astype(dtype)
+  will give the desired result (the cast overflows).
+    self.clause_bank[:,:,0:self.number_of_state_bits_ta-1] = np.uint32(~0)
+
+tests/test_tm_audit.py: 32 warnings
+tests/test_revision2.py: 11 warnings
+  /opt/anaconda3/lib/python3.12/site-packages/tmu/clause_bank.py:86: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of -1 to uint32 will fail in the future.
+  For the old behavior, usually:
+      np.array(value).astype(dtype)
+  will give the desired result (the cast overflows).
+    self.clause_bank_ind[:,:,:] = np.uint32(~0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/vikram/tm_scratch/repo_clone/results/audit/tests/junit.xml -
+129 passed, 86 warnings in 21.71s

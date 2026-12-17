@@ -1,0 +1,34 @@
+  medium: 6.0s
+  medium: 5.5s
+  medium: 4.9s
+PortScan | Bot ('smote', 300, 15, 'single_banks', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+PortScan | Bot ('smote', 3000, 150, 'single_banks', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair Bot-PortScan 111s
+  medium: 5.5s
+  medium: 5.5s
+  medium: 4.9s
+PortScan | BruteForce ('smote', 300, 15, 'single_banks', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+PortScan | BruteForce ('smote', 3000, 150, 'single_banks', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair BruteForce-PortScan 108s
+  medium: 4.8s
+  medium: 5.0s
+  medium: 4.4s
+PortScan | DDoS ('smote', 300, 15, 'single_banks', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+PortScan | DDoS ('smote', 3000, 150, 'single_banks', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair DDoS-PortScan 107s
+  medium: 3.9s
+  medium: 3.9s
+  medium: 3.6s
+PortScan | DoS ('smote', 300, 15, 'single_banks', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+PortScan | DoS ('smote', 3000, 150, 'single_banks', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair DoS-PortScan 109s
+  medium: 6.1s
+  medium: 5.4s
+  medium: 6.4s
+PortScan | WebAttack ('smote', 300, 15, 'single_banks', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+PortScan | WebAttack ('smote', 3000, 150, 'single_banks', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair PortScan-WebAttack 135s
+verdict (feasible in every inner run of the fold): {
+ "PortScan|[\"banks\", \"smote\", 300, 15, \"single_banks\", \"unclipped\", \"classcond\"]": true,
+ "PortScan|[\"banks\", \"smote\", 3000, 150, \"single_banks\", \"unclipped\", \"classcond\"]": true
+}

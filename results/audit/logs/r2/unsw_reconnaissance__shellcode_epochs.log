@@ -1,0 +1,15 @@
+20:22:13 epochs: 9 models x [1, 2, 5, 10, 20]
+20:28:47   mc none {"T": 50, "clauses": 1000, "s": 5.0} epoch 1 scored
+20:29:07   mc none {"T": 50, "clauses": 1000, "s": 5.0} epoch 2 scored
+20:29:26   mc none {"T": 50, "clauses": 1000, "s": 5.0} epoch 5 scored
+20:29:45   mc none {"T": 50, "clauses": 1000, "s": 5.0} epoch 10 scored
+20:30:04   mc none {"T": 50, "clauses": 1000, "s": 5.0} epoch 20 scored
+20:30:04   mc: J_sel by epoch [(1, 0.462), (2, 0.431), (5, 0.435), (10, 0.431), (20, 0.037)] -> 1
+20:30:54   banks smote {"T": 15, "clauses": 300, "s": 5.0} epoch 1 scored
+20:31:44   banks smote {"T": 15, "clauses": 300, "s": 5.0} epoch 2 scored
+20:32:34   banks smote {"T": 15, "clauses": 300, "s": 5.0} epoch 5 scored
+20:33:23   banks smote {"T": 15, "clauses": 300, "s": 5.0} epoch 10 scored
+20:34:13   banks smote {"T": 15, "clauses": 300, "s": 5.0} epoch 20 scored
+20:34:13   banks: J_sel by epoch [(1, 0.51), (2, 0.496), (5, 0.481), (10, 0.486), (20, 0.484)] -> 1
+20:34:13   opensatm: J_sel by epoch [(1, 0.51), (2, 0.496), (5, 0.481), (10, 0.486), (20, 0.484)] -> 1
+20:34:13 wrote /Users/vikram/tm_scratch/audit/r2/unsw/reconnaissance__shellcode/epochs.json in 720s

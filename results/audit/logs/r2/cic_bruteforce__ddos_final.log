@@ -1,0 +1,23 @@
+09:27:21 final: 36 TM models
+09:30:43 trained
+09:30:53   ('m_mc', 7) scored
+09:31:51   ('m_banks', 7) scored
+09:32:00   ('p_mc', 7) scored
+09:32:58   ('p_banks', 7) scored
+09:33:06   ('m_mc', 42) scored
+09:34:04   ('m_banks', 42) scored
+09:34:13   ('p_mc', 42) scored
+09:35:11   ('p_banks', 42) scored
+09:35:20   ('m_mc', 99) scored
+09:36:18   ('m_banks', 99) scored
+09:36:26   ('p_mc', 99) scored
+09:37:24   ('p_banks', 99) scored
+09:38:49   trees m rf boolean: {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} ('proba', 'tree', 'margin') J_sel 1.000
+09:39:18   trees m xgb boolean: {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ('proba', 'tree', 'margin') J_sel 0.709
+09:39:58   trees m rf continuous: {'n_estimators': 10, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} ('proba', 'tree', 'global') J_sel 0.889
+09:40:16   trees m xgb continuous: {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ('proba', 'tree', 'margin') J_sel 0.999
+09:40:26   trees p rf boolean: {'n_estimators': 10, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} ('proba', 'tree', 'margin') J_sel 1.000
+09:40:35   trees p xgb boolean: {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ('proba', 'tree', 'global') J_sel 0.702
+09:41:30   trees p rf continuous: {'n_estimators': 100, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} ('proba', 'tree', 'global') J_sel 0.976
+09:41:39   trees p xgb continuous: {'n_estimators': 30, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ('proba', 'tree', 'global') J_sel 0.999
+09:41:39 wrote /Users/vikram/tm_scratch/audit/r2/cic/bruteforce__ddos/final.json in 858s

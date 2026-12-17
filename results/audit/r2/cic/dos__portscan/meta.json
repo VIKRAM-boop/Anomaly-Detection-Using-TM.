@@ -1,0 +1,51 @@
+{
+ "ds": "cic",
+ "pair": [
+  "DoS",
+  "PortScan"
+ ],
+ "names": [
+  "Bot",
+  "BruteForce",
+  "DDoS",
+  "DoS",
+  "Normal",
+  "PortScan",
+  "WebAttack"
+ ],
+ "ni": 4,
+ "fams": [
+  0,
+  1,
+  2,
+  6
+ ],
+ "dirs": [
+  "DoS>PortScan",
+  "PortScan>DoS"
+ ],
+ "n_fit": 1267699,
+ "n_val": 58241,
+ "n_cap": 85673,
+ "n_smote": 200000,
+ "n_pu": {
+  "DoS>PortScan": 12732,
+  "PortScan>DoS": 13743
+ },
+ "fit_counts": {
+  "0": 531,
+  "1": 5006,
+  "2": 68488,
+  "4": 1193538,
+  "6": 136
+ },
+ "val_counts": {
+  "0": 59,
+  "1": 556,
+  "2": 7610,
+  "4": 50000,
+  "6": 16
+ },
+ "val_time": "per-class",
+ "enc_bool_bytes": 1020
+}

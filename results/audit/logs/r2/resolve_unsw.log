@@ -1,0 +1,43 @@
+  medium: 2.7s
+  medium: 1.2s
+  medium: 1.3s
+Generic | Analysis ('none', 300, 15, 'two_stage', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair Analysis-Generic 55s
+  medium: 1.3s
+  medium: 1.2s
+  medium: 1.2s
+Generic | Backdoor ('none', 300, 15, 'two_stage', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair Backdoor-Generic 55s
+  medium: 1.7s
+  medium: 1.3s
+  medium: 3.5s
+Generic | DoS ('none', 300, 15, 'two_stage', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair DoS-Generic 80s
+  medium: 1.3s
+  medium: 1.2s
+  medium: 1.2s
+Generic | Exploits ('none', 300, 15, 'two_stage', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair Exploits-Generic 56s
+  medium: 1.2s
+  medium: 1.4s
+  medium: 1.3s
+Generic | Fuzzers ('none', 300, 15, 'two_stage', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair Fuzzers-Generic 60s
+  medium: 1.2s
+  medium: 2.8s
+  medium: 1.8s
+Generic | Reconnaissance ('none', 300, 15, 'two_stage', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair Generic-Reconnaissance 65s
+  medium: 1.2s
+  medium: 1.3s
+  medium: 1.4s
+Generic | Shellcode ('none', 300, 15, 'two_stage', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair Generic-Shellcode 60s
+  medium: 1.2s
+  medium: 1.2s
+  medium: 1.4s
+Generic | Worms ('none', 300, 15, 'two_stage', 'unclipped', 'classcond'): reconstruction diff 0.00e+00; corrected feasible [(0.01, True), (0.05, True), (0.1, True)]
+  pair Generic-Worms 55s
+verdict (feasible in every inner run of the fold): {
+ "Generic|[\"banks\", \"none\", 300, 15, \"two_stage\", \"unclipped\", \"classcond\"]": true
+}

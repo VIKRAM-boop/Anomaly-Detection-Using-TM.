@@ -1,0 +1,75 @@
+12:43:59 data: 99 models
+03:00:38 trained
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:03:28   ('c3', 'banks', 'oversample'): best ep 1 J_sel 0.425 rep J5 0.420 train 66319s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:06:18   ('c3', 'banks', 'undersample'): best ep 2 J_sel 0.480 rep J5 0.478 train 596s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:07:08   ('c3', 'mc', 'none'): best ep 1 J_sel 0.444 rep J5 0.444 train 71s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:07:58   ('c3', 'mc', 'ros'): best ep 1 J_sel 0.529 rep J5 0.525 train 298s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:10:48   ('neg', 'banks', 'balanced_attack'): best ep 2 J_sel 0.518 rep J5 0.515 train 324s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:13:36   ('neg', 'banks', 'proportional'): best ep 1 J_sel 0.506 rep J5 0.503 train 146s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:16:25   ('neg', 'banks', 'random'): best ep 1 J_sel 0.500 rep J5 0.496 train 149s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:19:15   ('neg', 'banks', 'stratified'): best ep 1 J_sel 0.542 rep J5 0.540 train 201s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:22:05   ('size', 'banks', '10000', 'undersample'): best ep 1 J_sel 0.353 rep J5 0.352 train 90s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:24:54   ('size', 'banks', '20000', 'undersample'): best ep 2 J_sel 0.263 rep J5 0.259 train 273s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:27:47   ('size', 'banks', '5000', 'undersample'): best ep 1 J_sel 0.373 rep J5 0.378 train 54s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:30:38   ('size', 'banks', '50000', 'undersample'): best ep 1 J_sel 0.202 rep J5 0.204 train 262s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:33:28   ('size', 'banks', 'None', 'undersample'): best ep 1 J_sel 0.322 rep J5 0.329 train 17631s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:34:18   ('size', 'mc', '10000', 'none'): best ep 1 J_sel 0.460 rep J5 0.459 train 29s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:35:08   ('size', 'mc', '10000', 'ros'): best ep 1 J_sel 0.529 rep J5 0.528 train 80s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:36:00   ('size', 'mc', '20000', 'none'): best ep 1 J_sel 0.468 rep J5 0.464 train 48s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:36:50   ('size', 'mc', '20000', 'ros'): best ep 2 J_sel 0.533 rep J5 0.530 train 283s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:37:40   ('size', 'mc', '5000', 'none'): best ep 1 J_sel 0.499 rep J5 0.497 train 22s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:38:31   ('size', 'mc', '5000', 'ros'): best ep 1 J_sel 0.521 rep J5 0.520 train 38s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:39:21   ('size', 'mc', '50000', 'none'): best ep 1 J_sel 0.421 rep J5 0.421 train 70s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:40:11   ('size', 'mc', '50000', 'ros'): best ep 1 J_sel 0.525 rep J5 0.522 train 357s
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+03:41:01   ('size', 'mc', 'None', 'none'): best ep 2 J_sel 0.365 rep J5 0.363 train 17277s
+03:51:02   trees_boolean rf: J_sel 0.531 rep J5 0.531 {'n_estimators': 30, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+03:51:02   trees_boolean xgb: J_sel 0.529 rep J5 0.528 {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+03:51:02   trees_continuous rf: J_sel 0.629 rep J5 0.627 {'n_estimators': 100, 'max_leaf_nodes': 4096, 'max_features': 0.3, 'class_weight': 'balanced'} global
+03:51:02   trees_continuous xgb: J_sel 0.619 rep J5 0.618 {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+03:51:02   trees_boolean_tm10k rf: J_sel 0.528 rep J5 0.525 {'n_estimators': 100, 'max_leaf_nodes': 512, 'max_features': 0.3, 'class_weight': 'balanced'} global
+03:51:02   trees_boolean_tm10k xgb: J_sel 0.522 rep J5 0.522 {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} global
+03:51:02 wrote /Users/vikram/tm_scratch/audit/unsw/data.json in 21278s

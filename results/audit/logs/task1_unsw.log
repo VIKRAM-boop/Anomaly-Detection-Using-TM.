@@ -1,0 +1,25 @@
+unsw: fit (133838, 425) eval (7229, 425) (val 5729, unknown 1500)
+  trained + native eval in 84s
+  unweighted normal  votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam0    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam1    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam3    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam4    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam5    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam7    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam8    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam9    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted mc      votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted decisions: banks 0/433740 thr 0.00e+00 | mc 0/216870 thr 0.00e+00
+  weighted   normal  votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 36 int8≠0
+  weighted   fam0    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 39 int8≠0
+  weighted   fam1    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 39 int8≠0
+  weighted   fam3    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 62 int8≠0
+  weighted   fam4    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 88 int8≠0
+  weighted   fam5    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 42 int8≠0
+  weighted   fam7    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 74 int8≠0
+  weighted   fam8    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 35 int8≠0
+  weighted   fam9    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 18 int8≠0
+  weighted   mc      votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 79 int8≠0
+  weighted decisions: banks 0/433740 thr 0.00e+00 | mc 0/216870 thr 0.00e+00
+wrote /Users/vikram/tm_scratch/audit/task1_inference_unsw.json

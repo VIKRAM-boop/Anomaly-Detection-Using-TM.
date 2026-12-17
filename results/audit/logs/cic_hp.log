@@ -1,0 +1,99 @@
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:05:51   mc specificity {'clauses': 300, 'T': 15, 's': 2.0}: ep 2 J_sel 0.889 lits 8.1 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:06:14   mc specificity {'clauses': 300, 'T': 15, 's': 3.0}: ep 1 J_sel 0.907 lits 10.7 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:06:38   mc specificity {'clauses': 300, 'T': 15, 's': 5.0}: ep 1 J_sel 0.985 lits 15.4 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:07:03   mc specificity {'clauses': 300, 'T': 15, 's': 10.0}: ep 2 J_sel 0.969 lits 33.9 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:07:26   mc specificity {'clauses': 300, 'T': 15, 's': 15.0}: ep 2 J_sel 0.685 lits 55.2 sat 0.99
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:08:07   mc weighted {'clauses': 300, 'T': 15, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.985 lits 15.4 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:08:31   mc weighted {'clauses': 300, 'T': 15, 's': 5.0, 'weighted': True}: ep 2 J_sel 0.972 lits 8.9 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:15:19   mc clauses_T {'clauses': 300, 'T': 15, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.985 lits 15.4 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:15:42   mc clauses_T {'clauses': 300, 'T': 75, 's': 5.0, 'weighted': False}: ep 2 J_sel 0.324 lits 148.2 sat 0.39
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:16:06   mc clauses_T {'clauses': 300, 'T': 150, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.221 lits 201.2 sat 0.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:16:36   mc clauses_T {'clauses': 1000, 'T': 50, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.986 lits 15.1 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:17:05   mc clauses_T {'clauses': 1000, 'T': 250, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.661 lits 108.2 sat 0.60
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:17:34   mc clauses_T {'clauses': 1000, 'T': 500, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.248 lits 202.6 sat 0.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:18:23   mc clauses_T {'clauses': 3000, 'T': 150, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.986 lits 15.8 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:19:12   mc clauses_T {'clauses': 3000, 'T': 750, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.316 lits 116.5 sat 0.48
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:19:59   mc clauses_T {'clauses': 3000, 'T': 1500, 's': 5.0, 'weighted': False}: ep 2 J_sel 0.223 lits 229.4 sat 0.00
+06:19:59   mc: C4 config {'clauses': 1000, 'T': 50, 's': 5.0, 'weighted': False}
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:25:58   banks specificity {'clauses': 1000, 'T': 50, 's': 2.0}: ep 2 J_sel 0.989 lits 15.4 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:27:05   banks specificity {'clauses': 1000, 'T': 50, 's': 3.0}: ep 1 J_sel 0.989 lits 16.3 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:28:00   banks specificity {'clauses': 1000, 'T': 50, 's': 5.0}: ep 1 J_sel 0.981 lits 24.4 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:28:54   banks specificity {'clauses': 1000, 'T': 50, 's': 10.0}: ep 1 J_sel 0.990 lits 50.1 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:29:48   banks specificity {'clauses': 1000, 'T': 50, 's': 15.0}: ep 2 J_sel 0.990 lits 103.5 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:32:53   banks weighted {'clauses': 1000, 'T': 50, 's': 10.0, 'weighted': False}: ep 1 J_sel 0.990 lits 50.1 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+06:33:48   banks weighted {'clauses': 1000, 'T': 50, 's': 10.0, 'weighted': True}: ep 1 J_sel 0.990 lits 15.9 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+07:01:34   banks clauses_T {'clauses': 300, 'T': 15, 's': 10.0, 'weighted': False}: ep 1 J_sel 0.986 lits 52.3 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+07:02:18   banks clauses_T {'clauses': 300, 'T': 75, 's': 10.0, 'weighted': False}: ep 2 J_sel 0.237 lits 318.9 sat 0.25
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+07:03:03   banks clauses_T {'clauses': 300, 'T': 150, 's': 10.0, 'weighted': False}: ep 1 J_sel 0.142 lits 354.5 sat 0.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+07:03:57   banks clauses_T {'clauses': 1000, 'T': 50, 's': 10.0, 'weighted': False}: ep 1 J_sel 0.990 lits 50.1 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+07:04:53   banks clauses_T {'clauses': 1000, 'T': 250, 's': 10.0, 'weighted': False}: ep 1 J_sel 0.191 lits 309.6 sat 0.19
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+07:05:49   banks clauses_T {'clauses': 1000, 'T': 500, 's': 10.0, 'weighted': False}: ep 1 J_sel 0.182 lits 353.2 sat 0.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+07:07:22   banks clauses_T {'clauses': 3000, 'T': 150, 's': 10.0, 'weighted': False}: ep 1 J_sel 0.986 lits 56.4 sat 1.00
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+07:08:55   banks clauses_T {'clauses': 3000, 'T': 750, 's': 10.0, 'weighted': False}: ep 1 J_sel 0.250 lits 303.8 sat 0.17
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+07:10:30   banks clauses_T {'clauses': 3000, 'T': 1500, 's': 10.0, 'weighted': False}: ep 1 J_sel 0.177 lits 354.4 sat 0.00
+07:10:30   banks: C4 config {'clauses': 1000, 'T': 50, 's': 10.0, 'weighted': False}
+07:10:30 wrote /Users/vikram/tm_scratch/audit/cic/hp.json in 3935s

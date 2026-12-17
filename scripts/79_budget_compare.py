@@ -34,6 +34,11 @@ def ckey(u, s, seed):
     return f"{u}|{json.dumps(mk)}|{seed}|{s.get('arch', s.get('model'))}|{s.get('mech', '')}|{s['rule']}"
 
 
+def outer_n_val(ds, u):
+    d = S / ("data_v2" if ds == "unsw" else "data_cic6") / f"openset_medium_{u.lower()}_none" / "y_val.npy"
+    return int(len(np.load(d)))
+
+
 def fold_metrics(cache, u, s):
     out = {}
     for b in ("0.01", "0.05", "0.10"):
@@ -47,7 +52,9 @@ def fold_metrics(cache, u, s):
 
 def main():
     ds = sys.argv[1]
-    A, B = S / "phase6" / ds, S / "phase6_budgetfix" / ds
+    import os
+    fix = os.environ.get("R2_FIX_DIR", "phase6_budgetfix")
+    A, B = S / "phase6" / ds, S / fix / ds
     oa, ob = json.load(open(A / "outer_v2.json")), json.load(open(B / "outer_v2.json"))
     ca, cb = json.load(open(A / "outer_cache_v2.json")), json.load(open(B / "outer_cache_v2.json"))
     res = {"systems": {}, "changed_folds": {}, "unchanged_identical": True, "budget_ok": True}
@@ -71,14 +78,24 @@ def main():
                     "phase6_pick": ka["cand"] if ka else None, "budgetfix_pick": kb["cand"],
                     "phase6": fold_metrics(ca, u, ka) if ka else None, "budgetfix": fold_metrics(cb, u, kb)}
             for u, s in sb.items():
+                n_val = outer_n_val(ds, u)
                 for sd in SEEDS:
                     e = cb.get(ckey(u, s, sd))
                     if e is None:
                         continue
                     for rk, ev in e["eval"].items():
-                        if rk.startswith(s["rule"] + "|") and ev["val_reject"] > float(rk.split("|")[1]) + TOL:
-                            res["budget_ok"] = False
-    p = S / "audit" / "task11_budget_refit.json"
+                        if not rk.startswith(s["rule"] + "|"):
+                            continue
+                        b = float(rk.split("|")[1])
+                        if fix == "phase6_budgetfix":           # revision 1 check
+                            if ev["val_reject"] > b + TOL:
+                                res["budget_ok"] = False
+                        else:                                     # revision 2: exact rows (legacy one-row artifact)
+                            ex = int(round(ev["val_reject"] * n_val)) - int(np.floor(b * n_val + 1e-9))
+                            res["max_excess_rows"] = max(res.get("max_excess_rows", -10**9), ex)
+                            if ex > 1:
+                                res["budget_ok"] = False
+    p = S / "audit" / ("task11_budget_refit.json" if fix == "phase6_budgetfix" else f"r2/{fix}_compare.json")
     allr = json.load(open(p)) if p.exists() else {}
     allr[ds] = res
     json.dump(allr, open(p, "w"), indent=1, default=float)

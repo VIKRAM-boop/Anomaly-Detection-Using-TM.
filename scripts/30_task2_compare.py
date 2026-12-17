@@ -98,18 +98,24 @@ def tm_single(classes, vs, ts, hs, y_val):
     return out
 
 def tree_rules(z, seed):
+    """Tree rejection rules. Revision 2 (default): original probabilities, at
+    most floor(beta * n) validation rows rejected, ties kept (openset_core);
+    TM_LEGACY_DECISIONS=1 restores the 1e-7 jitter and round()."""
+    import openset_core as core
     rng = np.random.default_rng(seed)
     def nov(part, rule):
         top = z[f"{part}_top"].astype(np.float64)
         x = -top[:, 0] if rule == "global" else -(top[:, 0] - top[:, 1])
-        return x + rng.uniform(0, 1e-7, len(x))
+        return x + rng.uniform(0, 1e-7, len(x)) if core.LEGACY else x
     out = {}
     for rule in TREE_RULES:
         nv, nt = nov("val", rule), nov("test", rule)
         nh = nov("valheld", rule) if "valheld_top" in z else None
         for b in BUDGETS:
-            k = int(round(b * len(nv)))
-            theta = float(np.sort(nv)[::-1][k])
+            if core.LEGACY:
+                theta = float(np.sort(nv)[::-1][int(round(b * len(nv)))])
+            else:
+                theta = core.topk_threshold(nv, core.max_rejections(b, len(nv)))["theta"]
             f = lambda n, a: np.where(n > theta, UNK, a).astype(np.int64)
             out[(rule, bkey(b))] = (f(nv, z["val_arg"]), f(nh, z["valheld_arg"]) if nh is not None else None,
                                     f(nt, z["test_arg"]), nt)

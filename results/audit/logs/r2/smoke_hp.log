@@ -1,0 +1,9 @@
+22:57:08   mc specificity {'clauses': 300, 'T': 15, 's': 5.0}: ep 1 J_sel 0.988 ['unclipped', 'single_mc', 'classcond']
+22:57:44   mc weighted {'clauses': 300, 'T': 15, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.988 ['unclipped', 'single_mc', 'classcond']
+22:58:23   mc clauses_T {'clauses': 100, 'T': 5, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.992 ['unclipped', 'single_mc', 'classcond']
+22:58:23   mc: selected {'clauses': 100, 'T': 5, 's': 5.0, 'weighted': False} epoch 1 ['unclipped', 'single_mc', 'classcond']
+23:00:05   banks specificity {'clauses': 100, 'T': 5, 's': 5.0}: ep 1 J_sel 0.987 ['platt', 'single_banks', 'classcond']
+23:02:49   banks weighted {'clauses': 100, 'T': 5, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.987 ['platt', 'single_banks', 'classcond']
+23:04:56   banks clauses_T {'clauses': 100, 'T': 5, 's': 5.0, 'weighted': False}: ep 1 J_sel 0.987 ['platt', 'single_banks', 'classcond']
+23:04:56   banks: selected {'clauses': 100, 'T': 5, 's': 5.0, 'weighted': False} epoch 1 ['platt', 'single_banks', 'classcond']
+23:04:56 wrote /Users/vikram/tm_scratch/audit/r2_smoke/cic/ddos__portscan/hp.json in 515s

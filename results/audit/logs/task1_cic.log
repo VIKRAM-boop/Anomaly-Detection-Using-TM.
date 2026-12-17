@@ -1,0 +1,19 @@
+cic: fit (125673, 443) eval (5831, 443) (val 4331, unknown 1500)
+  trained + native eval in 42s
+  unweighted normal  votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam0    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam1    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam2    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam3    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted fam6    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted mc      votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 1 int8≠0
+  unweighted decisions: banks 0/349860 thr 0.00e+00 | mc 0/174930 thr 0.00e+00
+  weighted   normal  votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 24 int8≠0
+  weighted   fam0    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 14 int8≠0
+  weighted   fam1    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 17 int8≠0
+  weighted   fam2    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 16 int8≠0
+  weighted   fam3    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 25 int8≠0
+  weighted   fam6    votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 18 int8≠0
+  weighted   mc      votes≠0 clip≠0 ref≠0 label≠0 clauses≠0 inc/plain≠0 |w|max 23 int8≠0
+  weighted decisions: banks 0/349860 thr 0.00e+00 | mc 0/174930 thr 0.00e+00
+wrote /Users/vikram/tm_scratch/audit/task1_inference_cic.json

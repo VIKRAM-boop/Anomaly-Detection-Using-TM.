@@ -1,0 +1,44 @@
+03:52:01 lc: 26 models x [1, 2, 5, 10, 20, 50]
+11:14:11 trained
+11:14:38   mc smote {"T": 50, "clauses": 1000, "s": 5.0} ep1 scored
+11:15:02   mc smote {"T": 50, "clauses": 1000, "s": 5.0} ep2 scored
+11:15:26   mc smote {"T": 50, "clauses": 1000, "s": 5.0} ep5 scored
+11:15:51   mc smote {"T": 50, "clauses": 1000, "s": 5.0} ep10 scored
+11:16:15   mc smote {"T": 50, "clauses": 1000, "s": 5.0} ep20 scored
+11:16:39   mc smote {"T": 50, "clauses": 1000, "s": 5.0} ep50 scored
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+11:16:39   mc_c0cfg: J_sel by epoch [(1, 0.535), (2, 0.533), (5, 0.533), (10, 0.528), (20, 0.52), (50, 0.506)] -> best 1 (stop 5)
+11:17:58   banks smote {"T": 150, "clauses": 3000, "s": 5.0} ep1 scored
+11:19:20   banks smote {"T": 150, "clauses": 3000, "s": 5.0} ep2 scored
+11:20:43   banks smote {"T": 150, "clauses": 3000, "s": 5.0} ep5 scored
+11:22:03   banks smote {"T": 150, "clauses": 3000, "s": 5.0} ep10 scored
+11:23:22   banks smote {"T": 150, "clauses": 3000, "s": 5.0} ep20 scored
+11:24:43   banks smote {"T": 150, "clauses": 3000, "s": 5.0} ep50 scored
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+11:24:43   banks_c0cfg: J_sel by epoch [(1, 0.541), (2, 0.534), (5, 0.52), (10, 0.529), (20, 0.511), (50, 0.526)] -> best 1 (stop 5)
+11:26:04   banks smote {"T": 750, "clauses": 3000, "s": 5.0} ep1 scored
+11:27:24   banks smote {"T": 750, "clauses": 3000, "s": 5.0} ep2 scored
+11:28:43   banks smote {"T": 750, "clauses": 3000, "s": 5.0} ep5 scored
+11:30:02   banks smote {"T": 750, "clauses": 3000, "s": 5.0} ep10 scored
+11:31:21   banks smote {"T": 750, "clauses": 3000, "s": 5.0} ep20 scored
+11:32:41   banks smote {"T": 750, "clauses": 3000, "s": 5.0} ep50 scored
+11:32:41   opensatm_c0cfg: J_sel by epoch [(1, 0.497), (2, 0.502), (5, 0.504), (10, 0.505), (20, 0.514), (50, 0.503)] -> best 2 (stop 10)
+11:33:05   mc none {"T": 250, "clauses": 1000, "s": 5.0} ep1 scored
+11:33:28   mc none {"T": 250, "clauses": 1000, "s": 5.0} ep2 scored
+11:33:52   mc none {"T": 250, "clauses": 1000, "s": 5.0} ep5 scored
+11:34:15   mc none {"T": 250, "clauses": 1000, "s": 5.0} ep10 scored
+11:34:39   mc none {"T": 250, "clauses": 1000, "s": 5.0} ep20 scored
+11:35:02   mc none {"T": 250, "clauses": 1000, "s": 5.0} ep50 scored
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+11:35:02   mc_ref: J_sel by epoch [(1, 0.369), (2, 0.327), (5, 0.245), (10, 0.452), (20, 0.453), (50, 0.456)] -> best 1 (stop 5)
+11:35:46   banks none {"T": 250, "clauses": 1000, "s": 5.0} ep1 scored
+11:36:30   banks none {"T": 250, "clauses": 1000, "s": 5.0} ep2 scored
+11:37:13   banks none {"T": 250, "clauses": 1000, "s": 5.0} ep5 scored
+11:37:56   banks none {"T": 250, "clauses": 1000, "s": 5.0} ep10 scored
+11:38:43   banks none {"T": 250, "clauses": 1000, "s": 5.0} ep20 scored
+11:39:32   banks none {"T": 250, "clauses": 1000, "s": 5.0} ep50 scored
+11:39:32   banks_ref: J_sel by epoch [(1, 0.427), (2, 0.475), (5, 0.463), (10, 0.49), (20, 0.482), (50, 0.49)] -> best 10 (stop 50)
+11:39:32 wrote /Users/vikram/tm_scratch/audit/unsw/lc.json in 5720s

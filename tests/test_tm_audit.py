@@ -199,10 +199,11 @@ def test_two_stage_gate_and_unknown_order(n51):
     vf[:100] = rng.uniform(-30, -20, (100, 2))
     y = np.r_[np.zeros(100), np.ones(100), np.full(100, 2)].astype(int)
     cal = two_stage_r(ev, vb, vf, y)
-    assert cal.tau_b == pytest.approx(np.quantile(vb[100:], 0.99))
+    # revision 2: tau_b admits at most floor(1% of 200) = 2 known attacks as Normal
+    assert ((vb[100:] >= cal.tau_b).sum()) <= 2 and (vb[:100] >= cal.tau_b).all()
     thr = cal.calibrate("global", 0.10)
     vp, _ = cal.predict("global", vb, vf, thr)
-    assert (vp == UNK).sum() == 30                       # round(0.10 * 300), all from gated rows
+    assert (vp == UNK).sum() == 30                       # floor(0.10 * 300), all from gated rows
     assert ((vp == UNK) & (vb >= cal.tau_b)).sum() == 0
     # a test row that the gate accepts as Normal stays Normal however novel
     b = np.array([55.0, -55.0, -55.0])
@@ -222,11 +223,11 @@ def test_two_stage_margin_and_classcond(n51):
     cal = two_stage_r(ev, vb + np.arange(50) * 1e-4, vf, y)
     thr = cal.calibrate("margin", 0.10)
     vp, nov = cal.predict("margin", vb, vf, thr)
-    # budget round(0.10 * 50) = 5, but margins tie in pairs (10,10,11,11,12,12):
+    # budget floor(0.10 * 50) = 5, but margins tie in pairs (10,10,11,11,12,12):
     # the threshold lands on the tied 12s and the strict ">" keeps BOTH, so
-    # ties never push rejection over budget (4 rejected). Phase 6 adds a
-    # seeded jitter (51.jit) before calibration, which settles such ties.
-    assert (vp == UNK).sum() == 4
+    # ties never push rejection over budget (4 rejected; revision 2 has no
+    # jitter, so this is the default behaviour and the tie is reported).
+    assert (vp == UNK).sum() == 4 and thr["n_rejected"] == 4 and thr["n_tied"] == 2
     assert set(np.flatnonzero(vp == UNK)) == {10, 11, 30, 31}
     thr = cal.calibrate("classcond", 0.10)
     tau = thr["tau_k"]
@@ -235,7 +236,7 @@ def test_two_stage_margin_and_classcond(n51):
     best = np.array([1, 2])[vf.argmax(1)]
     expect = (vb < cal.tau_b) & (np.array([tau[c] for c in best]) - own > 0)
     assert ((vp == UNK) == expect).all()
-    assert abs(expect.mean() - 0.10) <= 0.04
+    assert expect.sum() <= 5 and thr["feasible"]
 
 
 def test_combined_rule(n51):
@@ -264,7 +265,7 @@ def test_single_stage_rules(n51):
     for rule in ("global", "margin", "classcond"):
         thr = sg.calibrate(rule, 0.05)
         p, nov = sg.predict(rule, s, thr)
-        assert abs((p == UNK).mean() - 0.05) <= 0.01, rule
+        assert 0.04 <= (p == UNK).mean() <= 0.05, rule
         # lower confidence -> more novel
         t1 = np.sort(s, 1)[:, -1]
         if rule == "global":
@@ -287,20 +288,20 @@ def test_relmargin(n51):
 
 def test_constant_scores_and_ties(n51):
     """Constant scores: no row is strictly above the threshold, so nothing is
-    rejected without the tie-breaking jitter. Phase 6 always jitters
-    (51.jit), which reaches the budget reproducibly."""
+    rejected; all 100 rows are reported as tied at the threshold. (Phase 6's
+    jitter instead rejected 10 rows chosen by the random draw.)"""
     ss = n51.ss
     s = np.zeros((100, 2))
     y = np.repeat([0, 1], 50)
     sg = ss.SingleStage([0, 1], s, y, UNK)
-    p, _ = sg.predict("global", s, sg.calibrate("global", 0.1))
-    assert (p == UNK).sum() == 0
-    sj = n51.jit(s, 1)
-    sg = ss.SingleStage([0, 1], sj, y, UNK)
+    thr = sg.calibrate("global", 0.1)
+    p, _ = sg.predict("global", s, thr)
+    assert (p == UNK).sum() == 0 and thr["n_tied"] == 100 and thr["kmax"] == 10
+    assert (p == 0).all()                                # class tie -> lowest column
+    sj = n51.jit(s, 1)                                   # legacy: the jitter picks 10 rows at random
+    sg = n51.ss.SingleStageLegacy([0, 1], sj, y, UNK)
     p, _ = sg.predict("global", sj, sg.calibrate("global", 0.1))
     assert (p == UNK).sum() == 10
-    p2, _ = sg.predict("global", n51.jit(s, 1), sg.calibrate("global", 0.1))
-    assert (p == p2).all()                               # reproducible tie-break
 
 
 def test_classcond_small_class_uses_pooled(n51):
@@ -324,25 +325,29 @@ def _classcond_infeasible_case():
     return s, y
 
 
-def test_classcond_budget_can_be_infeasible_single_stage(n51):
-    """Audit finding (Task 7): the class-conditional bisection returns an
-    over-budget threshold without flagging it when q = 0 already rejects more
-    than beta. Phase 6's CIC inner results contain such evaluations
-    (77_budget_reselect.py); this test pins the behaviour down."""
+def test_classcond_budget_infeasible_single_stage_legacy_and_corrected(n51):
+    """Audit issue A2. LEGACY (SingleStageLegacy, Phases 4-6): the bisection
+    returns an over-budget threshold without flagging it when q = 0 already
+    rejects more than beta. CORRECTED (SingleStage = SingleStageV2): the same
+    case is reported infeasible and cannot be used for prediction."""
     s, y = _classcond_infeasible_case()
-    sg = n51.ss.SingleStage([0, 1], s, y, UNK)
+    sg = n51.ss.SingleStageLegacy([0, 1], s, y, UNK)
     thr = sg.calibrate("classcond", 0.05)
     p, _ = sg.predict("classcond", s, thr)
-    assert thr["q"] < 1e-9                                # bisection ran to q = 0
-    assert (p == UNK).mean() > 0.30                       # a third rejected at a 5% budget
-    sj = n51.jit(s, 0)
-    for rule in ("global", "margin"):                     # the k-th-largest rules cannot overshoot
-        sg = n51.ss.SingleStage([0, 1], sj, y, UNK)
-        p, _ = sg.predict(rule, sj, sg.calibrate(rule, 0.05))
-        assert (p == UNK).mean() <= 0.05 + 1e-9
+    assert thr["q"] < 1e-9 and (p == UNK).mean() > 0.30   # the original defect, pinned down
+    sg = n51.ss.SingleStage([0, 1], s, y, UNK)
+    for b in (0.01, 0.05, 0.10):
+        thr = sg.calibrate("classcond", b)
+        assert thr["feasible"] is False and thr["min_rejected"] > thr["kmax"] == int(b * 300)
+        with pytest.raises(n51.core.InfeasibleCalibration):
+            sg.predict("classcond", s, thr)
+    for rule in ("global", "margin"):                     # always feasible, strict budget
+        thr = sg.calibrate(rule, 0.05)
+        p, _ = sg.predict(rule, s, thr)
+        assert thr["feasible"] and (p == UNK).sum() == thr["n_rejected"] <= 15
 
 
-def test_classcond_budget_can_be_infeasible_two_stage(n51):
+def test_classcond_budget_infeasible_two_stage_legacy_and_corrected(n51):
     s, y = _classcond_infeasible_case()
     ni = 2
     fam = np.where(np.arange(300) < 100, 1, np.where(np.arange(300) < 200, ni, 3))
@@ -351,10 +356,15 @@ def test_classcond_budget_can_be_infeasible_two_stage(n51):
     vf = np.c_[s[:, 1], s[:, 0]]                          # columns: families 1 and 3
     r = {"vb": vb, "vf": vf, "y_val": fam, "families": [1, 3],
          "meta": {"normal_idx": ni, "unknown_label": UNK}}
-    cal = n51.ev.Calibrated(r)
+    cal = n51.ev.CalibratedLegacy(r)
     thr = cal.calibrate("classcond", 0.05)
     p, _ = cal.predict("classcond", vb, vf, thr)
-    assert (p == UNK).mean() > 0.30
+    assert (p == UNK).mean() > 0.30                       # legacy: over budget, unflagged
+    cal = n51.ev.Calibrated(r)                            # corrected default
+    thr = cal.calibrate("classcond", 0.05)
+    assert thr["feasible"] is False and thr["min_rejected"] > thr["kmax"]
+    with pytest.raises(n51.core.InfeasibleCalibration):
+        cal.predict("classcond", vb, vf, thr)
 
 
 def test_tree_eval_exact_budget(n51):
@@ -376,21 +386,22 @@ def test_auroc_direction():
 # ---------------------------------------------------------------- D score mechanisms
 
 def test_mech_scores(n51):
+    """Revision 2: the original scores, exactly (no perturbation)."""
     V = np.array([[[0, 30], [10, 0]], [[50, -5], [0, 40]], [[3, 3], [-60, 2]]], float)   # (N, K=2, 2)
     out = n51.mech_scores(V, [V], 20, np.array([0, 1, 1]), [np.array([1, 0, 0], bool), np.array([0, 1, 1], bool)])
-    clipped = out["clipped"][0] - np.random.default_rng(1).uniform(0, 1e-3, (3, 2))
-    assert np.allclose(clipped, [[20, -10], [-25, 20], [0, 22]])
-    unclipped = out["unclipped"][0] - np.random.default_rng(1).uniform(0, 1e-3, (3, 2))
-    assert np.allclose(unclipped, [[30, -10], [-55, 40], [0, 62]])
+    assert (out["clipped"][0] == [[20, -10], [-25, 20], [0, 22]]).all()
+    assert (out["unclipped"][0] == [[30, -10], [-55, 40], [0, 62]]).all()
     z = out["zcal"][0]
     assert np.isfinite(z).all()
+    leg = n51.mech_scores_legacy(V, [V], 20, np.array([0, 1, 1]),
+                                 [np.array([1, 0, 0], bool), np.array([0, 1, 1], bool)])
+    assert not (leg["clipped"][0] == out["clipped"][0]).all()          # legacy perturbs
 
 
 def test_mc_clip_is_per_class(n51):
     V = np.array([[100.0, -100.0, 5.0]])
     out = n51.mech_scores(V, [V], 50, np.array([0]), [np.ones(1, bool)] * 3)
-    c = out["clipped"][0] - np.random.default_rng(1).uniform(0, 1e-3, (1, 3))
-    assert np.allclose(c, [[50, -50, 5]])
+    assert (out["clipped"][0] == [[50, -50, 5]]).all()
 
 
 def test_active_weight_zero_guard():

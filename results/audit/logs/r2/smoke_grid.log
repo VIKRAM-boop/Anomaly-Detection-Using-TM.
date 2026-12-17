@@ -1,0 +1,16 @@
+22:50:11 grid: 12 models
+22:50:35 trained
+22:51:57   banks smote {'clauses': 100, 'T': 5, 's': 5.0}: scored
+22:52:14   mc smote {'clauses': 300, 'T': 15, 's': 5.0}: scored
+22:53:09   banks none {'clauses': 100, 'T': 5, 's': 5.0}: scored
+22:53:40   mc none {'clauses': 300, 'T': 15, 's': 5.0}: scored
+22:53:49   trees boolean: done
+22:53:55   trees continuous: done
+22:53:55   selected mc: J_sel 0.988 none {'clauses': 300, 'T': 15, 's': 5.0} ['unclipped', 'single_mc', 'classcond']
+22:53:55   selected banks: J_sel 0.987 smote {'clauses': 100, 'T': 5, 's': 5.0} ['platt', 'single_banks', 'classcond']
+22:53:55   selected opensatm: J_sel 0.390 smote {'clauses': 100, 'T': 5, 's': 5.0} ['unclipped', 'two_stage', 'relmargin']
+22:53:55   selected rf_boolean: J_sel 0.002  {'n_estimators': 10, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} ['proba', 'tree', 'margin']
+22:53:55   selected rf_continuous: J_sel 0.989  {'n_estimators': 10, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} ['proba', 'tree', 'margin']
+22:53:55   selected xgb_boolean: J_sel 0.027  {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ['proba', 'tree', 'global']
+22:53:55   selected xgb_continuous: J_sel 0.540  {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ['proba', 'tree', 'margin']
+22:53:55 wrote /Users/vikram/tm_scratch/audit/r2_smoke/cic/ddos__portscan/grid.json in 224s

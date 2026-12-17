@@ -1,0 +1,25 @@
+Bot: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 225s
+DDoS: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 250s
+WebAttack: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 143s
+
+system    budget          unk.rec   prec  atkF1  NormFA  AUROC pipe KB max  notes
+OpenSATM  128KB              9.1%  11.2%  0.616   1.31%  0.297          57   fallbacks: ['DoS']
+OpenSATM  256KB              0.8%   4.1%  0.620   1.59%  0.295         156  
+OpenSATM  512KB              0.8%   4.1%  0.620   1.59%  0.295         156  
+OpenSATM  1MB                0.8%   4.1%  0.620   1.59%  0.295         156  
+OpenSATM  unrestricted       0.8%   4.1%  0.620   1.59%  0.295         156  
+RF        128KB             87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        256KB             87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        512KB             87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        1MB               87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        unrestricted      87.6%  29.2%  0.728   2.21%  0.951          45  
+TM        128KB             60.3%  22.1%  0.777   2.97%  0.806          94  
+TM        256KB             60.3%  22.1%  0.777   2.97%  0.806          94  
+TM        512KB             60.3%  22.1%  0.777   2.97%  0.806          94   fallbacks: ['PortScan']
+TM        1MB               60.3%  22.1%  0.777   2.94%  0.807         564  
+TM        unrestricted      60.3%  22.1%  0.777   2.94%  0.807         564  
+XGBoost   128KB             57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   256KB             57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   512KB             57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   1MB               57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   unrestricted      57.0%  25.4%  0.810   3.87%  0.894          21  

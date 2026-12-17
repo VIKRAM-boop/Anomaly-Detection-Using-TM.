@@ -1,0 +1,9 @@
+22:53:59 epochs: 6 models x [1, 2]
+22:54:30   mc none {"T": 15, "clauses": 300, "s": 5.0} epoch 1 scored
+22:54:50   mc none {"T": 15, "clauses": 300, "s": 5.0} epoch 2 scored
+22:54:50   mc: J_sel by epoch [(1, 0.988), (2, 0.982)] -> 1
+22:55:32   banks smote {"T": 5, "clauses": 100, "s": 5.0} epoch 1 scored
+22:56:17   banks smote {"T": 5, "clauses": 100, "s": 5.0} epoch 2 scored
+22:56:17   banks: J_sel by epoch [(1, 0.987), (2, 0.905)] -> 1
+22:56:17   opensatm: J_sel by epoch [(1, 0.39), (2, 0.193)] -> 1
+22:56:17 wrote /Users/vikram/tm_scratch/audit/r2_smoke/cic/ddos__portscan/epochs.json in 138s

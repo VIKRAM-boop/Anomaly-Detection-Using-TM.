@@ -1,0 +1,4 @@
+  medium: 5.6s
+  medium: 5.1s
+  medium: 4.5s
+11:40:19 {"ds": "cic", "pair": ["DDoS", "PortScan"], "ni": 4, "fams": [0, 1, 3, 6], "dirs": ["DDoS>PortScan", "PortScan>DDoS"], "n_fit": 1322891, "n_val": 64374, "n_cap": 85673, "n_smote": 200000, "n_pu": {"DDoS>PortScan": 12732, "PortScan>DDoS": 7610}, "fit_counts": {"0": 531, "1": 5006, "3": 123680, "4": 1193538, "6": 136}, "val_counts": {"0": 59, "1": 556, "3": 13743, "4": 50000, "6": 16}, "val_time": "per-class", "enc_bool_bytes": 1000}

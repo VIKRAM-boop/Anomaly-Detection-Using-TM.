@@ -84,6 +84,17 @@ def cid(row, kind):
     return (row["model"], row["repr"], c["n_estimators"], c.get("max_leaf_nodes") or c.get("max_depth") or 0,
             row["rule"])
 
+def infeasible_candidates(pairs):
+    """{(outer fold, candidate id)} with an infeasible calibration (a row
+    flagged feasible = False by 51) at any budget in any inner run."""
+    bad = set()
+    for P in pairs:
+        for kind, rows in (("tm", P["tm"]), ("trees", P["trees"])):
+            for r in rows:
+                if r.get("feasible") is False:
+                    bad.add((r["outer"], cid(r, kind)))
+    return bad
+
 def main():
     ds = sys.argv[1]
     root = n51.OUT / ds
@@ -91,6 +102,11 @@ def main():
     pairs = [json.load(open(p)) for p in sorted(root.glob("pair_*/results.json"))]
     n_cls = len(fams)         # known classes per outer fold = Normal + (F - 1) families
     table = {}                # (system, outer) -> {cand: {"J": [...], "size": [...], "row": ...}}
+    # revision 2: a candidate whose calibration is infeasible (rows flagged
+    # feasible = False by 51) at ANY budget in ANY inner run of an outer fold
+    # cannot be selected for that fold, so every pick has a valid result at
+    # every reported budget. Rows written before revision 2 carry no flag.
+    infeasible = infeasible_candidates(pairs)
     for P in pairs:
         eb, ec = P["sizes"]["enc_bool"], P["sizes"]["enc_cont"]
         for kind, rows in (("tm", P["tm"]), ("trees", P["trees"])):
@@ -124,7 +140,7 @@ def main():
     for (system, u), cands in sorted(table.items()):
         inner_sets = [set(e["J"]) for e in cands.values()]
         need = set.union(*inner_sets)
-        full = {c: e for c, e in cands.items() if set(e["J"]) == need}
+        full = {c: e for c, e in cands.items() if set(e["J"]) == need and (u, c) not in infeasible}
         scored = []
         for c, e in full.items():
             scored.append({"cand": list(c), "J": float(np.mean(list(e["J"].values()))),

@@ -1,0 +1,4 @@
+  medium: 2.6s
+  medium: 1.5s
+  medium: 1.4s
+19:17:05 {"ds": "unsw", "pair": ["Reconnaissance", "Shellcode"], "ni": 6, "fams": [0, 1, 2, 3, 4, 5, 9], "dirs": ["Reconnaissance>Shellcode", "Shellcode>Reconnaissance"], "n_fit": 1818892, "n_val": 93936, "n_cap": 133464, "n_smote": 320000, "n_pu": {"Reconnaissance>Shellcode": 158, "Shellcode>Reconnaissance": 1818}, "fit_counts": {"0": 1659, "1": 1316, "2": 8626, "3": 26413, "4": 15347, "5": 113771, "6": 1651657, "9": 103}, "val_counts": {"0": 340, "1": 311, "2": 2566, "3": 5262, "4": 2188, "5": 33250, "6": 50000, "9": 19}, "val_time": "2015-02-18T06:57:59.000000000", "enc_bool_bytes": 1436}

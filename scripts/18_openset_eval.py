@@ -47,6 +47,9 @@ import numpy as np
 from sklearn.metrics import (average_precision_score, confusion_matrix,
                              precision_recall_fscore_support, roc_auc_score)
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import openset_core as core  # noqa: E402
+
 MISSED_ATTACK_BUDGET = 0.01
 BUDGETS = [0.01, 0.05, 0.10]
 REPORT_BUDGET = 0.05
@@ -93,17 +96,23 @@ def load_run(d, data):
     # tied value and a strategy rejects fewer rows than its budget allows.
     # A seeded jitter far below the integer gap breaks ties at random without
     # reordering distinct scores, so every strategy meets its budget exactly.
-    rng = np.random.default_rng(0)
-    for k in ("vb", "tb", "vf", "tf"):
-        r[k] = r[k] + rng.uniform(0, 1e-3, r[k].shape)
+    # Revision 2 (audit): no jitter by default -- ties are handled by
+    # openset_core's deterministic policies; TM_LEGACY_DECISIONS=1 restores it.
+    if core.LEGACY:
+        rng = np.random.default_rng(0)
+        for k in ("vb", "tb", "vf", "tf"):
+            r[k] = r[k] + rng.uniform(0, 1e-3, r[k].shape)
     return r
 
 def ecdf(ref):
     ref = np.sort(ref)
     return lambda x: np.searchsorted(ref, x, side="right") / max(len(ref), 1)
 
-class Calibrated:
-    """Per-run calibration of every strategy on validation."""
+class CalibratedLegacy:
+    """ORIGINAL (Phases 3-6) per-run calibration of every strategy on
+    validation. Kept only for historical reproduction (TM_LEGACY_DECISIONS=1);
+    its class-conditional calibration can return an over-budget threshold
+    (audit issue A2) and its counts use round(). See CalibratedV2."""
     def __init__(self, r):
         self.r = r
         m = r["meta"]
@@ -193,6 +202,78 @@ class Calibrated:
                 hi = mid
         return {"q": hi, "tau_k": rate(hi)[1]}
 
+class CalibratedV2(CalibratedLegacy):
+    """Revision 2 (default): the same decision rules with strict budgets.
+
+    - known-row rejections <= floor(beta * n) for every rule (openset_core);
+      threshold ties are never rejected;
+    - Normal gate: at most floor(1% of known validation attacks) admitted;
+    - class-conditional: infeasible when even q = 0 rejects more than the
+      budget; then calibrate() returns {"feasible": False, ...} and predict()
+      raises openset_core.InfeasibleCalibration;
+    - every calibration re-applies predict() to validation and asserts the
+      rejected count it reports."""
+    def __init__(self, r):
+        self.r = r
+        m = r["meta"]
+        self.fams = np.asarray(r["families"])
+        self.ni = m["normal_idx"]
+        self.unk = m["unknown_label"]
+        vb, vf, vy = r["vb"], r["vf"], r["y_val"]
+        atk = vy != self.ni
+        self.tau_b = core.gate_threshold(vb[atk], MISSED_ATTACK_BUDGET)
+        self.pB = ecdf(vb[~atk])
+        self.pA = ecdf(vf.max(1)[atk])
+
+    def predict(self, strat, b, f, thr):
+        if strat != "closed":
+            core.check_feasible(thr)
+        return super().predict(strat, b, f, thr)
+
+    def calibrate(self, strat, beta):
+        if strat == "closed":
+            return {"feasible": True}
+        r = self.r
+        vb, vf = r["vb"], r["vf"]
+        n = len(vb)
+        kmax = core.max_rejections(beta, n)
+        s_known, margin, best, gated = self.parts(vb, vf)
+        if strat in ("global", "margin"):
+            thr = core.topk_threshold((-s_known if strat == "global" else -margin)[gated], kmax)
+        elif strat == "combined":
+            thr = core.topk_threshold(1.0 - np.maximum(self.pB(vb), self.pA(s_known)), kmax)
+        elif strat == "classcond":
+            vy = r["y_val"]
+            j = vf.argmax(1)
+            own = vf[np.arange(n), j]
+            pooled = s_known[gated & (vy != self.ni)]
+            per = []
+            for jj, c in enumerate(self.fams):
+                sel = gated & (vy == c)
+                per.append(vf[sel, jj] if sel.sum() >= MIN_ROWS_CLASSCOND else pooled)
+            def count(q):
+                tau = np.array([np.quantile(v, q) if len(v) else -np.inf for v in per])
+                return int((gated & (tau[j] - own > 0)).sum()), tau
+            res = core.classcond_calibrate(count, kmax)
+            tau = res.pop("tau")
+            thr = {**res, "tau_k": None if tau is None else {c: float(t) for c, t in zip(self.fams, tau)}}
+            if not thr["feasible"]:
+                return {**thr, "beta": beta, "n_val": n}
+            thr["n_tied"] = int((gated & (tau[j] - own == 0)).sum())
+        else:
+            raise ValueError(strat)
+        thr = {**thr, "beta": beta, "n_val": n}
+        vp, _ = self.predict(strat, vb, vf, thr)            # independent check of the count
+        n_rej = int((vp == self.unk).sum())
+        assert n_rej == thr["n_rejected"] and n_rej <= kmax, (strat, beta, n_rej, thr["n_rejected"], kmax)
+        return thr
+
+Calibrated = CalibratedLegacy if core.LEGACY else CalibratedV2
+
+INFEASIBLE_KEYS = ("val_false_reject", "unknown_recall", "held_to_known_family", "held_to_normal",
+                   "false_unknown", "benign_fpr", "known_macro_f1", "known_attack_macro_f1", "auroc",
+                   "auprc", "prevalence")
+
 def evaluate_run(r):
     cal = Calibrated(r)
     ni, unk = cal.ni, cal.unk
@@ -206,6 +287,10 @@ def evaluate_run(r):
         out["strategies"][strat] = {}
         for beta in (BUDGETS if strat != "closed" else [0.0]):
             thr = cal.calibrate(strat, beta)
+            if not thr.get("feasible", True):        # revision 2: reported, never used
+                out["strategies"][strat][f"{beta:.2f}"] = {**{k: float("nan") for k in INFEASIBLE_KEYS},
+                                                           "infeasible": True, "calibration": thr}
+                continue
             vpred, _ = cal.predict(strat, r["vb"], r["vf"], thr)
             pred, nov = cal.predict(strat, r["tb"], r["tf"], thr)
             p_unk = pred[is_unk]

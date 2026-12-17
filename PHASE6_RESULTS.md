@@ -42,9 +42,13 @@ requested on the first results.
      vs 0.777).
    - The two-stage OpenSATM fails (2–10%), because its Normal gate passes
      new attacks as Normal.
-   - *Retrospective correction (TM implementation audit):* with
-     rejection-budget-feasible selection, OpenSATM's CICIDS2017 range is
-     1–9%. See "Addendum: rejection-budget correction" under Task 3.
+   - *Retrospective correction (TM implementation audit, revision 2):*
+     with selection restricted to budget-feasible candidates (exact row
+     counts), the single-stage TM's CICIDS2017 unknown recall is
+     **70.0 ± 5.4%** (was 60.3 ± 8.0%; known-attack F1 0.791, AUROC 0.893).
+     The TM is then ahead of XGBoost on every seed, by 1.5–23.7 points.
+     OpenSATM's range becomes 1–9%. See "Addendum: rejection-budget
+     correction" under Task 3.
 4. **Size budgets hardly bind.** Every system is at or near its best result
    at 128 KB. Size does not separate the systems.
 5. **Score saturation (Task 2) is real but is not what limits detection.**
@@ -451,11 +455,22 @@ The 256 KB, 512 KB and 1 MB rows, and the 1% and 10% budgets, are in
 `PHASE6_TABLES.md`. The Pareto curves (pipeline size vs unknown recall and
 known-attack F1, with seed sd) are in `figures/phase6/pareto_{unsw,cic}.png`.
 
-### Addendum: rejection-budget correction (retrospective, CICIDS2017 OpenSATM)
+### Addendum: rejection-budget correction (retrospective, CICIDS2017 TM and OpenSATM)
 
 This addendum was added after Phase 6, from the TM implementation audit
-(`TM_IMPLEMENTATION_AUDIT.md`, issue A2). The tables above are left as
-originally reported.
+(`TM_IMPLEMENTATION_AUDIT.md`, issues A2 and A10). The tables above are
+left as originally reported.
+
+**Revision 2 of the audit supersedes the first version of this addendum.**
+
+- The first version checked the budget with a 0.5-point tolerance and at
+  the 5% budget only. It found that only OpenSATM picks changed.
+- Revision 2 checks exact row counts at every budget. It allows one row
+  above `floor(beta · n)`, the legacy `round()`. Under that check the TM's
+  CICIDS2017 BruteForce pick is also over budget, at a budget other than
+  5%, and is replaced.
+- The bullets below describe the first version's procedure. The tables
+  give the revision-2 results.
 
 - **The problem.** The class-conditional rejection rule
   (`18_openset_eval.Calibrated`, `24_single_stage.SingleStage`) can return a
@@ -469,11 +484,38 @@ originally reported.
   outer folds were then refit with the unchanged `55_outer_refit.py`, into
   a separate folder (`scripts/78_budget_refit.py`). The Phase 6 outputs
   were not modified.
-- **What changed.** Only CICIDS2017 OpenSATM picks changed, on the Bot,
-  DDoS and WebAttack folds. No TM, RF or XGBoost pick changed on either
-  dataset, and no UNSW-NB15 pick changed. The picks that did not change
-  reproduced identical outer results. Every new pick meets its validation
-  budget.
+- **What changed (revision 2).**
+  - CICIDS2017 OpenSATM picks changed on the Bot, DDoS and WebAttack folds
+    (13 picks over the size budgets).
+  - The CICIDS2017 TM pick changed on the BruteForce fold, at every size
+    budget: clipped single-stage banks with the class-conditional rule
+    became the same models with the global rule.
+  - No RF or XGBoost pick changed, and no UNSW-NB15 pick changed.
+  - The picks that did not change reproduced identical outer results.
+  - Every new pick meets its validation budget (at most one row above
+    `floor(beta · n)`).
+  - The refit uses Phase 6's decision code unchanged, so only the selection
+    differs.
+
+**CICIDS2017 single-stage TM, outer test, 5% budget (family average, mean ± sd over 5 seeds; every size budget)**
+
+| | unknown recall % | known-attack F1 | known rejected % | AUROC |
+|---|---|---|---|---|
+| Phase 6 | 60.3 ± 8.0 | 0.777 | 4.5 | 0.807 |
+| corrected | **70.0 ± 5.4** | 0.791 | 4.4 | 0.893 |
+| BruteForce fold only | 28.9 → 87.3 | | | |
+
+Per seed (7, 42, 99, 1234, 2024), unknown recall at 5%, unrestricted
+budget:
+
+| system | per seed | mean |
+|---|---|---|
+| TM, corrected | 76.1, 74.1, 72.6, 62.7, 64.5 | 70.0 |
+| XGBoost | 52.4, 54.7, 64.1, 61.2, 52.7 | 57.0 |
+| RF | 91.8, 82.3, 98.3, 84.3, 81.1 | 87.6 |
+
+With the corrected selection the TM is ahead of XGBoost on every seed.
+Phase 6 reported them as not separable. RF remains first.
 
 **CICIDS2017 OpenSATM, outer test, 5% budget (family average, mean ± sd over 5 seeds)**
 
@@ -485,13 +527,26 @@ originally reported.
 | 1 MB | 3.5 ± 3.6 | 0.8 ± 0.8 | 0.595 ± 0.018 | 0.620 ± 0.029 | 3.0 → 2.9 | 0.392 → 0.295 |
 | unrestricted | 4.9 ± 4.2 | 0.8 ± 0.8 | 0.591 ± 0.019 | 0.620 ± 0.029 | 3.2 → 2.9 | 0.380 → 0.295 |
 
-- **Effect.** OpenSATM's CICIDS2017 unknown recall falls further, to 1–9%.
-  Every conclusion is unchanged, and the conclusion that OpenSATM is not
-  viable on CICIDS2017 is strengthened.
-- **Where the numbers are.** `results/audit/task11_budget_refit.json`
-  (per-fold and family-average metrics), `results/audit/task7_budget_reselect.json`
-  (violation counts and changed picks), `results/audit/task11/` (the
-  retrospective selection and outer results).
+- **Effect.**
+  - OpenSATM's CICIDS2017 unknown recall falls further, to 1–9%, which
+    strengthens the conclusion that OpenSATM is not viable on CICIDS2017.
+  - The TM's rises to 70.0%, which changes the TM-vs-XGBoost conclusion on
+    CICIDS2017 (above).
+  - The UNSW-NB15 results are unchanged.
+- **Where the numbers are.**
+  - Revision 2:
+    - `results/audit/r2/phase6_budgetfix_rows_compare.json` (family
+      averages and changed folds);
+    - `results/audit/task7_budget_reselect_rows.json` (violation counts and
+      changed picks).
+  - Revision 1 (superseded):
+    - `results/audit/task11_budget_refit.json`;
+    - `results/audit/task7_budget_reselect.json`;
+    - `results/audit/task11/`.
+- **Pending.** These numbers still use Phase 6's decision code, which
+  includes the score perturbation and `round()` budgets (audit issues A5
+  and A6). A rerun with the corrected decision code is part of the
+  five-seed run that follows the professor's review.
 
 ### Before and after the corrections (5% budget, unknown recall %)
 
@@ -605,6 +660,9 @@ because the TM's pick for those folds is itself a two-stage configuration.
   - The single-stage TM (60.3 ± 8.0%) and XGBoost (57.0 ± 4.7%) overlap
     across seeds: the TM is ahead for seeds 7 and 42, XGBoost for 99, 1234
     and 2024. No ordering between them is supported.
+  - *Retrospective (audit revision 2):* with budget-feasible selection the
+    TM is at 70.0 ± 5.4% and ahead of XGBoost on every seed (addendum
+    above).
   - XGBoost has the higher known-attack F1 (0.810 vs 0.777). The TM has
     the lower Normal false alarm (3.0% vs 3.9%).
   - Results depend strongly on the family. The TM detects DoS, PortScan
@@ -751,10 +809,14 @@ not comparable.
   - The TM systems lead on one family (Reconnaissance) and are close on
     Fuzzers.
 - **CICIDS2017.**
-  - RF leads. The single-stage TM and XGBoost are not separable.
-  - The two-stage OpenSATM fails because of its Normal gate. The
-    retrospective rejection-budget correction (addendum under Task 3)
-    lowers it further and changes no other result.
+  - RF leads. As reported, the single-stage TM and XGBoost were not
+    separable.
+  - After the retrospective rejection-budget correction (audit revision 2;
+    addendum under Task 3):
+    - the TM's BruteForce pick is replaced, and the TM reaches 70.0 ± 5.4%,
+      ahead of XGBoost (57.0%) on every seed;
+    - the two-stage OpenSATM, which fails because of its Normal gate,
+      falls further, to 1–9%.
   - Because of the per-class split, these results do not measure detection
     of future attacks.
 - **Score saturation** causes many ties but does not limit detection,

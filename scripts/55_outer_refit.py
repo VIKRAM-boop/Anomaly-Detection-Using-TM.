@@ -64,11 +64,22 @@ UNK = 99
 # P6_ROOT (audit, 78_budget_refit.py): optional alternative working folder; default = Phase 6's
 ROOT = Path(os.environ["P6_ROOT"]) if os.environ.get("P6_ROOT") else n51.OUT / DS
 
+P6_TM_DEFAULTS = {"s": 5.0, "epochs": 1, "weighted": False}
+
 def mkey(s):
-    """Model identity (what has to be trained), independent of the rule."""
+    """Model identity (what has to be trained), independent of the rule.
+    Revision 2: s, epochs and weighting are part of the identity whenever
+    they differ from Phase 6's fixed values (so Phase 6 keys are unchanged and
+    a configuration's training parameters can never be dropped)."""
     if "arch" in s:
         kind = "mc" if s["family"] == "mc" else "bank"
-        return (kind, s["resampling"], s["cfg"]["clauses"], s["cfg"]["T"])
+        cfg = s["cfg"]
+        unknown = set(cfg) - banks.TM_CONFIG_KEYS
+        if unknown:
+            raise ValueError(f"TM configuration keys that would be ignored: {sorted(unknown)}")
+        extra = tuple(cfg.get(k, v) for k, v in P6_TM_DEFAULTS.items())
+        base = (kind, s["resampling"], cfg["clauses"], cfg["T"])
+        return base if extra == tuple(P6_TM_DEFAULTS.values()) else base + extra
     c = s["cfg"]
     return (s["model"], s["repr"], c["n_estimators"], c.get("max_leaf_nodes") or 0, c.get("max_depth") or 0)
 
@@ -119,12 +130,14 @@ def train_tm(u, keys):
     jobs, meta = [], {}
     D = {}
     for key in keys:
-        kind, st, C, T = key
+        kind, st, C, T, *extra = key
         if st not in D:
             D[st] = tm_data(u, st)
         X, y, ni = D[st]["X_fit"], D[st]["y_fit"], D[st]["ni"]
         fams = sorted(set(np.unique(y).tolist()) - {ni})
-        cfg = {"clauses": C, "T": T, "s": 5.0, "epochs": 1}
+        # the configuration selected in the inner loop (revision 2: s, epochs
+        # and weighting from the key, not re-typed constants)
+        cfg = {"clauses": C, "T": T, **dict(zip(P6_TM_DEFAULTS, extra or P6_TM_DEFAULTS.values()))}
         for seed in SEEDS:
             if kind == "bank":
                 rng = np.random.default_rng(seed)
@@ -156,21 +169,19 @@ def train_tm(u, keys):
 
 def _dispatch(job):
     if job[0] == "MCS":
-        from tmu.tsetlin_machine import TMClassifier
         _, k, cfg, X, y, seed = job
-        np.random.seed(seed)
-        tm = TMClassifier(number_of_clauses=int(cfg["clauses"]), T=int(cfg["T"]), s=float(cfg["s"]),
-                          weighted_clauses=False)
-        tm.fit(np.ascontiguousarray(X, dtype=np.uint32), y.astype(np.uint32))
-        tm_fast.verify_against_tmu(tm, X[:300], n=300)      # audit: was not checked
-        return ("MCS", k), tm_fast.extract_tm(tm)
+        models, _ = n51.fit_mc(cfg, X, y, seed)          # revision 2: cfg["epochs"] epochs
+        return ("MCS", k), models[max(models)]
     key, Xb, yb, cfg, seed = job
-    return key, banks._train_one((key, Xb, yb, cfg, seed, None, None))[1][1]
+    ck = banks._train_one((key, Xb, yb, cfg, seed, None, None))[1]
+    return key, ck[max(ck)]
 
 # ---------------- decisions ----------------
 
-def tm_decisions(sel, model, classes_or_order, Dst):
-    """Calibrate on outer validation, apply to outer test; one rule."""
+def tm_decisions(sel, model, classes_or_order, Dst, check_only=False):
+    """Calibrate on outer validation, apply to outer test; one rule.
+    check_only (revision 2): calibrate on outer validation only and return
+    the budgets whose calibration is infeasible (no test row is touched)."""
     y_val, y_test, ni = Dst["y_val"], Dst["y_test"], Dst["ni"]
     rule, mech, arch = sel["rule"], sel["mech"], sel["arch"]
     if arch == "single_mc":
@@ -193,6 +204,14 @@ def tm_decisions(sel, model, classes_or_order, Dst):
     fams = [c for c in classes if c != ni]
     rr = "margin" if rule == "relmargin" else rule
     dec = {}
+    if check_only:
+        if arch == "two_stage":
+            r = {"vb": vs[:, 0], "vf": vs[:, 1:], "y_val": y_val, "families": fams,
+                 "meta": {"normal_idx": ni, "unknown_label": UNK}}
+            cal = (n51.RelCal if rule == "relmargin" else n51.ev.Calibrated)(r)
+        else:
+            cal = (n51.RelSingle if rule == "relmargin" else n51.ss.SingleStage)(classes, vs, y_val, UNK)
+        return [t2.bkey(b) for b in t2.BUDGETS if not cal.calibrate(rr, b).get("feasible", True)]
     if arch == "two_stage":
         r = {"vb": vs[:, 0], "vf": vs[:, 1:], "y_val": y_val, "families": fams,
              "meta": {"normal_idx": ni, "unknown_label": UNK}}
@@ -354,12 +373,16 @@ def tree_eval(u, s, seed, mc, cache_data):
     thr = {}
     for rule in t2.TREE_RULES:
         nv = (-vt_[:, 0] if rule == "global" else -(vt_[:, 0] - vt_[:, 1])).astype(np.float64)
-        nv = nv + rng.uniform(0, 1e-7, len(nv))
-        rng.uniform(0, 1e-7, len(tt_))
+        if n51.core.LEGACY:
+            nv = nv + rng.uniform(0, 1e-7, len(nv))
+            rng.uniform(0, 1e-7, len(tt_))
         if rule == s["rule"]:
             for b in t2.BUDGETS:
-                k = int(round(b * len(nv)))
-                thr[t2.bkey(b)] = {"novelty_threshold": float(np.sort(nv)[::-1][k]),
+                if n51.core.LEGACY:
+                    t_ = float(np.sort(nv)[::-1][int(round(b * len(nv)))])
+                else:
+                    t_ = n51.core.topk_threshold(nv, n51.core.max_rejections(b, len(nv)))["theta"]
+                thr[t2.bkey(b)] = {"novelty_threshold": t_,
                                    "score": "-(top probability)" if rule == "global" else "-(top-two margin)"}
     return t2.evaluate(dec, yv, yt, ni, fams, classes), thr
 
@@ -416,6 +439,19 @@ def main():
                     k = (mk(c), seed)
                     if k not in models:
                         models[k], sizes[k], fit_s[k] = tree_fit(u, c, seed, D["_trees"])
+        feas_cache = {}
+        def feasibility(c):
+            """{seed: [infeasible budgets]} on outer validation (no test row)."""
+            if "arch" not in c or n51.core.LEGACY:
+                return {}
+            key = (mk(c), c["arch"], c["mech"], c["rule"])
+            if key not in feas_cache:
+                stt = c["resampling"]
+                if stt not in D:
+                    D[stt] = tm_data(u, stt)
+                feas_cache[key] = {sd: bad for sd in SEEDS
+                                   for bad in [tm_decisions(c, *models[(mk(c), sd)], D[stt], check_only=True)] if bad}
+            return feas_cache[key]
         while True:
             pending = [(k, st) for k, st in state.items() if "status" not in st]
             if not pending:
@@ -425,7 +461,14 @@ def main():
                 c = st["ranked"][st["i"]]
                 cap = s54.BUDGETS[bname]
                 pb = [pipe(c, sizes[(mk(c), sd)]) for sd in SEEDS]
-                if cap is None or max(pb) <= cap:
+                infeas = feasibility(c) if (cap is None or max(pb) <= cap) else None
+                if infeas:          # revision 2: calibration infeasible on OUTER VALIDATION -> fallback
+                    st["attempts"].append({"rank": st["i"], "cand": c["cand"], "reason": "calibration_infeasible",
+                                           "infeasible": infeas})
+                    st["i"] += 1
+                    if st["i"] >= len(st["ranked"]):
+                        st["status"] = "infeasible_refit"
+                elif cap is None or max(pb) <= cap:
                     st.update(status="ok", chosen=c, rank=st["i"], pipeline_bytes=pb,
                               model_bytes=[sizes[(mk(c), sd)] for sd in SEEDS])
                 else:

@@ -1,0 +1,30 @@
+DoS normal_bank {'fresh_same_seed_identical': True, 'fresh_other_seed_differs': True, 'other_seed_label_agreement': 0.995, 'same_process_first_model_identical_to_fresh': True, 'same_process_second_model_identical_to_fresh': False, 'reused_worker_identical_to_fresh': False, 'reused_worker_label_agreement': 0.9953333333333333}
+DoS multiclass {'fresh_same_seed_identical': True, 'fresh_other_seed_differs': True, 'other_seed_label_agreement': 0.6843333333333333, 'same_process_first_model_identical_to_fresh': True, 'same_process_second_model_identical_to_fresh': False, 'reused_worker_identical_to_fresh': False, 'reused_worker_label_agreement': 0.7656666666666667}
+DoS two_stage clipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.81721337766794e-11, 'decision_mismatch': 0}
+DoS two_stage clipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.8193450058752205e-11, 'decision_mismatch': 0}
+DoS two_stage clipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.8193450058752205e-11, 'decision_mismatch': 0}
+DoS two_stage unclipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.81721337766794e-11, 'decision_mismatch': 0}
+DoS two_stage unclipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.820766091346741e-11, 'decision_mismatch': 0}
+DoS two_stage unclipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.8193450058752205e-11, 'decision_mismatch': 0}
+DoS two_stage zcal global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.817957227094439e-11, 'decision_mismatch': 0}
+DoS two_stage zcal classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.820244286525167e-11, 'decision_mismatch': 0}
+DoS two_stage zcal margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.817257786588925e-11, 'decision_mismatch': 0}
+DoS single_banks clipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_banks clipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_banks clipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_banks unclipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_banks unclipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_banks unclipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_banks zcal global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_banks zcal classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_banks zcal margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_mc clipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_mc clipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_mc clipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_mc unclipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_mc unclipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_mc unclipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_mc zcal global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_mc zcal classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+DoS single_mc zcal margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+wrote /Users/vikram/tm_scratch/audit/task8_9.json

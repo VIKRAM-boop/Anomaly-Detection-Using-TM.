@@ -1,0 +1,48 @@
+Bot: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 260s
+BruteForce: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 273s
+DDoS: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 301s
+WebAttack: 20 system/budget picks, 0 needed a fallback, 0 infeasible, 245s
+
+system    budget          unk.rec   prec  atkF1  NormFA  AUROC pipe KB max  notes
+OpenSATM  128KB              9.1%  11.2%  0.616   1.31%  0.297          57   fallbacks: ['DoS']
+OpenSATM  256KB              0.8%   4.1%  0.620   1.59%  0.295         156  
+OpenSATM  512KB              0.8%   4.1%  0.620   1.59%  0.295         156  
+OpenSATM  1MB                0.8%   4.1%  0.620   1.59%  0.295         156  
+OpenSATM  unrestricted       0.8%   4.1%  0.620   1.59%  0.295         156  
+RF        128KB             87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        256KB             87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        512KB             87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        1MB               87.6%  29.2%  0.728   2.21%  0.951          45  
+RF        unrestricted      87.6%  29.2%  0.728   2.21%  0.951          45  
+TM        128KB             70.0%  22.7%  0.791   3.00%  0.893          94  
+TM        256KB             70.0%  22.7%  0.791   3.00%  0.893          94  
+TM        512KB             70.0%  22.7%  0.791   3.00%  0.893          94   fallbacks: ['PortScan']
+TM        1MB               70.0%  22.8%  0.791   2.98%  0.893         564  
+TM        unrestricted      70.0%  22.8%  0.791   2.98%  0.893         564  
+XGBoost   128KB             57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   256KB             57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   512KB             57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   1MB               57.0%  25.4%  0.810   3.87%  0.894          21  
+XGBoost   unrestricted      57.0%  25.4%  0.810   3.87%  0.894          21  
+cic: unchanged picks identical: True; retrospective selection within budget: True
+  OpenSATM|128KB|Bot               recall 0.041 -> 0.000; kF1 0.688 -> 0.699; val rej max 0.152 -> 0.050
+  OpenSATM|256KB|Bot               recall 0.041 -> 0.000; kF1 0.688 -> 0.699; val rej max 0.152 -> 0.050
+  OpenSATM|256KB|DDoS              recall 0.010 -> 0.000; kF1 0.656 -> 0.596; val rej max 0.173 -> 0.050
+  OpenSATM|512KB|Bot               recall 0.041 -> 0.000; kF1 0.688 -> 0.699; val rej max 0.152 -> 0.050
+  OpenSATM|512KB|DDoS              recall 0.010 -> 0.000; kF1 0.656 -> 0.596; val rej max 0.173 -> 0.050
+  OpenSATM|512KB|WebAttack         recall 0.121 -> 0.005; kF1 0.559 -> 0.754; val rej max 0.241 -> 0.050
+  OpenSATM|1MB|Bot                 recall 0.041 -> 0.000; kF1 0.688 -> 0.699; val rej max 0.152 -> 0.050
+  OpenSATM|1MB|DDoS                recall 0.010 -> 0.000; kF1 0.656 -> 0.596; val rej max 0.173 -> 0.050
+  OpenSATM|1MB|WebAttack           recall 0.121 -> 0.005; kF1 0.559 -> 0.754; val rej max 0.241 -> 0.050
+  OpenSATM|unrestricted|Bot        recall 0.041 -> 0.000; kF1 0.688 -> 0.699; val rej max 0.152 -> 0.050
+  OpenSATM|unrestricted|DDoS       recall 0.010 -> 0.000; kF1 0.656 -> 0.596; val rej max 0.173 -> 0.050
+  OpenSATM|unrestricted|WebAttack  recall 0.205 -> 0.005; kF1 0.533 -> 0.754; val rej max 0.314 -> 0.050
+  TM|128KB|BruteForce              recall 0.289 -> 0.873; kF1 0.687 -> 0.771; val rej max 0.050 -> 0.050
+  TM|256KB|BruteForce              recall 0.289 -> 0.873; kF1 0.687 -> 0.771; val rej max 0.050 -> 0.050
+  TM|512KB|BruteForce              recall 0.289 -> 0.873; kF1 0.687 -> 0.771; val rej max 0.050 -> 0.050
+  TM|1MB|BruteForce                recall 0.289 -> 0.873; kF1 0.687 -> 0.771; val rej max 0.050 -> 0.050
+  TM|unrestricted|BruteForce       recall 0.289 -> 0.873; kF1 0.687 -> 0.771; val rej max 0.050 -> 0.050
+  OpenSATM|unrestricted    family-avg recall 0.049 -> 0.008; kF1 0.591 -> 0.620
+  OpenSATM|128KB           family-avg recall 0.098 -> 0.091; kF1 0.615 -> 0.616
+  TM|unrestricted          family-avg recall 0.603 -> 0.700; kF1 0.777 -> 0.791
+wrote /Users/vikram/tm_scratch/audit/r2/phase6_budgetfix_rows_compare.json

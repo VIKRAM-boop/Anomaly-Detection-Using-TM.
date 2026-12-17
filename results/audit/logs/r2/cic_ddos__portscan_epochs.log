@@ -1,0 +1,20 @@
+23:39:17 epochs: 11 models x [1, 2, 5, 10, 20]
+23:53:12   mc none {"T": 15, "clauses": 300, "s": 5.0} epoch 1 scored
+23:53:20   mc none {"T": 15, "clauses": 300, "s": 5.0} epoch 2 scored
+23:53:29   mc none {"T": 15, "clauses": 300, "s": 5.0} epoch 5 scored
+23:53:37   mc none {"T": 15, "clauses": 300, "s": 5.0} epoch 10 scored
+23:53:45   mc none {"T": 15, "clauses": 300, "s": 5.0} epoch 20 scored
+23:53:45   mc: J_sel by epoch [(1, 0.988), (2, 0.982), (5, 0.98), (10, 0.986), (20, 0.983)] -> 1
+23:54:20   banks smote {"T": 50, "clauses": 1000, "s": 5.0} epoch 1 scored
+23:54:55   banks smote {"T": 50, "clauses": 1000, "s": 5.0} epoch 2 scored
+23:55:29   banks smote {"T": 50, "clauses": 1000, "s": 5.0} epoch 5 scored
+23:56:03   banks smote {"T": 50, "clauses": 1000, "s": 5.0} epoch 10 scored
+23:56:37   banks smote {"T": 50, "clauses": 1000, "s": 5.0} epoch 20 scored
+23:56:37   banks: J_sel by epoch [(1, 0.989), (2, 0.99), (5, 0.99), (10, 0.986), (20, 0.981)] -> 1
+23:57:27   banks smote {"T": 750, "clauses": 3000, "s": 5.0} epoch 1 scored
+23:58:15   banks smote {"T": 750, "clauses": 3000, "s": 5.0} epoch 2 scored
+23:59:04   banks smote {"T": 750, "clauses": 3000, "s": 5.0} epoch 5 scored
+23:59:56   banks smote {"T": 750, "clauses": 3000, "s": 5.0} epoch 10 scored
+00:00:48   banks smote {"T": 750, "clauses": 3000, "s": 5.0} epoch 20 scored
+00:00:48   opensatm: J_sel by epoch [(1, 0.622), (2, 0.0), (5, 0.0), (10, 0.284), (20, 0.292)] -> 1
+00:00:48 wrote /Users/vikram/tm_scratch/audit/r2/cic/ddos__portscan/epochs.json in 1292s

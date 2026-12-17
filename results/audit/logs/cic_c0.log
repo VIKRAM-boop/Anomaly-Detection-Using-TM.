@@ -1,0 +1,9 @@
+11:40:21 c0: 88 models
+11:43:24 trained
+11:52:35 scored
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+11:52:35   mc: J_sel=0.984 none {'clauses': 300, 'T': 15, 's': 5.0} ['unclipped', 'single_mc', 'classcond']
+11:52:35   banks: J_sel=0.986 smote {'clauses': 1000, 'T': 50, 's': 5.0} ['unclipped', 'single_banks', 'classcond']
+11:52:35   opensatm: J_sel=0.474 smote {'clauses': 3000, 'T': 750, 's': 5.0} ['unclipped', 'two_stage', 'classcond']
+11:52:35 wrote /Users/vikram/tm_scratch/audit/cic/c0.json in 734s

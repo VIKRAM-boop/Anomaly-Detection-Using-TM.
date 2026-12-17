@@ -1,0 +1,36 @@
+19:17:08 grid: 136 models
+19:24:15 trained
+19:25:22   banks smote {'clauses': 100, 'T': 5, 's': 5.0}: scored
+19:26:30   banks smote {'clauses': 100, 'T': 25, 's': 5.0}: scored
+19:27:41   banks smote {'clauses': 300, 'T': 15, 's': 5.0}: scored
+19:28:52   banks smote {'clauses': 300, 'T': 75, 's': 5.0}: scored
+19:30:12   banks smote {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+19:31:33   banks smote {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+19:33:27   banks smote {'clauses': 3000, 'T': 150, 's': 5.0}: scored
+19:35:20   banks smote {'clauses': 3000, 'T': 750, 's': 5.0}: scored
+19:35:46   mc smote {'clauses': 300, 'T': 15, 's': 5.0}: scored
+19:36:13   mc smote {'clauses': 300, 'T': 75, 's': 5.0}: scored
+19:36:45   mc smote {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+19:37:16   mc smote {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+19:38:23   banks none {'clauses': 100, 'T': 5, 's': 5.0}: scored
+19:39:30   banks none {'clauses': 100, 'T': 25, 's': 5.0}: scored
+19:40:40   banks none {'clauses': 300, 'T': 15, 's': 5.0}: scored
+19:41:51   banks none {'clauses': 300, 'T': 75, 's': 5.0}: scored
+19:43:10   banks none {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+19:44:30   banks none {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+19:46:24   banks none {'clauses': 3000, 'T': 150, 's': 5.0}: scored
+19:48:18   banks none {'clauses': 3000, 'T': 750, 's': 5.0}: scored
+19:48:45   mc none {'clauses': 300, 'T': 15, 's': 5.0}: scored
+19:49:11   mc none {'clauses': 300, 'T': 75, 's': 5.0}: scored
+19:49:42   mc none {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+19:50:15   mc none {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+20:18:55   trees boolean: done
+20:22:11   trees continuous: done
+20:22:11   selected mc: J_sel 0.462 none {'clauses': 1000, 'T': 50, 's': 5.0} ['clipped', 'single_mc', 'classcond']
+20:22:11   selected banks: J_sel 0.510 smote {'clauses': 300, 'T': 15, 's': 5.0} ['clipped', 'two_stage', 'classcond']
+20:22:11   selected opensatm: J_sel 0.510 smote {'clauses': 300, 'T': 15, 's': 5.0} ['clipped', 'two_stage', 'classcond']
+20:22:11   selected rf_boolean: J_sel 0.436  {'n_estimators': 10, 'max_leaf_nodes': 4096, 'max_features': 0.3, 'class_weight': 'balanced'} ['proba', 'tree', 'global']
+20:22:11   selected rf_continuous: J_sel 0.501  {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} ['proba', 'tree', 'global']
+20:22:11   selected xgb_boolean: J_sel 0.344  {'n_estimators': 10, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ['proba', 'tree', 'margin']
+20:22:11   selected xgb_continuous: J_sel 0.526  {'n_estimators': 30, 'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ['proba', 'tree', 'global']
+20:22:11 wrote /Users/vikram/tm_scratch/audit/r2/unsw/reconnaissance__shellcode/grid.json in 3904s

@@ -1,0 +1,23 @@
+10:47:41 final: 36 TM models
+10:48:48 trained
+10:48:58   ('m_mc', 7) scored
+10:49:25   ('m_banks', 7) scored
+10:49:33   ('p_mc', 7) scored
+10:50:01   ('p_banks', 7) scored
+10:50:09   ('m_mc', 42) scored
+10:50:36   ('m_banks', 42) scored
+10:50:44   ('p_mc', 42) scored
+10:51:11   ('p_banks', 42) scored
+10:51:19   ('m_mc', 99) scored
+10:51:47   ('m_banks', 99) scored
+10:51:55   ('p_mc', 99) scored
+10:52:22   ('p_banks', 99) scored
+10:53:20   trees m rf boolean: {'n_estimators': 10, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} ('proba', 'tree', 'margin') J_sel 1.000
+10:54:01   trees m xgb boolean: {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ('proba', 'tree', 'margin') J_sel 1.000
+10:54:40   trees m rf continuous: {'n_estimators': 100, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} ('proba', 'tree', 'global') J_sel 1.000
+10:55:00   trees m xgb continuous: {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ('proba', 'tree', 'margin') J_sel 0.999
+10:55:05   trees p rf boolean: {'n_estimators': 10, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} ('proba', 'tree', 'margin') J_sel 1.000
+10:55:44   trees p xgb boolean: {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ('proba', 'tree', 'margin') J_sel 1.000
+10:56:13   trees p rf continuous: {'n_estimators': 100, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} ('proba', 'tree', 'margin') J_sel 0.998
+10:56:29   trees p xgb continuous: {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ('proba', 'tree', 'margin') J_sel 0.998
+10:56:29 wrote /Users/vikram/tm_scratch/audit/r2/cic/dos__portscan/final.json in 528s

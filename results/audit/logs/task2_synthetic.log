@@ -1,0 +1,23 @@
+done in 320s
+and        test acc ep1 1.000 ep5 1.000 ep20 1.000 ±0.000  native≠custom 0  terms {'x1 AND x2': {'exact': 0, 'contains_term': 10}, '_sound_positive_clauses': '10/10', '_union_of_sound_equals_rule': False}
+or         test acc ep1 1.000 ep5 1.000 ep20 1.000 ±0.000  native≠custom 0  terms {'x1': {'exact': 0, 'contains_term': 5}, 'x2': {'exact': 0, 'contains_term': 5}, '_sound_positive_clauses': '10/10', '_union_of_sound_equals_rule': True}
+xor        test acc ep1 0.998 ep5 1.000 ep20 1.000 ±0.000  native≠custom 0  terms {'x1 AND NOT x2': {'exact': 5, 'contains_term': 5}, 'NOT x1 AND x2': {'exact': 1, 'contains_term': 5}, '_sound_positive_clauses': '10/10', '_union_of_sound_equals_rule': True}
+xnor       test acc ep1 0.997 ep5 1.000 ep20 1.000 ±0.001  native≠custom 0  terms {'x1 AND x2': {'exact': 0, 'contains_term': 5}, 'NOT x1 AND NOT x2': {'exact': 5, 'contains_term': 5}, '_sound_positive_clauses': '10/10', '_union_of_sound_equals_rule': True}
+dnf        test acc ep1 1.000 ep5 0.999 ep20 1.000 ±0.000  native≠custom 0  terms {'x1 AND NOT x2': {'exact': 7, 'contains_term': 7}, 'x3 AND x4': {'exact': 0, 'contains_term': 2}, '_sound_positive_clauses': '9/10', '_union_of_sound_equals_rule': False}
+negated    test acc ep1 1.000 ep5 1.000 ep20 1.000 ±0.000  native≠custom 0  terms {'NOT x1 AND NOT x3': {'exact': 0, 'contains_term': 10}, '_sound_positive_clauses': '10/10', '_union_of_sound_equals_rule': True}
+multiclass test acc ep1 1.000 ep5 1.000 ep20 1.000 ±0.000  native≠custom 0  terms None
+irrelevant test acc ep1 1.000 ep5 1.000 ep20 1.000 ±0.000  native≠custom 0  terms {'x1 AND NOT x2': {'exact': 0, 'contains_term': 5}, 'x3 AND x4': {'exact': 0, 'contains_term': 5}, '_sound_positive_clauses': '10/10', '_union_of_sound_equals_rule': False}
+noise10    test acc ep1 1.000 ep5 1.000 ep20 1.000 ±0.000  native≠custom 0  terms {'x1 AND NOT x2': {'exact': 3, 'contains_term': 4}, 'x3 AND x4': {'exact': 4, 'contains_term': 6}, '_sound_positive_clauses': '10/10', '_union_of_sound_equals_rule': True}
+phase6-shape 1 epoch dnf 1.0
+phase6-shape 1 epoch xor 1.0
+phase6-shape 1 epoch multiclass 1.0
+open new_signature seed 7 closed acc 1.0 mismatch 0 [('c', 'gl', 0.05, 0.05, 1.0), ('c', 'ma', 0.05, 0.05, 1.0), ('c', 'cl', 0.05, 0.05, 1.0), ('u', 'gl', 0.05, 0.05, 1.0), ('u', 'ma', 0.05, 0.05, 1.0), ('u', 'cl', 0.05, 0.05, 1.0)]
+open new_signature seed 42 closed acc 1.0 mismatch 0 [('c', 'gl', 0.05, 0.05, 1.0), ('c', 'ma', 0.05, 0.05, 1.0), ('c', 'cl', 0.05, 0.05, 1.0), ('u', 'gl', 0.05, 0.05, 1.0), ('u', 'ma', 0.05, 0.05, 1.0), ('u', 'cl', 0.05, 0.05, 1.0)]
+open new_signature seed 99 closed acc 1.0 mismatch 0 [('c', 'gl', 0.05, 0.05, 1.0), ('c', 'ma', 0.05, 0.05, 1.0), ('c', 'cl', 0.05, 0.05, 1.0), ('u', 'gl', 0.05, 0.05, 1.0), ('u', 'ma', 0.05, 0.05, 1.0), ('u', 'cl', 0.05, 0.05, 1.0)]
+open new_signature seed 1234 closed acc 1.0 mismatch 0 [('c', 'gl', 0.05, 0.05, 1.0), ('c', 'ma', 0.05, 0.05, 1.0), ('c', 'cl', 0.05, 0.05, 1.0), ('u', 'gl', 0.05, 0.05, 1.0), ('u', 'ma', 0.05, 0.05, 1.0), ('u', 'cl', 0.05, 0.05, 1.0)]
+open new_signature seed 2024 closed acc 1.0 mismatch 0 [('c', 'gl', 0.05, 0.05, 1.0), ('c', 'ma', 0.05, 0.05, 1.0), ('c', 'cl', 0.05, 0.05, 1.0), ('u', 'gl', 0.05, 0.05, 1.0), ('u', 'ma', 0.05, 0.05, 1.0), ('u', 'cl', 0.05, 0.05, 1.0)]
+open overlap seed 7 closed acc 1.0 mismatch 0 [('c', 'gl', 0.05, 0.05, 0.653), ('c', 'ma', 0.05, 0.05, 1.0), ('c', 'cl', 0.05, 0.05, 0.707), ('u', 'gl', 0.05, 0.05, 0.653), ('u', 'ma', 0.05, 0.05, 1.0), ('u', 'cl', 0.05, 0.05, 0.707)]
+open overlap seed 42 closed acc 1.0 mismatch 0 [('c', 'gl', 0.05, 0.05, 0.168), ('c', 'ma', 0.05, 0.05, 1.0), ('c', 'cl', 0.05, 0.05, 0.154), ('u', 'gl', 0.05, 0.05, 0.168), ('u', 'ma', 0.05, 0.05, 1.0), ('u', 'cl', 0.05, 0.05, 0.154)]
+open overlap seed 99 closed acc 1.0 mismatch 0 [('c', 'gl', 0.05, 0.05, 0.46), ('c', 'ma', 0.05, 0.05, 1.0), ('c', 'cl', 0.05, 0.05, 0.546), ('u', 'gl', 0.05, 0.05, 0.46), ('u', 'ma', 0.05, 0.05, 1.0), ('u', 'cl', 0.05, 0.05, 0.546)]
+open overlap seed 1234 closed acc 1.0 mismatch 0 [('c', 'gl', 0.05, 0.05, 0.039), ('c', 'ma', 0.05, 0.05, 0.991), ('c', 'cl', 0.05, 0.05, 0.085), ('u', 'gl', 0.05, 0.05, 0.039), ('u', 'ma', 0.05, 0.05, 0.991), ('u', 'cl', 0.05, 0.05, 0.085)]
+open overlap seed 2024 closed acc 1.0 mismatch 0 [('c', 'gl', 0.05, 0.05, 0.17), ('c', 'ma', 0.05, 0.05, 1.0), ('c', 'cl', 0.05, 0.05, 0.213), ('u', 'gl', 0.05, 0.05, 0.17), ('u', 'ma', 0.05, 0.05, 1.0), ('u', 'cl', 0.05, 0.05, 0.213)]

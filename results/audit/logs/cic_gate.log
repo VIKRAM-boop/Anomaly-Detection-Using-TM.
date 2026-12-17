@@ -1,0 +1,7 @@
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+07:16:58   c0_models: best any ('unclipped', 'single_banks', 'classcond') J_sel 0.986; best two-stage ('clipped', 'two_stage', 'margin') J_sel 0.335
+/Users/vikram/tm_scratch/run_p3/scripts/diag_common.py:561: RuntimeWarning: Mean of empty slice
+  out[str(b)] = {k: float(np.nanmean([r[k] for r in sel])) for k in
+07:17:36   c4_models: best any ('unclipped', 'single_banks', 'classcond') J_sel 0.990; best two-stage ('unclipped', 'two_stage', 'classcond') J_sel 0.273
+07:17:36 wrote /Users/vikram/tm_scratch/audit/cic/gate.json in 122s

@@ -1,0 +1,32 @@
+PortScan normal_bank {'fresh_same_seed_identical': True, 'fresh_other_seed_differs': True, 'other_seed_label_agreement': 0.979, 'same_process_first_model_identical_to_fresh': True, 'same_process_second_model_identical_to_fresh': False, 'reused_worker_identical_to_fresh': False, 'reused_worker_label_agreement': 0.989}
+PortScan multiclass {'fresh_same_seed_identical': True, 'fresh_other_seed_differs': True, 'other_seed_label_agreement': 0.9746666666666667, 'same_process_first_model_identical_to_fresh': True, 'same_process_second_model_identical_to_fresh': False, 'reused_worker_identical_to_fresh': False, 'reused_worker_label_agreement': 0.9953333333333333}
+  medium: 6.1s
+  medium: 7.7s
+PortScan two_stage clipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.802291980216978e-11, 'decision_mismatch': 0}
+PortScan two_stage clipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.8197002772431006e-11, 'decision_mismatch': 0}
+PortScan two_stage clipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.8183236006925654e-11, 'decision_mismatch': 0}
+PortScan two_stage unclipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.802291980216978e-11, 'decision_mismatch': 0}
+PortScan two_stage unclipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.8197002772431006e-11, 'decision_mismatch': 0}
+PortScan two_stage unclipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.8183236006925654e-11, 'decision_mismatch': 0}
+PortScan two_stage zcal global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.81392711751505e-11, 'decision_mismatch': 0}
+PortScan two_stage zcal classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.8050897422390335e-11, 'decision_mismatch': 0}
+PortScan two_stage zcal margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 5.817080150904985e-11, 'decision_mismatch': 0}
+PortScan single_banks clipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_banks clipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_banks clipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_banks unclipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_banks unclipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_banks unclipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_banks zcal global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_banks zcal classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_banks zcal margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_mc clipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_mc clipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_mc clipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_mc unclipped global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_mc unclipped classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_mc unclipped margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_mc zcal global {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_mc zcal classcond {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+PortScan single_mc zcal margin {'encoding_mismatch': 0, 'vote_mismatch': 0, 'score_max_abs_diff': 0.0, 'novelty_max_abs_diff': 0.0, 'decision_mismatch': 0}
+wrote /Users/vikram/tm_scratch/audit/task8_9.json

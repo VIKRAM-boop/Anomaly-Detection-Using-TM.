@@ -1,0 +1,36 @@
+23:17:10 grid: 88 models
+23:20:38 trained
+23:21:17   banks smote {'clauses': 100, 'T': 5, 's': 5.0}: scored
+23:21:56   banks smote {'clauses': 100, 'T': 25, 's': 5.0}: scored
+23:22:36   banks smote {'clauses': 300, 'T': 15, 's': 5.0}: scored
+23:23:11   banks smote {'clauses': 300, 'T': 75, 's': 5.0}: scored
+23:23:57   banks smote {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+23:24:39   banks smote {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+23:25:44   banks smote {'clauses': 3000, 'T': 150, 's': 5.0}: scored
+23:26:45   banks smote {'clauses': 3000, 'T': 750, 's': 5.0}: scored
+23:27:00   mc smote {'clauses': 300, 'T': 15, 's': 5.0}: scored
+23:27:12   mc smote {'clauses': 300, 'T': 75, 's': 5.0}: scored
+23:27:31   mc smote {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+23:27:46   mc smote {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+23:28:24   banks none {'clauses': 100, 'T': 5, 's': 5.0}: scored
+23:29:02   banks none {'clauses': 100, 'T': 25, 's': 5.0}: scored
+23:29:42   banks none {'clauses': 300, 'T': 15, 's': 5.0}: scored
+23:30:20   banks none {'clauses': 300, 'T': 75, 's': 5.0}: scored
+23:31:06   banks none {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+23:31:52   banks none {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+23:32:57   banks none {'clauses': 3000, 'T': 150, 's': 5.0}: scored
+23:34:02   banks none {'clauses': 3000, 'T': 750, 's': 5.0}: scored
+23:34:17   mc none {'clauses': 300, 'T': 15, 's': 5.0}: scored
+23:34:30   mc none {'clauses': 300, 'T': 75, 's': 5.0}: scored
+23:34:48   mc none {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+23:35:07   mc none {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+23:37:34   trees boolean: done
+23:39:15   trees continuous: done
+23:39:15   selected mc: J_sel 0.988 none {'clauses': 300, 'T': 15, 's': 5.0} ['unclipped', 'single_mc', 'classcond']
+23:39:15   selected banks: J_sel 0.989 smote {'clauses': 1000, 'T': 50, 's': 5.0} ['unclipped', 'single_banks', 'classcond']
+23:39:15   selected opensatm: J_sel 0.622 smote {'clauses': 3000, 'T': 750, 's': 5.0} ['platt', 'two_stage', 'margin']
+23:39:15   selected rf_boolean: J_sel 0.994  {'n_estimators': 100, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} ['proba', 'tree', 'margin']
+23:39:15   selected rf_continuous: J_sel 1.000  {'n_estimators': 30, 'max_leaf_nodes': None, 'max_features': 0.3, 'class_weight': 'balanced'} ['proba', 'tree', 'margin']
+23:39:15   selected xgb_boolean: J_sel 0.560  {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ['proba', 'tree', 'global']
+23:39:15   selected xgb_continuous: J_sel 0.997  {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ['proba', 'tree', 'margin']
+23:39:15 wrote /Users/vikram/tm_scratch/audit/r2/cic/ddos__portscan/grid.json in 1329s

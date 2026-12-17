@@ -23,7 +23,9 @@ no test data are read):
 Writes ~/tm_scratch/audit/task7_budget_reselect.json and, for the
 retrospective outer refit (78), ~/tm_scratch/phase6_budgetfix/<ds>/
 selection.json (a separate folder; Phase 6's selection.json is not touched).
-Usage: 77_budget_reselect.py <unsw|cic>
+Usage: 77_budget_reselect.py <unsw|cic> [rows|tol]
+  rows (revision 2, default): exact row counts, see CRITERION
+  tol  (revision 1): known_rej > budget + 0.005
 """
 import collections
 import importlib.util
@@ -39,10 +41,31 @@ n54 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(n54)
 n51 = n54.n51
 AUD = Path.home() / "tm_scratch" / "audit"
-TOL = 0.005
+TOL = 0.005          # revision 1 criterion (fraction of validation rows); kept for comparison only
+# Revision 2 criterion (default): exact row counts. A legacy row is over budget
+# when it rejects more than floor(beta * n_val) + 1 validation rows. The one
+# row is not a tolerance on the corrected pipeline (which has none): every
+# legacy rule rejected round(beta * n) rows (up to one more than floor), and the
+# legacy class-conditional bisection stopped at the first count >= beta * n,
+# so one extra row is what a FEASIBLE legacy calibration produces. Rows with
+# exactly one extra row are reported separately ("boundary"), since an
+# infeasible class-conditional calibration exceeding by exactly one row cannot
+# be told apart from them in stored results.
+CRITERION = sys.argv[2] if len(sys.argv) > 2 else "rows"
 
 
-def build(ds, require_feasible):
+def excess_rows(r, n_val):
+    return int(round(r.get("known_rej", 0.0) * n_val)) - int(np.floor(r["budget"] * n_val + 1e-9))
+
+
+def over_budget(r, n_val, criterion=None):
+    criterion = criterion or CRITERION
+    if criterion == "tol":
+        return r.get("known_rej", 0.0) > r["budget"] + TOL
+    return excess_rows(r, n_val) > 1
+
+
+def build(ds, require_feasible, criterion=None):
     root = n51.OUT / ds
     fams = n54.FAMS[ds]
     pairs = [json.load(open(p)) for p in sorted(root.glob("pair_*/results.json"))]
@@ -52,6 +75,12 @@ def build(ds, require_feasible):
         eb, ec = P["sizes"]["enc_bool"], P["sizes"]["enc_cont"]
         for kind, rows in (("tm", P["tm"]), ("trees", P["trees"])):
             for r in rows:
+                # over budget at ANY budget excludes the candidate (revision 2;
+                # the "tol" criterion of revision 1 looked at the 5% rows only)
+                if (criterion or CRITERION) != "tol" and r["n_pu"] >= n54.MIN_PU and over_budget(r, P["n_val"], criterion):
+                    for s_ in (["TM"] + (["OpenSATM"] if r.get("arch") == "two_stage" else [])
+                               if kind == "tm" else [r["model"].upper() if r["model"] == "rf" else "XGBoost"]):
+                        bad.add((s_, r["outer"], n54.cid(r, kind)))
                 if abs(r["budget"] - n54.SEL_BUDGET) > 1e-9 or r["n_pu"] < n54.MIN_PU:
                     continue
                 if kind == "tm":
@@ -62,7 +91,7 @@ def build(ds, require_feasible):
                     systems = [r["model"].upper() if r["model"] == "rf" else "XGBoost"]
                     enc = eb if r["repr"] == "boolean" else ec
                     size = enc + r["size"]["compact"] + n54.rejection_bytes("tree", None, None, r["rule"], n_cls)
-                over = r.get("known_rej", 0.0) > r["budget"] + TOL
+                over = (criterion or CRITERION) == "tol" and over_budget(r, P["n_val"], criterion)
                 for s in systems:
                     c = n54.cid(r, kind)
                     e = table.setdefault((s, r["outer"]), {}).setdefault(c, {"J": {}, "size": [], "row": r,
@@ -110,6 +139,7 @@ def main():
     # 1. violation counts over every budget
     viol = collections.Counter()
     tot = collections.Counter()
+    boundary = collections.Counter()
     worst = collections.defaultdict(float)
     for p in sorted(root.glob("pair_*/results.json")):
         P = json.load(open(p))
@@ -118,7 +148,9 @@ def main():
                 k = f"{r['arch']}|{r['rule']}" if kind == "tm" else f"tree|{r['rule']}"
                 kb = f"{k}|{r['budget']:.2f}"
                 tot[kb] += 1
-                if r.get("known_rej", 0.0) > r["budget"] + TOL:
+                if excess_rows(r, P["n_val"]) == 1:
+                    boundary[kb] += 1
+                if over_budget(r, P["n_val"]):
                     viol[kb] += 1
                     worst[kb] = max(worst[kb], r["known_rej"])
     # 2. reproduction of 54
@@ -145,15 +177,16 @@ def main():
                                 "new_pick": c.get("cand"), "new_inner_J": c.get("J"),
                                 "new_max_inner_known_rej": c.get("max_known_rej_inner")})
     picks_bad = sorted({(s, b, u) for s in sel0 for b in sel0[s] for u in sel0[s][b]
-                        if not sel0[s][b][u].get("infeasible") and sel0[s][b][u]["max_known_rej_inner"]
-                        > n54.SEL_BUDGET + TOL})
-    out = {"tol": TOL, "selection_budget": n54.SEL_BUDGET,
-           "violations": {k: {"over": viol[k], "of": tot[k], "max_known_rej": worst.get(k, 0.0)} for k in sorted(tot)},
+                        if not sel0[s][b][u].get("infeasible")
+                        and (s, u, tuple(sel0[s][b][u]["cand"])) in bad})
+    out = {"criterion": CRITERION, "tol": TOL if CRITERION == "tol" else None, "selection_budget": n54.SEL_BUDGET,
+           "violations": {k: {"over": viol[k], "of": tot[k], "boundary_one_row": boundary[k],
+                              "max_known_rej": worst.get(k, 0.0)} for k in sorted(tot)},
            "selection_reproduced": True,
            "phase6_picks_over_budget_inner": [list(x) for x in picks_bad],
            "changes": changes,
            "n_bad_candidates": len(bad)}
-    p = AUD / "task7_budget_reselect.json"
+    p = AUD / ("task7_budget_reselect.json" if CRITERION == "tol" else "task7_budget_reselect_rows.json")
     allr = json.load(open(p)) if p.exists() else {}
     allr[ds] = out
     json.dump(allr, open(p, "w"), indent=1, default=float)
@@ -168,9 +201,9 @@ def main():
         print(f"  CHANGE {c['system']:8s} {c['size_budget']:12s} {c['fold']:12s} {c['phase6_pick']} "
               f"(J {c['phase6_inner_J']:.3f}, max rej {c['phase6_max_inner_known_rej']:.3f}) -> {c['new_pick']} "
               f"(J {c['new_inner_J']:.3f})")
-    fix = Path.home() / "tm_scratch" / "phase6_budgetfix" / ds
+    fix = Path.home() / "tm_scratch" / ("phase6_budgetfix" if CRITERION == "tol" else "phase6_budgetfix_rows") / ds
     fix.mkdir(parents=True, exist_ok=True)
-    json.dump({"dataset": ds, "budgets_bytes": n54.BUDGETS, "selection": sel1, "budget_tol": TOL,
+    json.dump({"dataset": ds, "budgets_bytes": n54.BUDGETS, "selection": sel1, "criterion": CRITERION,
                "note": "54_nested_select's selection with budget-violating candidates excluded (77)"},
               open(fix / "selection.json", "w"), indent=1, default=float)
     print("wrote", p, "and", fix / "selection.json")

@@ -1,0 +1,36 @@
+10:57:22 grid: 136 models
+11:03:58 trained
+11:05:04   banks smote {'clauses': 100, 'T': 5, 's': 5.0}: scored
+11:06:11   banks smote {'clauses': 100, 'T': 25, 's': 5.0}: scored
+11:07:20   banks smote {'clauses': 300, 'T': 15, 's': 5.0}: scored
+11:08:29   banks smote {'clauses': 300, 'T': 75, 's': 5.0}: scored
+11:09:47   banks smote {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+11:11:05   banks smote {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+11:12:55   banks smote {'clauses': 3000, 'T': 150, 's': 5.0}: scored
+11:14:46   banks smote {'clauses': 3000, 'T': 750, 's': 5.0}: scored
+11:15:12   mc smote {'clauses': 300, 'T': 15, 's': 5.0}: scored
+11:15:38   mc smote {'clauses': 300, 'T': 75, 's': 5.0}: scored
+11:16:09   mc smote {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+11:16:40   mc smote {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+11:17:45   banks none {'clauses': 100, 'T': 5, 's': 5.0}: scored
+11:18:52   banks none {'clauses': 100, 'T': 25, 's': 5.0}: scored
+11:19:59   banks none {'clauses': 300, 'T': 15, 's': 5.0}: scored
+11:21:07   banks none {'clauses': 300, 'T': 75, 's': 5.0}: scored
+11:22:25   banks none {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+11:23:42   banks none {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+11:25:32   banks none {'clauses': 3000, 'T': 150, 's': 5.0}: scored
+11:27:24   banks none {'clauses': 3000, 'T': 750, 's': 5.0}: scored
+11:27:50   mc none {'clauses': 300, 'T': 15, 's': 5.0}: scored
+11:28:16   mc none {'clauses': 300, 'T': 75, 's': 5.0}: scored
+11:28:47   mc none {'clauses': 1000, 'T': 50, 's': 5.0}: scored
+11:29:17   mc none {'clauses': 1000, 'T': 250, 's': 5.0}: scored
+11:34:01   trees boolean: done
+11:36:27   trees continuous: done
+11:36:27   selected mc: J_sel 0.542 smote {'clauses': 1000, 'T': 50, 's': 5.0} ['unclipped', 'single_mc', 'global']
+11:36:27   selected banks: J_sel 0.546 smote {'clauses': 3000, 'T': 150, 's': 5.0} ['clipped', 'gate:reject_then_gate', 'reject_then_gate']
+11:36:27   selected opensatm: J_sel 0.499 smote {'clauses': 1000, 'T': 250, 's': 5.0} ['clipped', 'two_stage', 'classcond']
+11:36:27   selected rf_boolean: J_sel 0.532  {'n_estimators': 30, 'max_leaf_nodes': 64, 'max_features': 0.3, 'class_weight': 'balanced'} ['proba', 'tree', 'global']
+11:36:27   selected rf_continuous: J_sel 0.640  {'n_estimators': 100, 'max_leaf_nodes': 4096, 'max_features': 0.3, 'class_weight': 'balanced'} ['proba', 'tree', 'global']
+11:36:27   selected xgb_boolean: J_sel 0.532  {'n_estimators': 10, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ['proba', 'tree', 'global']
+11:36:27   selected xgb_continuous: J_sel 0.619  {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.8} ['proba', 'tree', 'global']
+11:36:27 wrote /Users/vikram/tm_scratch/audit/r2/unsw/dos__fuzzers/grid.json in 2347s

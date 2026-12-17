@@ -31,6 +31,7 @@ from sklearn.metrics import average_precision_score, precision_recall_fscore_sup
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import openset_core as core  # noqa: E402
 import tm_fast  # noqa: E402
 
 AUD = Path.home() / "tm_scratch" / "audit"
@@ -75,12 +76,14 @@ def load_rows(d, stem, idx):
     return np.unpackbits(np.asarray(P[u]), axis=1)[:, :F][inv]
 
 
-def prep(ds):
-    """Build the pair with Phase 6's code and write it to disk."""
+def prep(ds, pair=None, d=None):
+    """Build the pair with Phase 6's code and write it to disk (default: the
+    revision-1 pair of PAIRS in AUD/<ds>; revision 2 passes any pair and its
+    own directory)."""
     m = n51()
-    a, b = PAIRS[ds]
+    a, b = pair or PAIRS[ds]
     D = (m.unsw_pair if ds == "unsw" else m.cic_pair)(a, b)
-    d = AUD / ds
+    d = Path(d) if d else AUD / ds
     d.mkdir(parents=True, exist_ok=True)
     save_packed(d / "X_fit", D["X_fit"])
     np.save(d / "y_fit.npy", D["y_fit"].astype(np.int64))
@@ -116,8 +119,8 @@ def prep(ds):
 
 
 class Data:
-    def __init__(self, ds):
-        d = AUD / ds
+    def __init__(self, ds, d=None):
+        d = Path(d) if d else AUD / ds
         self.ds, self.dir = ds, d
         self.meta = json.load(open(d / "meta.json"))
         self.ni, self.fams = self.meta["ni"], self.meta["fams"]
@@ -233,13 +236,14 @@ def _worker(job):
     """job: key, ds, source, idx (into source), labels (uint32 targets),
     cfg {clauses, T, s, weighted}, seed, checkpoints. Returns key ->
     {"models": {ep: model}, "time": {ep: seconds}, "n_rows", "n_unique"}."""
-    from tmu.tsetlin_machine import TMClassifier
-    key, ds, source, idx, lab, cfg, seed, checkpoints = job
+    import banks
+    key, ds, source, idx, lab, cfg, seed, checkpoints = job[:8]
+    native_idx = job[8] if len(job) > 8 else None        # validation rows for tmu's own predict()
+    base = Path(ds) if "/" in str(ds) else AUD / ds       # a pair directory, or the revision-1 AUD/<ds>
     np.random.seed(seed)
-    tm = TMClassifier(number_of_clauses=int(cfg["clauses"]), T=int(cfg["T"]), s=float(cfg["s"]),
-                      weighted_clauses=bool(cfg.get("weighted", False)))
+    tm = banks.make_tm(cfg)                                # revision 2: unknown keys raise
     uniq, inv = np.unique(idx, return_inverse=True)
-    Xu = load_rows(AUD / ds, "X_fit" if source == "fit" else "X_smote", uniq)   # unique rows, uint8
+    Xu = load_rows(base, "X_fit" if source == "fit" else "X_smote", uniq)   # unique rows, uint8
     out, times, t_tot, done = {}, {}, 0.0, 0
     small = len(idx) <= CHUNK
     if small:                                                 # exactly Phase 6's call: fit(X, y), tmu shuffles
@@ -261,7 +265,13 @@ def _worker(job):
         times[ep] = t_tot
     v = np.ascontiguousarray(Xu[inv[:300]], dtype=np.uint32)
     tm_fast.verify_against_tmu(tm, v, n=len(v))               # native check, final checkpoint
-    return key, {"models": out, "time": times, "n_rows": int(len(idx)), "n_unique": int(len(uniq))}
+    res = {"models": out, "time": times, "n_rows": int(len(idx)), "n_unique": int(len(uniq))}
+    if native_idx is not None:                                # tmu's native closed-set prediction
+        Xv = np.load(base / "X_val.npy", mmap_mode="r")
+        t0 = time.perf_counter()
+        res["native_pred"] = np.asarray(tm.predict(np.ascontiguousarray(Xv[native_idx], dtype=np.uint32)))
+        res["native_pred_s"] = time.perf_counter() - t0
+    return key, res
 
 
 def train(jobs, n_workers=N_WORKERS):
@@ -305,7 +315,7 @@ def bank_jobs(D, tag, cfg, seed, checkpoints, st="none", max_pos=10000, neg_mode
         if neg_mode == "random" and balance == "undersample":
             rng.shuffle(idx)                                   # as balanced_binary
         lab = (yb[idx] == c).astype(np.uint32)
-        jobs.append(((tag, name), D.ds, source, b_idx[idx], lab, cfg, seed, checkpoints))
+        jobs.append(((tag, name), str(D.dir), source, b_idx[idx], lab, cfg, seed, checkpoints))
         info[name] = {"n_rows": int(len(idx)), "n_pos": int(lab.sum()), "n_neg": int((lab == 0).sum()),
                       "n_unique": int(len(np.unique(idx))),
                       "neg_class_counts": {int(k): int(v) for k, v in
@@ -326,7 +336,7 @@ def mc_jobs(D, tag, cfg, seed, checkpoints, idx, source="fit"):
     y = D.y_fit if source == "fit" else D.y_smote
     enc = {c: i for i, c in enumerate(D.classes)}
     lab = np.array([enc[c] for c in y[idx]], dtype=np.uint32)
-    return [((tag, "mc"), D.ds, source, idx, lab, cfg, seed, checkpoints)]
+    return [((tag, "mc"), str(D.dir), source, idx, lab, cfg, seed, checkpoints)]
 
 
 # ============================ scoring ============================
@@ -353,6 +363,10 @@ def clause_stats(models):
             "mean_literals": lit / max(ne, 1)}
 
 
+METRIC_KEYS = ("pu_recall", "pu_precision", "pu_f1", "katk_f1", "J", "known_rej", "normal_fa", "auroc", "auprc",
+               "pu_to_normal")
+
+
 def open_metrics(vp, vnov, hp, hnov, y_val, ni, fams):
     known_f = float(precision_recall_fscore_support(y_val, vp, labels=list(fams), average="macro",
                                                     zero_division=0)[2])
@@ -366,6 +380,7 @@ def open_metrics(vp, vnov, hp, hnov, y_val, ni, fams):
     return {"pu_recall": rec, "pu_precision": prec,
             "pu_f1": 0.0 if rec + prec == 0 else 2 * rec * prec / (rec + prec),
             "katk_f1": known_f, "J": J, "known_rej": float((vp == UNK).mean()),
+            "pu_to_normal": float((hp == ni).mean()) if len(hp) else float("nan"),
             "normal_fa": float((vp[y_val == ni] != ni).mean()),
             "auroc": float(roc_auc_score(lab, sc)) if ok else float("nan"),
             "auprc": float(average_precision_score(lab, sc)) if ok else float("nan")}
@@ -398,7 +413,7 @@ def evaluate(kind, V_val, V_pu, T, D, mechs=("clipped", "unclipped", "zcal"), ru
               for (t, h), V in zip(keys, pus)}
     allm = m.mech_scores(V_val, pus, T, y_val, own)
     rows = []
-    closed = {}
+    closed, class_ties = {}, {}
     for mech in mechs:
         vs, ps = allm[mech]
         rl = rules or (["global", "classcond", "margin"] + (["relmargin"] if mech == "unclipped" else []))
@@ -409,9 +424,11 @@ def evaluate(kind, V_val, V_pu, T, D, mechs=("clipped", "unclipped", "zcal"), ru
                 base = m.ev.Calibrated(r)
                 closed[(mech, arch)] = closed_f1(y_val, base.predict("closed", vs[:, 0], vs[:, 1:], {})[0],
                                                  [ni] + list(fams))
+                class_ties[(mech, arch)] = float(core.class_tie_rows(vs[:, 1:]).mean())
             else:
                 cl = ([ni] + list(fams)) if arch == "single_banks" else D.classes
                 closed[(mech, arch)] = closed_f1(y_val, np.asarray(cl)[vs.argmax(1)], cl)
+                class_ties[(mech, arch)] = float(core.class_tie_rows(vs).mean())
             for rule in rl:
                 rr = "margin" if rule == "relmargin" else rule
                 if arch == "two_stage":
@@ -421,6 +438,15 @@ def evaluate(kind, V_val, V_pu, T, D, mechs=("clipped", "unclipped", "zcal"), ru
                     cal = (m.RelSingle if rule == "relmargin" else m.ss.SingleStage)(cl, vs, y_val, UNK)
                 for b in budgets:
                     thr = cal.calibrate(rr, b)
+                    if not thr.get("feasible", True):      # revision 2: recorded, never used
+                        for (t, h), P in zip(keys, ps):
+                            rows.append({"mech": mech, "arch": arch, "rule": rule, "budget": b, "dir": t,
+                                         "half": h, "closed_f1": closed[(mech, arch)], "feasible": False,
+                                         "min_rejected": thr.get("min_rejected"), "kmax": thr.get("kmax"),
+                                         **{k: float("nan") for k in METRIC_KEYS}})
+                        continue
+                    tie = {"thr_tied_val": thr.get("n_tied", 0), "thr_kmax": thr.get("kmax", 0),
+                           "thr_rejected_val": thr.get("n_rejected", 0)}
                     if arch == "two_stage":
                         vp, vn = cal.predict(rr, vs[:, 0], vs[:, 1:], thr)
                     else:
@@ -433,9 +459,10 @@ def evaluate(kind, V_val, V_pu, T, D, mechs=("clipped", "unclipped", "zcal"), ru
                             hp, hn = cal.predict(rr, P, thr)
                             gate_normal = float("nan")
                         rows.append({"mech": mech, "arch": arch, "rule": rule, "budget": b, "dir": t,
-                                     "half": h, "closed_f1": closed[(mech, arch)],
+                                     "half": h, "closed_f1": closed[(mech, arch)], "feasible": True,
                                      "gate_accepts_pu": gate_normal,
                                      "sat_val": sat_v, "sat_pu": sat_pu[f"{t}|{h}"],
+                                     "class_tie_val": class_ties[(mech, arch)], **tie,
                                      **open_metrics(vp, vn, hp, hn, y_val, ni, fams)})
     if alt_gates and kind == "banks":
         rows += gate_alternatives(allm, keys, D, budgets)
@@ -445,8 +472,12 @@ def evaluate(kind, V_val, V_pu, T, D, mechs=("clipped", "unclipped", "zcal"), ru
 # ---------------- Task 6.3: alternative rejection orderings (banks) ----------------
 
 def _kth(nov_val, b):
-    k = int(round(b * len(nov_val)))
-    return float(np.sort(nov_val)[::-1][k]) if k > 0 else float(nov_val.max())
+    """Global threshold on validation novelty. Revision 2: at most
+    floor(b * n) rows rejected, ties kept (was round() on jittered scores)."""
+    if core.LEGACY:
+        k = int(round(b * len(nov_val)))
+        return float(np.sort(nov_val)[::-1][k]) if k > 0 else float(nov_val.max())
+    return core.topk_threshold(nov_val, core.max_rejections(b, len(nov_val)))["theta"]
 
 
 def gate_decide(order, vs, P, y_val, ni, fams, b, tau_b, ecdfs=None):
@@ -523,16 +554,24 @@ def tree_rows(P_val, P_pu, classes, D, budgets=BUDGETS):
     vt, vm, va = parts(P_val)
     cf = closed_f1(D.y_val, va, D.classes)
     for rule in ("global", "margin"):
-        nv = (-vt if rule == "global" else -vm) + rng.uniform(0, 1e-7, len(vt))
+        nv = (-vt if rule == "global" else -vm).astype(np.float64)
+        if core.LEGACY:
+            nv = nv + rng.uniform(0, 1e-7, len(vt))
         for b in budgets:
             theta = _kth(nv, b)
             vp = np.where(nv > theta, UNK, va)
             for t in D.dirs:
                 for h in ("sel", "rep"):
                     tt, mm, aa = parts(P_pu[t][h])
-                    n = (-tt if rule == "global" else -mm) + np.random.default_rng(len(tt)).uniform(0, 1e-7, len(tt))
+                    n = (-tt if rule == "global" else -mm).astype(np.float64)
+                    if core.LEGACY:
+                        n = n + np.random.default_rng(len(tt)).uniform(0, 1e-7, len(tt))
                     hp = np.where(n > theta, UNK, aa)
                     rows.append({"rule": rule, "budget": b, "dir": t, "half": h, "closed_f1": cf,
+                                 "feasible": True, "thr_tied_val": int((nv == theta).sum()),
+                                 "thr_kmax": core.max_rejections(b, len(nv)),
+                                 "thr_rejected_val": int((nv > theta).sum()),
+                                 "class_tie_val": float(core.class_tie_rows(P_val).mean()),
                                  **open_metrics(vp, nv, hp, n, D.y_val, D.ni, D.fams)})
     return rows
 
@@ -544,9 +583,18 @@ def score_of(rows, budget=SEL_BUDGET, half="sel", **filt):
     return float(np.mean([r["J"] for r in sel])) if sel else float("nan")
 
 
+def infeasible_combos(rows):
+    """(mech, arch, rule) whose calibration is infeasible at any budget."""
+    return {(r.get("mech"), r.get("arch"), r["rule"]) for r in rows if r.get("feasible") is False}
+
+
 def best_decision(rows, budget=SEL_BUDGET, half="sel", archs=None):
-    """Best (mech, arch, rule) by mean J on the selection half."""
-    combos = {(r["mech"], r["arch"], r["rule"]) for r in rows if archs is None or r["arch"] in archs}
+    """Best (mech, arch, rule) by mean J on the selection half. Revision 2:
+    decisions whose calibration is infeasible at any reported budget are not
+    eligible."""
+    bad = infeasible_combos(rows)
+    combos = {(r["mech"], r["arch"], r["rule"]) for r in rows if (archs is None or r["arch"] in archs)
+              and (r["mech"], r["arch"], r["rule"]) not in bad}
     scored = [(score_of(rows, budget, half, mech=a, arch=b, rule=c), (a, b, c)) for a, b, c in combos]
     scored = [s for s in scored if np.isfinite(s[0])]
     return max(scored) if scored else (float("nan"), None)

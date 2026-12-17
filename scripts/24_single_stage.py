@@ -61,6 +61,9 @@ import numpy as np
 from sklearn.metrics import (average_precision_score, confusion_matrix,
                              precision_recall_fscore_support, roc_auc_score)
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import openset_core as core  # noqa: E402
+
 _spec = importlib.util.spec_from_file_location(
     "ev", Path(__file__).resolve().parent / "18_openset_eval.py")
 ev = importlib.util.module_from_spec(_spec)
@@ -71,9 +74,12 @@ REPORT_BUDGET = ev.REPORT_BUDGET
 STRATEGIES = ["closed", "global", "classcond", "margin"]
 MIN_ROWS_CLASSCOND = ev.MIN_ROWS_CLASSCOND
 
-class SingleStage:
-    """Calibration on validation of the three rejection rules over a score
-    matrix whose columns are the known classes (Normal included)."""
+class SingleStageLegacy:
+    """ORIGINAL (Phases 4-6) calibration on validation of the three rejection
+    rules over a score matrix whose columns are the known classes (Normal
+    included). Kept only for historical reproduction (TM_LEGACY_DECISIONS=1):
+    its class-conditional calibration can return an over-budget threshold
+    (audit issue A2) and its counts use round(). See SingleStageV2."""
     def __init__(self, classes, vs, y_val, unk):
         self.classes = np.asarray(classes)
         self.unk = unk
@@ -129,6 +135,48 @@ class SingleStage:
                 hi = mid
         return {"theta": 0.0, "q": hi, "tau": rate(hi)[1]}
 
+class SingleStageV2(SingleStageLegacy):
+    """Revision 2 (default): strict budgets (at most floor(beta * n) known
+    validation rows rejected; threshold ties kept), explicit infeasibility of
+    the class-conditional rule (calibrate() returns {"feasible": False, ...}
+    and predict() raises openset_core.InfeasibleCalibration), and an
+    independent re-count of the validation rejections after calibration.
+    Class prediction: argmax over the columns, ties to the lowest column."""
+    def predict(self, strat, s, thr):
+        if strat != "closed":
+            core.check_feasible(thr)
+        return super().predict(strat, s, thr)
+
+    def calibrate(self, strat, beta):
+        if strat == "closed":
+            return {"theta": np.inf, "feasible": True}
+        n = len(self.vs)
+        kmax = core.max_rejections(beta, n)
+        if strat in ("global", "margin"):
+            thr = core.topk_threshold(self.novelty(strat, self.vs, None), kmax)
+        elif strat == "classcond":
+            per = []
+            for c_i, c in enumerate(self.classes):
+                sel = self.vy == c
+                per.append(self.vs[sel, c_i] if sel.sum() >= MIN_ROWS_CLASSCOND else self.vs[:, c_i])
+            best, _, _, j = self.parts(self.vs)
+            def count(q):
+                tau = np.array([np.quantile(v, q) if len(v) else -np.inf for v in per])
+                return int((tau[j] - best > 0).sum()), tau
+            res = core.classcond_calibrate(count, kmax)
+            if not res["feasible"]:
+                return {**res, "theta": 0.0, "beta": beta, "n_val": n}
+            thr = {**res, "theta": 0.0, "n_tied": int((res["tau"][j] - best == 0).sum())}
+        else:
+            raise ValueError(strat)
+        thr = {**thr, "beta": beta, "n_val": n}
+        vp, _ = self.predict(strat, self.vs, thr)             # independent check of the count
+        n_rej = int((vp == self.unk).sum())
+        assert n_rej == thr["n_rejected"] and n_rej <= kmax, (strat, beta, n_rej, thr["n_rejected"], kmax)
+        return thr
+
+SingleStage = SingleStageLegacy if core.LEGACY else SingleStageV2
+
 def metrics(y, pred, nov, vpred, ni, unk, fams):
     is_unk = y == unk
     known = ~is_unk
@@ -164,6 +212,9 @@ def evaluate_single(classes, vs, ts, y_val, y_test, ni, unk, fams):
         out[strat] = {}
         for beta in (BUDGETS if strat != "closed" else [0.0]):
             thr = cal.calibrate(strat, beta)
+            if not thr.get("feasible", True):        # revision 2: reported, never used
+                out[strat][f"{beta:.2f}"] = {**{k: float("nan") for k in KEYS}, "infeasible": True}
+                continue
             vpred, _ = cal.predict(strat, vs, thr)
             pred, nov = cal.predict(strat, ts, thr)
             res = metrics(y_test, pred, nov, vpred, ni, unk, fams)
@@ -182,6 +233,9 @@ def evaluate_two_stage(r):
         out[strat] = {}
         for beta in (BUDGETS if strat != "closed" else [0.0]):
             thr = cal.calibrate(strat, beta)
+            if not thr.get("feasible", True):        # revision 2: reported, never used
+                out[strat][f"{beta:.2f}"] = {**{k: float("nan") for k in KEYS}, "infeasible": True}
+                continue
             vpred, _ = cal.predict(strat, r["vb"], r["vf"], thr)
             pred, nov = cal.predict(strat, r["tb"], r["tf"], thr)
             res = metrics(r["y_test"], pred, nov, vpred, cal.ni, cal.unk, list(cal.fams))
@@ -224,8 +278,9 @@ def load_mc(d, data):
     rng = np.random.default_rng(0)
     vs = np.load(d / "val_scores.npy").astype(np.float64)
     ts = np.load(d / "test_scores.npy").astype(np.float64)
-    vs = vs + rng.uniform(0, 1e-3, vs.shape)      # same tie-break as load_run
-    ts = ts + rng.uniform(0, 1e-3, ts.shape)
+    if core.LEGACY:                                # revision 2: no jitter by default
+        vs = vs + rng.uniform(0, 1e-3, vs.shape)  # same tie-break as load_run
+        ts = ts + rng.uniform(0, 1e-3, ts.shape)
     fam = meta["held_out_class"].lower()
     src = data / f"openset_{meta['scale']}_{fam}"
     r = {"meta": meta, "y_val": np.load(src / "y_val.npy").astype(np.int64),
