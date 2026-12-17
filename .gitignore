@@ -10,3 +10,7 @@ __pycache__/
 
 # Phase 6 run logs are part of the supplied raw outputs
 !results/phase6/logs/**
+
+# audit (revisions 1 and 2): index files, logs and test records are supplied outputs
+!results/audit/**/*.npy
+!results/audit/**/*.log
