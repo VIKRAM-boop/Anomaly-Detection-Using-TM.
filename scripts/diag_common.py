@@ -239,6 +239,7 @@ def _worker(job):
     import banks
     key, ds, source, idx, lab, cfg, seed, checkpoints = job[:8]
     native_idx = job[8] if len(job) > 8 else None        # validation rows for tmu's own predict()
+    native_file = job[9] if len(job) > 9 else "X_val.npy"  # Phase 7: the outer test array
     base = Path(ds) if "/" in str(ds) else AUD / ds       # a pair directory, or the revision-1 AUD/<ds>
     np.random.seed(seed)
     tm = banks.make_tm(cfg)                                # revision 2: unknown keys raise
@@ -267,7 +268,7 @@ def _worker(job):
     tm_fast.verify_against_tmu(tm, v, n=len(v))               # native check, final checkpoint
     res = {"models": out, "time": times, "n_rows": int(len(idx)), "n_unique": int(len(uniq))}
     if native_idx is not None:                                # tmu's native closed-set prediction
-        Xv = np.load(base / "X_val.npy", mmap_mode="r")
+        Xv = np.load(base / native_file, mmap_mode="r")
         t0 = time.perf_counter()
         res["native_pred"] = np.asarray(tm.predict(np.ascontiguousarray(Xv[native_idx], dtype=np.uint32)))
         res["native_pred_s"] = time.perf_counter() - t0
