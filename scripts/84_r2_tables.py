@@ -46,6 +46,62 @@ def ms(v, f=pct):
     return f"{f(m)} ± {f(s)}" if s and np.isfinite(s) and s > 0 else f(m)
 
 
+def seed_status(s, b):
+    """Per-seed status at budget b: 'primary' (selected decision feasible),
+    'fallback' (replaced by a validation-selected feasible decision) or
+    'failed'. Works for results written before revision 3 (no 'status'
+    field: feasible -> primary, infeasible -> failed)."""
+    out = {}
+    for seed, v in s["per_seed"].items():
+        r = v["report"].get(b)
+        out[seed] = (r or {}).get("status") or ("primary" if r and r.get("feasible") else "failed")
+    return out
+
+
+def counts(s, b):
+    st = list(seed_status(s, b).values())
+    return st.count("primary"), st.count("fallback"), st.count("failed"), len(st)
+
+
+def mark(s, b):
+    """'' if every seed used the selected decision; '†' if a seed needed a
+    validation-selected fallback; '‡ k/n' if k of n seeds have a result
+    (incomplete aggregate)."""
+    p, fb, fl, n = counts(s, b)
+    if fl:
+        return f" ‡ {p + fb}/{n}"
+    return " †" if fb else ""
+
+
+def agg_b(s, b):
+    """Mean/SD over every seed with a result (primary or fallback). For
+    results written before revision 3 this is recomputed from per_seed with
+    np.mean, so a failed seed is never averaged away silently (the cell is
+    marked by mark())."""
+    a = s["agg"].get(b)
+    if a is not None and "n_seeds" in a:
+        return a
+    R = [v["report"][b] for v in s["per_seed"].values() if v["report"].get(b, {}).get("feasible")]
+    keys = set.intersection(*[set(r) for r in R]) if R else set()
+    return {k: [float(np.mean([r[k] for r in R])), float(np.std([r[k] for r in R]))] for k in keys
+            if isinstance(R[0][k], (int, float)) and not isinstance(R[0][k], bool)}
+
+
+def closed_stats(s, key="closed_f1"):
+    """Closed-set metrics do not depend on the rejection budget: per seed,
+    take them from any budget at which the selected decision is feasible
+    (all budgets give the same value). Returns ([mean, sd], n_with, n)."""
+    vals = []
+    for seed, v in s["per_seed"].items():
+        for b in B:
+            r = v["report"].get(b) or {}
+            if (r.get("status") or ("primary" if r.get("feasible") else "failed")) == "primary" and key in r:
+                vals.append(r[key])
+                break
+    n = len(s["per_seed"])
+    return ([float(np.mean(vals)), float(np.std(vals))] if vals else None), len(vals), n
+
+
 def table(head, rows):
     w("| " + " | ".join(head) + " |")
     w("|" + "|".join("---" for _ in head) + "|")
@@ -116,6 +172,9 @@ def sec_perturbation(P):
                     continue
                 mech, arch, rule = k.split("|")
                 a = agg.setdefault((c["track"], mech, arch, rule), {})
+                a.setdefault("_n", []).append(1)
+                a.setdefault("_infA", []).append(int(e.get("feasible_A") is False))
+                a.setdefault("_infB", []).append(int(e.get("feasible_B") is False))
                 for f in ("closed_diff_AB_val", "unk_diff_AB_val", "unk_diff_AB_pu", "unk_diff_AC_pu",
                           "legacy_order_dependence_pu", "class_tie_val", "known_rej_A", "known_rej_C"):
                     if e.get(f) is not None:
@@ -128,10 +187,17 @@ def sec_perturbation(P):
                          mm("unk_diff_AB_val"), mm("unk_diff_AB_pu"), mm("unk_diff_AC_pu"),
                          mm("legacy_order_dependence_pu"),
                          f"{pct(np.mean(a.get('known_rej_A', [np.nan])), 2)} / "
-                         f"{pct(np.mean(a.get('known_rej_C', [np.nan])), 2)}"])
+                         f"{pct(np.mean(a.get('known_rej_C', [np.nan])), 2)}",
+                         f"{len(a.get('unk_diff_AB_pu', []))}/{len(a['_n'])} (A inf. {sum(a['_infA'])}, "
+                         f"B inf. {sum(a['_infB'])})"])
     table(["pair", "track", "mech/arch/rule", "class ties (val) mean/max %", "closed class changed (val) %",
            "Unknown decision changed A↔B (val) %", "A↔B (pseudo-unk.) %", "A↔C (pseudo-unk.) %",
-           "order dep. of C %", "known rej. A / C %"], rows)
+           "order dep. of C %", "known rej. A / C %", "configs compared / total"], rows)
+    w("Unknown-decision columns and 'known rej.' are computed only over configurations whose corrected "
+      "calibration is feasible (A and B; Phase 6's legacy calibrator C never reports infeasibility). The last "
+      "column gives how many configurations entered those means and how many were infeasible under A or B; "
+      "class-tie and closed-class columns use every configuration.")
+    w()
 
 
 def sec_zcal(P):
@@ -177,24 +243,32 @@ def sec_zcal(P):
             z = (c.get("quantify") or {}).get("zcal_compare") or {}
             for k, e in z.items():
                 tg, arch, rule, b = k.split("|")
-                if tg != "corrected" or not e.get("feasible"):
-                    continue
-                L = z.get(f"legacy|{arch}|{rule}|{b}")
-                if not L or not L.get("feasible"):
+                if tg != "corrected":
                     continue
                 a = agg.setdefault((c["track"], arch, rule, b), {})
+                a.setdefault("_n", []).append(1)
+                L = z.get(f"legacy|{arch}|{rule}|{b}")
+                if not e.get("feasible") or not L or not L.get("feasible"):
+                    continue
                 for f in ("pu_recall", "pu_precision", "auroc", "katk_f1"):
                     a.setdefault(f, []).append(e[f] - L[f])
                 a.setdefault("rec_c", []).append(e["pu_recall"])
         for (tr, arch, rule, b), a in sorted(agg.items()):
             if b != "0.05":
                 continue
+            nn = f"{len(a.get('rec_c', []))}/{len(a['_n'])}"
+            if "rec_c" not in a:
+                rows.append([tag(ds, m), tr, f"{arch}/{rule}", "none feasible", "", "", "", "", nn])
+                continue
             rows.append([tag(ds, m), tr, f"{arch}/{rule}", pct(np.mean(a["rec_c"])),
                          *[f"{100 * np.mean(a[f]):+.3f} (max {100 * np.max(np.abs(a[f])):.3f})"
                            for f in ("pu_recall", "pu_precision", "katk_f1")],
-                         f"{np.mean(a['auroc']):+.5f} (max {np.max(np.abs(a['auroc'])):.5f})"])
+                         f"{np.mean(a['auroc']):+.5f} (max {np.max(np.abs(a['auroc'])):.5f})", nn])
     table(["pair", "track", "arch/rule (5%)", "pseudo-unk. recall corrected %", "Δ recall pp",
-           "Δ precision pp", "Δ known-attack F1 pp", "Δ AUROC"], rows)
+           "Δ precision pp", "Δ known-attack F1 pp", "Δ AUROC", "configs compared / total"], rows)
+    w("Only configurations whose calibration is feasible under both the legacy and corrected zcal enter the "
+      "means; the last column gives how many did.")
+    w()
 
 
 def sec_bankscale(P):
@@ -315,6 +389,15 @@ def sec_final(P):
       "metrics on the rep half of known validation rows, pseudo-unknown metrics mean over the two directions "
       "(rep half).")
     w()
+    w("**Infeasible calibrations (revision 3).** The decision is selected on seed 42. If it is infeasible for "
+      "another seed at some budget, that seed is not dropped: it uses the best decision feasible at that budget, "
+      "chosen on the same seed's selection half only (validation data), and the cell is marked **†**. If no "
+      "decision is feasible the seed has no result and the cell is marked **‡ k/n** (k of n seeds; incomplete "
+      "aggregate). The column 'seeds primary/fallback/failed' gives the counts for every system and budget; "
+      "`final.json` also holds the means over primary seeds only (`agg[b].primary_only`). Closed-set metrics do "
+      "not depend on the budget and are taken from a budget at which the selected decision is feasible, so every "
+      "seed enters them.")
+    w()
     w("### Closed-set (no rejection)")
     w()
     rows = []
@@ -328,11 +411,13 @@ def sec_final(P):
                 continue
             a = s["agg"]
             nat = a.get("native")
-            rows.append([tag(ds, m), name, ms(a["0.05"]["closed_f1"], f3),
+            cf, k, n = closed_stats(s)
+            c05 = agg_b(s, "0.05")
+            rows.append([tag(ds, m), name, ms(cf, f3) + ("" if k == n else f" ‡ {k}/{n}"),
                          ms(nat["closed_f1"], f3) if nat else "—",
                          pct(nat["agreement_with_custom_argmax"][0], 2) if nat else "—",
-                         ms(a["0.05"].get("class_tie"), lambda x: pct(x, 2)),
-                         ms(a["0.05"].get("sat_known")) if "sat_known" in a["0.05"] else "—",
+                         ms(c05.get("class_tie"), lambda x: pct(x, 2)),
+                         ms(c05.get("sat_known")) if "sat_known" in c05 else "—",
                          f"{a['size_compact'] / 1024:.1f}", f"{a['train_s']:.1f}"])
     table(["pair", "system", "closed-set macro F1 (known classes)", "native tmu predict F1",
            "native = custom argmax %", "class-tie rows %", "saturated rows %", "size KB", "train s"], rows)
@@ -349,19 +434,21 @@ def sec_final(P):
                 continue
             for name in SYS_ORDER:
                 s = f["systems"].get(f"m|{name}")
-                if not s or b not in s["agg"]:
+                if not s:
                     continue
-                a = s["agg"][b]
+                a = agg_b(s, b)
+                p_, fb_, fl_, n_ = counts(s, b)
                 tied = a.get("thr_tied_cal")
                 kmax = a.get("thr_kmax")
                 rows.append([tag(ds, m), name, dec_s(s["decision"]), ms(a["pu_recall"]), ms(a["pu_precision"]),
                              ms(a["pu_f1"]), ms(a["katk_f1"], f3), ms(a["auroc"], f3), ms(a["auprc"], f3),
                              ms(a["known_rej"], lambda x: pct(x, 2)), ms(a["normal_fa"], lambda x: pct(x, 2)),
                              ms(a["pu_to_normal"]),
-                             f"{tied[0]:.0f}/{kmax[0]:.0f}" if tied and kmax else "—"])
+                             f"{tied[0]:.0f}/{kmax[0]:.0f}" if tied and kmax else "—",
+                             f"{p_}/{fb_}/{fl_}" + mark(s, b)])
         table(["pair", "system", "decision", "unknown recall %", "precision %", "F1 %", "known-attack F1",
                "AUROC", "AUPRC", "actual known rej. %", "Normal FA %", "unknowns → Normal %",
-               "threshold ties / kmax (cal)"], rows)
+               "threshold ties / kmax (cal)", "seeds primary/fallback/failed"], rows)
 
 
 def sec_matched(P):
@@ -379,10 +466,13 @@ def sec_matched(P):
             sm, sp = f["systems"].get(f"m|{name}"), f["systems"].get(f"p|{name}")
             if not sm or not sp:
                 continue
-            am, ap = sm["agg"]["0.05"], sp["agg"]["0.05"]
-            rows.append([tag(ds, m), name, ms(am["closed_f1"], f3), ms(ap["closed_f1"], f3), ms(am["pu_recall"]),
-                         ms(ap["pu_recall"]), ms(am["pu_precision"]), ms(ap["pu_precision"]), ms(am["auroc"], f3),
-                         ms(ap["auroc"], f3)])
+            am, ap = agg_b(sm, "0.05"), agg_b(sp, "0.05")
+            km, kp = mark(sm, "0.05"), mark(sp, "0.05")
+            cm, cp = closed_stats(sm), closed_stats(sp)
+            cl = lambda c: ms(c[0], f3) + ("" if c[1] == c[2] else f" ‡ {c[1]}/{c[2]}")
+            rows.append([tag(ds, m), name, cl(cm), cl(cp), ms(am.get("pu_recall")) + km,
+                         ms(ap.get("pu_recall")) + kp, ms(am.get("pu_precision")) + km,
+                         ms(ap.get("pu_precision")) + kp, ms(am.get("auroc"), f3) + km, ms(ap.get("auroc"), f3) + kp])
     table(["pair", "system", "closed F1 m", "closed F1 p", "unk. recall m %", "unk. recall p %", "precision m %",
            "precision p %", "AUROC m", "AUROC p"], rows)
 
@@ -400,9 +490,11 @@ def sec_bool(P):
                 sb, sc = f["systems"].get(f"{v}|{mdl}_boolean"), f["systems"].get(f"{v}|{mdl}_continuous")
                 if not sb or not sc:
                     continue
-                ab, ac = sb["agg"]["0.05"], sc["agg"]["0.05"]
-                rows.append([tag(ds, m), mdl, v, ms(ab["closed_f1"], f3), ms(ac["closed_f1"], f3),
-                             ms(ab["pu_recall"]), ms(ac["pu_recall"]), ms(ab["auroc"], f3), ms(ac["auroc"], f3)])
+                ab, ac = agg_b(sb, "0.05"), agg_b(sc, "0.05")
+                kb, kc = mark(sb, "0.05"), mark(sc, "0.05")
+                rows.append([tag(ds, m), mdl, v, ms(closed_stats(sb)[0], f3), ms(closed_stats(sc)[0], f3),
+                             ms(ab.get("pu_recall")) + kb, ms(ac.get("pu_recall")) + kc,
+                             ms(ab.get("auroc"), f3) + kb, ms(ac.get("auroc"), f3) + kc])
     table(["pair", "model", "data", "closed F1 Boolean", "closed F1 continuous", "unk. recall Boolean %",
            "unk. recall continuous %", "AUROC Boolean", "AUROC continuous"], rows)
 
@@ -440,6 +532,13 @@ def sec_mech(P):
                "Normal FA %", "unknowns → Normal %", "actual known rej. %", "AUROC"], rows)
 
 
+def _val(s, metric):
+    if metric == "closed_f1":
+        c = closed_stats(s)[0]
+        return c[0] if c else np.nan
+    return agg_b(s, "0.05").get(metric, [np.nan])[0]
+
+
 def sec_summary(P):
     w("## R2.10 Cross-pair summary")
     w()
@@ -459,6 +558,7 @@ def sec_summary(P):
                     continue
                 mech = k.split("|")[0]
                 a = agg.setdefault((c["track"], mech), {})
+                a.setdefault("_n", []).append(1)
                 for f in ("unk_diff_AB_pu", "unk_diff_AC_pu", "legacy_order_dependence_pu", "class_tie_val",
                           "closed_diff_AB_val"):
                     if e.get(f) is not None:
@@ -466,9 +566,10 @@ def sec_summary(P):
     rows = []
     for (tr, mech), a in sorted(agg.items()):
         mm = lambda f: f"{pct(np.mean(a[f]), 2)} / {pct(np.max(a[f]), 2)}" if f in a else "—"
-        rows.append([tr, mech, len(a.get("unk_diff_AB_pu", [])), mm("class_tie_val"), mm("closed_diff_AB_val"),
+        rows.append([tr, mech, f"{len(a.get('unk_diff_AB_pu', []))}/{len(a['_n'])}", mm("class_tie_val"), mm("closed_diff_AB_val"),
                      mm("unk_diff_AB_pu"), mm("unk_diff_AC_pu"), mm("legacy_order_dependence_pu")])
-    table(["track", "score", "evaluations", "class ties (val) %", "closed class changed (val) %",
+    table(["track", "score", "evaluations compared / total (rest: corrected calibration infeasible)",
+           "class ties (val) %", "closed class changed (val) %",
            "Unknown changed A↔B %", "Unknown changed A↔C %", "order dependence of C %"], rows)
     w("Task 10, matched data, 5% budget: each system's result per pair (mean over 3 seeds) and the mean over "
       "pairs. 'rank' = mean rank over pairs by unknown recall (1 = best of the 8 systems).")
@@ -481,16 +582,18 @@ def sec_summary(P):
         head = ["system"] + [tag(ds, m) for ds, m, _ in fin] + ["mean"] + (["rank"] if metric == "pu_recall" else [])
         ranks = {n: [] for n in SYS_ORDER}
         for ds, m, F in fin:
-            vals = {n: F["systems"][f"m|{n}"]["agg"]["0.05"][metric][0] for n in SYS_ORDER
-                    if f"m|{n}" in F["systems"]}
+            vals = {n: _val(F["systems"][f"m|{n}"], metric) for n in SYS_ORDER if f"m|{n}" in F["systems"]}
+            vals = {n: x for n, x in vals.items() if np.isfinite(x)}
             order = sorted(vals, key=lambda n: -vals[n])
             for n in vals:
                 ranks[n].append(order.index(n) + 1)
         rows = []
         for n in SYS_ORDER:
-            v = [F["systems"].get(f"m|{n}", {}).get("agg", {}).get("0.05", {}).get(metric, [np.nan])[0]
-                 for _, _, F in fin]
-            r = [n] + [f(x) for x in v] + [f(np.nanmean(v))]
+            sy = [F["systems"].get(f"m|{n}") for _, _, F in fin]
+            v = [_val(x, metric) if x else np.nan for x in sy]
+            r = [n] + [f(x) + (mark(y, "0.05") if y and metric != "closed_f1" else "") for x, y in zip(v, sy)]
+            ok = [x for x in v if np.isfinite(x)]
+            r.append(f(np.mean(ok)) + ("" if len(ok) == len(v) else f" ‡ {len(ok)}/{len(v)} pairs"))
             if metric == "pu_recall":
                 r.append(f"{np.mean(ranks[n]):.1f}" if ranks[n] else "—")
             rows.append(r)

@@ -507,3 +507,57 @@ def test_outer_refit_model_key_keeps_training_parameters(monkeypatch):
     assert o55.mkey(longer) == ("mc", "none", 300, 15, 5.0, 5, True)
     with pytest.raises(ValueError):
         o55.mkey(dict(base, cfg={"clauses": 300, "T": 15, "s": 5.0, "boost": 1}))
+
+
+# ---------------- revision 3, Task 1: infeasible calibrations in seed aggregates ----------------
+
+def _row(dec, half, b, feasible, J, rec=0.5):
+    return {"mech": dec[0], "arch": dec[1], "rule": dec[2], "half": half, "budget": b, "dir": "x",
+            "feasible": feasible, "J": J if feasible else float("nan"),
+            "pu_recall": rec if feasible else float("nan"), "katk_f1": 0.9 if feasible else float("nan")}
+
+
+def _rows(feasible_primary):
+    """Two decisions: P (selected) and Q (alternative). P is infeasible at the
+    budgets in feasible_primary=False positions."""
+    import diag_r2 as r2
+    P, Q = ("unclipped", "single_mc", "classcond"), ("range", "single_mc", "global")
+    rows = []
+    for b, fp in zip(r2.BUDGETS, feasible_primary):
+        for h in ("sel", "rep"):
+            rows.append(_row(P, h, b, fp, 0.9, rec=0.9))
+            rows.append(_row(Q, h, b, True, 0.6 if h == "sel" else 0.1, rec=0.6))
+    return rows, P, Q
+
+
+def test_seed_report_falls_back_on_selection_half_only():
+    import diag_r2 as r2
+    rows, P, Q = _rows([False, True, True])
+    rep = r2.seed_report(rows, P)
+    assert rep["0.01"]["status"] == "fallback" and rep["0.01"]["fallback_decision"] == list(Q)
+    assert rep["0.01"]["fallback_J_sel"] == 0.6           # the selection-half J, not the rep-half one
+    assert rep["0.05"]["status"] == rep["0.10"]["status"] == "primary"
+
+
+def test_seed_report_marks_failure_when_nothing_is_feasible():
+    import diag_r2 as r2
+    rows, P, Q = _rows([False, True, True])
+    rows = [r for r in rows if not (r["mech"] == Q[0] and abs(r["budget"] - 0.01) < 1e-9)]
+    assert r2.seed_report(rows, P)["0.01"]["status"] == "failed"
+
+
+def test_aggregate_never_drops_a_seed_silently(monkeypatch):
+    import diag_r2 as r2
+    monkeypatch.setattr(sys, "argv", ["82_r2_diagnostics.py"])
+    d82 = _load("d82_r3", "82_r2_diagnostics.py")
+    ok, P, _ = _rows([True, True, True])
+    bad, _, _ = _rows([False, True, True])
+    per_seed = {s: {"report": r2.seed_report(rw, P), "train_s": 1.0, "size_compact": 1.0}
+                for s, rw in ((42, ok), (7, ok), (99, bad))}
+    a = d82.aggregate(per_seed)["0.01"]
+    assert (a["n_seeds"], a["n_primary"], a["n_fallback"], a["n_failed"]) == (3, 2, 1, 0) and a["complete"]
+    assert a["status_by_seed"]["99"] == "fallback" and a["primary_only"]["n"] == 2
+    assert abs(a["pu_recall"][0] - (0.9 + 0.9 + 0.6) / 3) < 1e-12        # all three seeds enter the mean
+    per_seed[99]["report"]["0.01"] = {"feasible": False, "status": "failed"}
+    a = d82.aggregate(per_seed)["0.01"]
+    assert a["n_failed"] == 1 and not a["complete"]

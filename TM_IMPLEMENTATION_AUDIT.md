@@ -1,4 +1,4 @@
-# TM implementation audit (revision 2)
+# TM implementation audit (revision 3)
 
 Scope: the Tsetlin Machine (TM) code behind Phase 6 (nested open-set
 validation, `paper 3/`) on UNSW-NB15 and CICIDS2017.
@@ -10,6 +10,10 @@ validation, `paper 3/`) on UNSW-NB15 and CICIDS2017.
   configuration fixes, regression tests, seven diagnostic inner pairs and a
   controlled comparison on them. Revision 1's conclusions are revised where
   the new evidence changes them (section "Conclusions").
+- Revision 3: infeasible calibrations are no longer dropped from seed
+  aggregates (A12), and the early-stopping rule is replaced by a
+  validation-based epoch selection (A13). Numbers in this document are
+  updated accordingly.
 
 Where things are:
 
@@ -46,8 +50,8 @@ not isolate (plausible). Nothing here was tested on outer test data.
    model-specific data; 1,703,082 rows; R2.6). The agreement is with the
    argmax of clipped scores, which is what tmu computes. The closed-set F1
    in R2.6 uses each system's selected score (for example unclipped or
-   range-normalised), which is why it can differ from the native F1 (CIC
-   BruteForce–DDoS: 0.976 vs 0.957).
+   range-normalised), which is why it can differ from the native F1 (UNSW
+   Reconnaissance–Shellcode: 0.450 vs 0.475).
 2. **The original decision code did not enforce its budgets.**
    - Every rule counted its budget with `round(beta * n)`, which can exceed
      `floor(beta * n)` by one row (A5).
@@ -115,7 +119,7 @@ not isolate (plausible). Nothing here was tested on outer test data.
 8. **No system dominates.** Matched data, 5% budget, mean over the seven
    pairs (R2.10):
    - unknown recall: XGB continuous 87.2%, TM banks (best mechanism) 83.0%,
-     TM banks single-stage 80.8%, RF Boolean 77.8%, TM multi-class 73.8%,
+     TM banks single-stage 80.8%, RF Boolean 77.8%, TM multi-class 73.1%,
      RF continuous 70.6%, XGB Boolean 66.2%, OpenSATM 53.7%;
    - known-attack F1: the continuous trees (0.73) are ahead of every TM
      system (0.60–0.65) and the Boolean trees (0.67–0.69);
@@ -133,16 +137,22 @@ not isolate (plausible). Nothing here was tested on outer test data.
     each of these cases more calibration rows are tied at the threshold
     than the budget allows (for example 4,111 tied rows against kmax =
     1,456), and ties are kept.
-11. **More epochs and the hyperparameter search changed little, with one
-    exception** (R2.4, R2.5).
-    - The stopping rule kept epoch 1 or 2 on every track.
-    - On six pairs, no later checkpoint (5, 10, 20) beat the kept epoch by
-      more than 0.007 selection-half J.
-    - On UNSW Analysis–DoS, 20 epochs scored higher than the kept epoch 1
-      (banks 0.584 vs 0.550, OpenSATM 0.595 vs 0.546). The stopping rule
-      ended the search after epochs 2 and 5 did not improve. Longer
-      training could therefore help on this pair; this was not tested on
-      the final systems.
+11. **Longer training helps on some pairs; the original early-stopping
+    rule missed it** (A13, `results/audit/r2/EPOCH_SELECTION.md`).
+    - Over 21 pair × track combinations, the early-stopping rule and the
+      best validation checkpoint differ on 9. The best checkpoint is more
+      than 0.005 selection-half J higher on 5, all on UNSW-NB15:
+      Analysis–DoS (multi-class +0.020 at epoch 10, banks +0.034 and
+      OpenSATM +0.049 at epoch 20) and Backdoor–Exploits (banks +0.006,
+      OpenSATM +0.007 at epoch 10).
+    - On those 5, the later checkpoint changes known-attack F1 on the
+      unseen rep half by +0.004 to +0.054 and unknown recall by −0.7 to
+      +4.8 points, at 8.8–15.3 times the training time.
+    - On the CICIDS2017 pairs the curves are not monotone (for example
+      CIC BruteForce–DDoS multi-class: J 0.988 at epoch 2, 0.712 at epoch
+      10), so later epochs can also hurt.
+    - Longer training is therefore not ineffective in general. Whether it
+      helps depends on the pair.
     - The coordinate search raised the selection-half J by at most 0.073
       (UNSW Analysis–DoS, multi-class), and usually by less than 0.02.
 
@@ -656,6 +666,84 @@ Test ids refer to `tests/test_revision2.py` (R) or `tests/test_tm_audit.py`
   not committed. Prep rebuilds them exactly from the raw data and the saved
   indices.
 
+### A12. Infeasible calibrations dropped silently from seed aggregates (revision 3)
+
+- **Location:** `scripts/82_r2_diagnostics.aggregate`; table code in
+  `scripts/84_r2_tables.py`.
+- **Original:** the decision of each system was selected on seed 42 and
+  applied to every seed. If it was infeasible for another seed, that seed's
+  metrics were NaN, and `np.nanmean`/`np.nanstd` averaged over the
+  remaining seeds without saying so. The closed-set columns read the same
+  5% aggregate and lost the seed too. In the grid-stage tables (R2.1, R2.2,
+  R2.10), configurations whose corrected calibration was infeasible were
+  left out of the means without a count.
+- **Where it mattered:** in the final stage, 2 of 1,008 seed × budget
+  results: CIC BruteForce–DDoS, matched multi-class TM, seed 99, budgets 1%
+  and 5%. In the grid stage, 43 of 2,520 perturbation evaluations (16 + 19
+  bank, 4 + 4 multi-class; clipped and unclipped scores), all on the
+  CICIDS2017 pairs.
+- **Corrected:**
+  - every seed and budget now has a status: `primary` (selected decision
+    feasible), `fallback` or `failed`;
+  - a fallback is the best decision feasible at that budget, chosen by J on
+    the same seed's selection half only (`diag_r2.best_at`,
+    `diag_r2.seed_report`); no rep-half or outer row is used;
+  - aggregates use `np.mean`/`np.std` over every seed with a result, store
+    the counts and the fallback decisions, and keep the mean over primary
+    seeds alone (`primary_only`) for comparison;
+  - tables mark a cell **†** when a seed used a fallback and **‡ k/n** when
+    only k of n seeds have a result; R2.6 lists primary/fallback/failed
+    counts for every system and budget; R2.1, R2.2 and R2.10 give
+    "compared / total" counts;
+  - closed-set metrics are taken from a budget at which the selected
+    decision is feasible, so every seed enters them;
+  - the per-model rows are now stored (`rows_compact` in `final.json`), so
+    aggregates can be recomputed without retraining.
+- **Rerun:** the final stage of CIC BruteForce–DDoS (the only pair with an
+  infeasible final result). Seeds 42 and 7 reproduce exactly; the previous
+  output is kept as `final_r2.json`.
+- **Impact** (matched multi-class TM, CIC BruteForce–DDoS):
+
+  | quantity | revision 2 (2 seeds, silent) | revision 3 (3 seeds; seed 99 fallback range/global) |
+  |---|---|---|
+  | unknown recall, 1% | 40.7 ± 3.3% | 53.7 ± 18.7% |
+  | unknown recall, 5% | 97.6 ± 1.4% | 92.7 ± 7.1% |
+  | known-attack F1, 5% | 0.940 | 0.927 |
+  | closed-set F1 | 0.976 ± 0.008 | 0.959 ± 0.025 |
+
+  The seven-pair mean unknown recall of the multi-class TM at 5% changes
+  from 73.8% to 73.1%. No ranking or conclusion changes.
+- **Checks:** `tests/test_revision2.py` (fallback and aggregation tests); the rerun reproduces exactly the stored results of seeds 42
+  and 7, and no other pair has an infeasible final result.
+- **Final evaluation:** the same procedure (status, validation-only
+  fallback, counts, markers) is used in the five-seed evaluation.
+
+### A13. Early stopping missed later improvements (revision 3)
+
+- **Location:** `82_r2_diagnostics.early_stop` (rule: stop after two
+  consecutive checkpoints without a gain > 0.005 in selection-half J).
+- **Problem:** the rule stops before later checkpoints are compared, so a
+  later, better checkpoint is never seen (UNSW Analysis–DoS: banks 0.550 at
+  the kept epoch 1, 0.584 at epoch 20; OpenSATM 0.546 vs 0.595).
+- **Analysis:** `scripts/85_epoch_selection.py` reads the stored
+  checkpoints {1, 2, 5, 10, 20} of every pair and track (no new training)
+  and compares the early-stopping epoch with the best validation checkpoint:
+  epochs, selection-half J, the change in known-attack F1 and unknown
+  recall on the rep half, and the extra training time
+  (`results/audit/r2/EPOCH_SELECTION.md`, `epoch_selection.json`).
+  Summary in Conclusions, item 11.
+- **Adopted for the principal experiments:** evaluate every checkpoint in
+  the set and keep the **smallest epoch whose selection-half J is within
+  0.005 of the best** (validation data only). This keeps the better later
+  checkpoints where they are better by more than noise, and the cheaper
+  early checkpoint otherwise. On the diagnostic pairs it selects the same
+  epoch as "best" on 17 of 21 tracks and a cheaper, equally good epoch on
+  the other 4.
+- **Limitation:** for compute reasons the five-seed evaluation uses
+  checkpoints {1, 2, 5, 10} (see `PHASE7_RESULTS.md`). On the diagnostic
+  pairs, epoch 20 was the best checkpoint by more than 0.005 J only on UNSW
+  Analysis–DoS (banks and OpenSATM).
+
 ### Revision-1 issues unchanged
 
 A4 (zcal floor inconsistent between 51 and 53) is superseded by A7. The
@@ -716,7 +804,7 @@ is read.
 | R2.1 | 3 | the perturbation changed 0.06–8.8% of Unknown decisions on average, up to 86.5%; order dependence up to 68.6% | confirmed |
 | R2.2 | 4 | legacy zcal parameters differ by ≤ 5.4e-4 in z; mean metric changes small, single-configuration changes up to 19.1 points of recall | confirmed; tie explanation plausible |
 | R2.3 | 5 | banks are 63–100% saturated; zcal gives 0–6.4% recall for single-stage banks; no score type is best everywhere (single-stage banks: Platt best on 2 pairs, unclipped on 2, clipped on 1, ties on 2) | confirmed |
-| R2.4 | 6 | epoch 1 or 2 kept on every track; later checkpoints gain ≤ 0.007 J on six pairs, up to 0.049 on UNSW Analysis–DoS | confirmed for 1–20 epochs |
+| R2.4 | 6 | the early-stopping rule kept epoch 1 or 2 everywhere; the best validation checkpoint is > 0.005 J higher on 5 of 21 tracks (UNSW Analysis–DoS, Backdoor–Exploits), +0.004 to +0.054 known-attack F1 at 9–15× training time (`EPOCH_SELECTION.md`) | confirmed for 1–20 epochs |
 | R2.5 | 8 | coordinate search gains ≤ 0.073 selection-half J | confirmed for this search space |
 | R2.6 | 10 | no system dominates; XGB continuous has the best mean unknown recall (87.2%), TM banks (best mechanism) second (83.0%); continuous trees lead on known-attack F1 | confirmed on 7 pairs × 3 seeds |
 | R2.7 | 7 | matched vs model-specific data changes TM unknown recall by up to 24 points on CICIDS2017 and up to 18 points on UNSW-NB15, with the sign differing by pair and system; the seed SDs are often of similar size | confirmed |

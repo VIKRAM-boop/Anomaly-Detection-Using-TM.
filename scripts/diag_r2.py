@@ -334,6 +334,50 @@ def best(rows, archs=None, mechs=None):
     return max(sc) if sc else (float("nan"), None)
 
 
+def best_at(rows, budget, archs=None):
+    """Fallback selector (revision 3, Task 1c): the best decision that is
+    FEASIBLE at this budget, by mean selection-half J at this budget. Uses
+    only the selection half (cal known rows, sel pseudo-unknown rows) of the
+    same model, so no reported (rep) row influences it."""
+    sc = []
+    for d in decision_keys(rows):
+        if archs is not None and d[1] not in archs:
+            continue
+        sel = [r for r in rows if (r["mech"], r["arch"], r["rule"]) == d and r["half"] == "sel"
+               and abs(r["budget"] - budget) < 1e-9]
+        if not sel or not all(r["feasible"] for r in sel):
+            continue
+        J = float(np.mean([r["J"] for r in sel]))
+        if np.isfinite(J):
+            sc.append((J, d))
+    return max(sc) if sc else (float("nan"), None)
+
+
+def seed_report(rows, dec, archs=None):
+    """summary() of the selected decision for one seed, with infeasible
+    budgets handled explicitly: status 'primary' (selected decision
+    feasible), 'fallback' (infeasible; replaced by best_at() on this seed's
+    selection half; the replacement is recorded) or 'failed' (no feasible
+    decision at that budget)."""
+    rep = summary(rows, dec) if dec else {}
+    for b in BUDGETS:
+        k = f"{b:.2f}"
+        r = rep.get(k)
+        if r is not None and r.get("feasible"):
+            r["status"] = "primary"
+            continue
+        J, fb = best_at(rows, b, archs)
+        if fb is None:
+            rep[k] = {"feasible": False, "status": "failed", "primary_decision": list(dec) if dec else None}
+            continue
+        rf = summary(rows, fb)[k]
+        rf.update({"status": "fallback", "fallback_decision": list(fb), "fallback_J_sel": J,
+                   "primary_decision": list(dec) if dec else None,
+                   "primary_min_rejected": (r or {}).get("min_rejected")})
+        rep[k] = rf
+    return rep
+
+
 def summary(rows, dec, half="rep"):
     """Per budget: mean over directions of every metric, plus per-direction
     pseudo-unknown recall."""

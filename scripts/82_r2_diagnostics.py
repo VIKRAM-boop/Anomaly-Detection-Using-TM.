@@ -498,7 +498,7 @@ def stage_final(ds, Pp):
             per_seed = {}
             for seed in SEEDS3:
                 e = tm_rows[(tg, seed)]
-                per_seed[seed] = {"report": r2.summary(e["rows"], dec), "train_s": e["train_s"],
+                per_seed[seed] = {"report": r2.seed_report(e["rows"], dec, archs), "train_s": e["train_s"],
                                   "size_compact": e["size_compact"], "sat_known": e["sat_rep"],
                                   "sat_pu": e["sat_pu_rep"], "n_rows": e["n_rows"]}
                 if "native" in e:
@@ -508,12 +508,17 @@ def stage_final(ds, Pp):
         for kind in ("rf", "xgb"):
             for rep in ("boolean", "continuous"):
                 tr = tree_res[(variant, kind, rep)]
-                per_seed = {s: {"report": r2.summary(v["rows"], tr["decision"]), "train_s": v["train_s"],
+                per_seed = {s: {"report": r2.seed_report(v["rows"], tr["decision"]), "train_s": v["train_s"],
                                 "size_compact": v["size_compact"]} for s, v in tr["seeds"].items()}
                 systems[f"{variant}|{kind.upper()}_{rep}"] = {"decision": tr["decision"], "cfg": tr["cfg"],
                                                               "J_sel": tr["J_sel"], "per_seed": per_seed,
                                                               "agg": aggregate(per_seed)}
     out["systems"] = systems
+    # revision 3: every decision's direction-averaged rows per model and seed, so that aggregates and
+    # fallbacks can be recomputed without retraining
+    out["rows_compact"] = {f"{tg}|{seed}": r2.compact(e["rows"]) for (tg, seed), e in tm_rows.items()}
+    out["rows_compact"].update({f"{v}|{k}_{rp}|{s}": r2.compact(x["rows"])
+                                for (v, k, rp), tr in tree_res.items() for s, x in tr["seeds"].items()})
     out["encoder_bytes_boolean"] = enc_b
     # Task 9 on the matched seed-42 banks and mc: every decision mechanism, best mech/rule each
     out["mechanisms"] = mechanism_table(tm_rows[(("m_banks", SEED))]["rows"], tm_rows[(("m_mc", SEED))]["rows"])
@@ -535,13 +540,36 @@ def mechanism_table(bank_rows, mc_rows):
 
 
 def aggregate(per_seed):
+    """Across seeds, per budget. Revision 3 (Task 1): no run is dropped
+    silently. Every seed has a status: 'primary' (selected decision feasible),
+    'fallback' (infeasible; replaced by the best feasible decision on that
+    seed's own selection half, see diag_r2.seed_report) or 'failed'.
+      mean/sd over all seeds that have a result (primary + fallback);
+      complete = no seed failed;
+      'primary_only' = mean/sd over the primary seeds alone, with their count.
+    np.mean/np.std (not nan-) are used, so an undefined metric stays
+    undefined instead of being averaged over fewer seeds."""
     agg = {}
     for b in ("0.01", "0.05", "0.10"):
-        reps = [v["report"].get(b) for v in per_seed.values() if v["report"].get(b)]
-        if not reps:
-            continue
-        agg[b] = {k: [float(np.nanmean([r[k] for r in reps])), float(np.nanstd([r[k] for r in reps]))]
-                  for k in r2.KEYS if all(k in r for r in reps)}
+        st = {s: (v["report"].get(b) or {"feasible": False, "status": "failed"}) for s, v in per_seed.items()}
+        status = {s: r.get("status", "primary" if r.get("feasible") else "failed") for s, r in st.items()}
+        used = [r for s, r in st.items() if status[s] in ("primary", "fallback")]
+        prim = [r for s, r in st.items() if status[s] == "primary"]
+
+        def ms(R):
+            return {k: [float(np.mean([r[k] for r in R])), float(np.std([r[k] for r in R]))]
+                    for k in r2.KEYS if R and all(k in r for r in R)}
+        a = ms(used)
+        a["n_seeds"] = len(st)
+        a["n_primary"] = sum(x == "primary" for x in status.values())
+        a["n_fallback"] = sum(x == "fallback" for x in status.values())
+        a["n_failed"] = sum(x == "failed" for x in status.values())
+        a["complete"] = a["n_failed"] == 0
+        a["status_by_seed"] = {str(s): x for s, x in status.items()}
+        a["fallback_decisions"] = {str(s): r.get("fallback_decision") for s, r in st.items()
+                                   if status[s] == "fallback"}
+        a["primary_only"] = {**ms(prim), "n": len(prim)}
+        agg[b] = a
     agg["train_s"] = float(np.mean([v["train_s"] for v in per_seed.values()]))
     agg["size_compact"] = float(np.mean([v["size_compact"] for v in per_seed.values()]))
     nat = [v["native"] for v in per_seed.values() if "native" in v]

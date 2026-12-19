@@ -20,197 +20,199 @@ Pairs: the revision-1 pair plus new pairs chosen from Phase 6's stored INNER res
 
 A = corrected (original scores, corrected calibrators); B = Phase 6's jittered scores with corrected calibrators; C = Phase 6 exactly (jittered scores, legacy calibrators). Phase 6's layout: calibration on the whole known validation array at 5%. Shares of rows whose decision differs; mean and maximum over every grid configuration of the pair (24 TM configurations: 8 bank and 4 mc grid points, two sampling variants). 'order dep.' = share of pseudo-unknown decisions of C that change when the pseudo-unknown array is permuted (the jitter is drawn per array position).
 
-| pair | track | mech/arch/rule | class ties (val) mean/max % | closed class changed (val) % | Unknown decision changed A↔B (val) % | A↔B (pseudo-unk.) % | A↔C (pseudo-unk.) % | order dep. of C % | known rej. A / C % |
-|---|---|---|---|---|---|---|---|---|---|
-| CIC BruteForce–DDoS | banks | clipped/single_banks/classcond | 2.56 / 14.98 | 1.29 / 7.60 | 2.99 / 5.33 | 3.15 / 12.91 | 3.15 / 12.91 | 2.07 / 12.30 | 3.89 / 8.51 |
-| CIC BruteForce–DDoS | banks | clipped/single_banks/global | 2.56 / 14.98 | 1.29 / 7.60 | 2.60 / 4.92 | 0.82 / 7.70 | 0.82 / 7.73 | 0.52 / 3.48 | 2.40 / 5.00 |
-| CIC BruteForce–DDoS | banks | clipped/single_banks/margin | 2.56 / 14.98 | 1.29 / 7.60 | 1.62 / 5.00 | 0.54 / 5.45 | 0.54 / 5.46 | 0.23 / 3.60 | 3.38 / 5.00 |
-| CIC BruteForce–DDoS | banks | clipped/two_stage/classcond | 12.74 / 26.60 | 1.16 / 7.54 | 4.50 / 5.00 | 2.82 / 8.07 | 2.81 / 8.07 | 7.47 / 38.92 | 0.88 / 8.35 |
-| CIC BruteForce–DDoS | banks | clipped/two_stage/global | 12.74 / 26.60 | 1.16 / 7.54 | 4.22 / 5.00 | 1.86 / 8.14 | 1.86 / 8.14 | 7.12 / 38.92 | 0.86 / 5.00 |
-| CIC BruteForce–DDoS | banks | clipped/two_stage/margin | 12.74 / 26.60 | 1.16 / 7.54 | 1.32 / 5.00 | 1.31 / 13.37 | 1.32 / 13.38 | 4.20 / 38.92 | 3.84 / 5.00 |
-| CIC BruteForce–DDoS | banks | unclipped/single_banks/classcond | 2.57 / 14.98 | 1.30 / 7.60 | 1.65 / 3.70 | 15.75 / 57.19 | 15.75 / 57.19 | 0.47 / 6.83 | 3.99 / 8.77 |
-| CIC BruteForce–DDoS | banks | unclipped/single_banks/global | 2.57 / 14.98 | 1.30 / 7.60 | 2.48 / 4.92 | 0.50 / 5.09 | 0.50 / 5.11 | 0.16 / 1.56 | 2.52 / 5.00 |
-| CIC BruteForce–DDoS | banks | unclipped/single_banks/margin | 2.57 / 14.98 | 1.30 / 7.60 | 1.52 / 5.00 | 0.30 / 2.19 | 0.30 / 2.19 | 0.13 / 2.13 | 3.48 / 5.00 |
-| CIC BruteForce–DDoS | banks | unclipped/two_stage/classcond | 3.72 / 17.49 | 1.07 / 7.54 | 1.61 / 4.60 | 2.09 / 7.38 | 2.13 / 7.38 | 3.97 / 38.92 | 4.12 / 8.35 |
-| CIC BruteForce–DDoS | banks | unclipped/two_stage/global | 3.72 / 17.49 | 1.07 / 7.54 | 1.98 / 4.95 | 0.75 / 4.30 | 0.77 / 4.31 | 3.96 / 38.92 | 3.11 / 5.00 |
-| CIC BruteForce–DDoS | banks | unclipped/two_stage/margin | 3.72 / 17.49 | 1.07 / 7.54 | 1.11 / 5.00 | 0.92 / 4.30 | 0.95 / 4.31 | 3.96 / 38.92 | 4.02 / 5.00 |
-| CIC BruteForce–DDoS | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 1.05 / 2.77 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.43 / 5.00 |
-| CIC BruteForce–DDoS | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.56 / 2.64 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.44 / 5.00 |
-| CIC BruteForce–DDoS | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.25 / 1.39 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.74 / 5.00 |
-| CIC BruteForce–DDoS | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.18 / 1.00 | 1.92 / 6.10 | 0.06 / 0.65 | 0.06 / 0.65 | 3.98 / 38.92 | 4.21 / 5.00 |
-| CIC BruteForce–DDoS | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.18 / 1.00 | 1.01 / 3.43 | 0.02 / 0.23 | 0.02 / 0.23 | 3.97 / 38.92 | 4.08 / 5.00 |
-| CIC BruteForce–DDoS | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.18 / 1.00 | 0.62 / 4.51 | 0.00 / 0.00 | 0.00 / 0.00 | 3.96 / 38.92 | 4.39 / 5.00 |
-| CIC BruteForce–DDoS | mc | clipped/single_mc/classcond | 4.05 / 12.21 | 2.13 / 6.14 | 2.91 / 6.73 | 5.09 / 16.96 | 5.09 / 16.96 | 3.40 / 8.53 | 4.30 / 5.13 |
-| CIC BruteForce–DDoS | mc | clipped/single_mc/global | 4.05 / 12.21 | 2.13 / 6.14 | 2.29 / 5.00 | 1.40 / 4.04 | 1.40 / 4.04 | 0.35 / 2.77 | 2.71 / 5.00 |
-| CIC BruteForce–DDoS | mc | clipped/single_mc/margin | 4.05 / 12.21 | 2.13 / 6.14 | 2.12 / 5.00 | 0.10 / 0.33 | 0.10 / 0.33 | 0.00 / 0.00 | 2.88 / 5.00 |
-| CIC BruteForce–DDoS | mc | unclipped/single_mc/classcond | 4.05 / 12.21 | 2.13 / 6.14 | 1.94 / 6.40 | 17.91 / 86.52 | 17.91 / 86.52 | 0.50 / 1.62 | 4.16 / 5.13 |
-| CIC BruteForce–DDoS | mc | unclipped/single_mc/global | 4.05 / 12.21 | 2.13 / 6.14 | 2.29 / 5.00 | 1.40 / 4.04 | 1.40 / 4.04 | 0.35 / 2.77 | 2.71 / 5.00 |
-| CIC BruteForce–DDoS | mc | unclipped/single_mc/margin | 4.05 / 12.21 | 2.13 / 6.14 | 2.13 / 5.00 | 0.13 / 0.50 | 0.13 / 0.50 | 0.00 / 0.00 | 2.87 / 5.00 |
-| CIC BruteForce–DDoS | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 1.15 / 2.02 | 0.03 / 0.13 | 0.03 / 0.13 | 0.05 / 0.24 | 4.51 / 5.00 |
-| CIC BruteForce–DDoS | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.87 / 1.67 | 0.10 / 0.40 | 0.10 / 0.40 | 0.05 / 0.28 | 4.13 / 5.00 |
-| CIC BruteForce–DDoS | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.05 / 0.20 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.95 / 5.00 |
-| CIC DDoS–PortScan | banks | clipped/single_banks/classcond | 0.25 / 2.22 | 0.13 / 1.11 | 1.81 / 3.19 | 1.58 / 3.75 | 1.58 / 3.75 | 0.92 / 5.77 | 3.58 / 11.75 |
-| CIC DDoS–PortScan | banks | clipped/single_banks/global | 0.25 / 2.22 | 0.13 / 1.11 | 1.43 / 3.18 | 0.67 / 3.48 | 0.67 / 3.48 | 1.13 / 6.86 | 3.57 / 5.00 |
-| CIC DDoS–PortScan | banks | clipped/single_banks/margin | 0.25 / 2.22 | 0.13 / 1.11 | 0.54 / 2.78 | 0.15 / 1.77 | 0.15 / 1.77 | 0.07 / 0.97 | 4.45 / 5.00 |
-| CIC DDoS–PortScan | banks | clipped/two_stage/classcond | 20.84 / 46.62 | 0.55 / 6.63 | 5.02 / 5.44 | 4.60 / 30.42 | 4.61 / 30.68 | 5.23 / 44.93 | 0.72 / 5.52 |
-| CIC DDoS–PortScan | banks | clipped/two_stage/global | 20.84 / 46.62 | 0.55 / 6.63 | 4.37 / 4.99 | 4.26 / 29.85 | 4.28 / 30.11 | 5.23 / 44.93 | 0.83 / 5.00 |
-| CIC DDoS–PortScan | banks | clipped/two_stage/margin | 20.84 / 46.62 | 0.55 / 6.63 | 1.70 / 4.87 | 2.29 / 28.39 | 2.31 / 28.64 | 5.23 / 44.93 | 3.55 / 5.00 |
-| CIC DDoS–PortScan | banks | unclipped/single_banks/classcond | 0.25 / 2.22 | 0.13 / 1.11 | 0.27 / 0.72 | 0.71 / 3.81 | 0.71 / 3.81 | 0.00 / 0.01 | 4.81 / 11.75 |
-| CIC DDoS–PortScan | banks | unclipped/single_banks/global | 0.25 / 2.22 | 0.13 / 1.11 | 0.65 / 2.84 | 0.52 / 5.81 | 0.53 / 5.81 | 0.00 / 0.02 | 4.35 / 5.00 |
-| CIC DDoS–PortScan | banks | unclipped/single_banks/margin | 0.25 / 2.22 | 0.13 / 1.11 | 0.43 / 2.78 | 0.21 / 1.67 | 0.22 / 1.67 | 0.07 / 0.97 | 4.57 / 5.00 |
-| CIC DDoS–PortScan | banks | unclipped/two_stage/classcond | 4.25 / 26.44 | 0.50 / 6.63 | 0.35 / 1.47 | 2.78 / 28.48 | 2.83 / 28.73 | 5.23 / 44.93 | 4.82 / 5.52 |
-| CIC DDoS–PortScan | banks | unclipped/two_stage/global | 4.25 / 26.44 | 0.50 / 6.63 | 0.57 / 4.09 | 2.66 / 29.15 | 2.71 / 29.40 | 5.23 / 44.93 | 4.68 / 5.00 |
-| CIC DDoS–PortScan | banks | unclipped/two_stage/margin | 4.25 / 26.44 | 0.50 / 6.63 | 0.54 / 4.06 | 2.60 / 28.39 | 2.64 / 28.64 | 5.23 / 44.93 | 4.72 / 5.00 |
-| CIC DDoS–PortScan | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.01 | 0.89 / 4.32 | 1.63 / 19.15 | 1.63 / 19.15 | 2.84 / 35.87 | 4.16 / 5.00 |
-| CIC DDoS–PortScan | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.01 | 0.60 / 3.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.40 / 5.00 |
-| CIC DDoS–PortScan | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.01 | 0.39 / 3.22 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.61 / 5.00 |
-| CIC DDoS–PortScan | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.50 / 6.57 | 0.18 / 0.66 | 0.03 / 0.18 | 0.03 / 0.18 | 5.23 / 44.93 | 4.87 / 5.00 |
-| CIC DDoS–PortScan | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.50 / 6.57 | 0.24 / 0.96 | 0.03 / 0.30 | 0.03 / 0.30 | 5.23 / 44.93 | 4.77 / 5.00 |
-| CIC DDoS–PortScan | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.50 / 6.57 | 0.06 / 0.50 | 0.00 / 0.00 | 0.00 / 0.00 | 5.23 / 44.93 | 4.95 / 5.00 |
-| CIC DDoS–PortScan | mc | clipped/single_mc/classcond | 1.58 / 9.88 | 0.83 / 5.12 | 2.61 / 3.66 | 2.42 / 3.67 | 2.42 / 3.67 | 3.09 / 11.72 | 3.06 / 14.70 |
-| CIC DDoS–PortScan | mc | clipped/single_mc/global | 1.58 / 9.88 | 0.83 / 5.12 | 1.64 / 3.61 | 0.92 / 3.46 | 0.93 / 3.47 | 1.74 / 7.28 | 3.36 / 5.00 |
-| CIC DDoS–PortScan | mc | clipped/single_mc/margin | 1.58 / 9.88 | 0.83 / 5.12 | 1.44 / 5.00 | 1.01 / 8.04 | 1.01 / 8.05 | 2.78 / 22.24 | 3.56 / 5.00 |
-| CIC DDoS–PortScan | mc | unclipped/single_mc/classcond | 1.58 / 9.88 | 0.83 / 5.12 | 0.51 / 0.87 | 0.76 / 1.35 | 0.76 / 1.35 | 1.69 / 11.72 | 4.71 / 14.70 |
-| CIC DDoS–PortScan | mc | unclipped/single_mc/global | 1.58 / 9.88 | 0.83 / 5.12 | 0.69 / 2.06 | 4.37 / 34.47 | 4.37 / 34.47 | 0.97 / 7.46 | 4.31 / 5.00 |
-| CIC DDoS–PortScan | mc | unclipped/single_mc/margin | 1.58 / 9.88 | 0.83 / 5.12 | 1.33 / 5.00 | 0.44 / 2.77 | 0.44 / 2.77 | 0.00 / 0.02 | 3.67 / 5.00 |
-| CIC DDoS–PortScan | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.64 / 1.78 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.01 | 4.45 / 5.00 |
-| CIC DDoS–PortScan | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.38 / 1.42 | 0.00 / 0.03 | 0.01 / 0.03 | 0.01 / 0.08 | 4.62 / 5.00 |
-| CIC DDoS–PortScan | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.02 / 0.11 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.98 / 5.00 |
-| CIC DoS–PortScan | banks | clipped/single_banks/classcond | 2.97 / 38.88 | 1.91 / 25.25 | 2.70 / 4.62 | 3.21 / 23.51 | 3.94 / 23.51 | 5.50 / 64.42 | 2.96 / 5.58 |
-| CIC DoS–PortScan | banks | clipped/single_banks/global | 2.97 / 38.88 | 1.91 / 25.25 | 2.82 / 4.98 | 1.91 / 8.79 | 1.91 / 8.79 | 6.83 / 66.72 | 2.18 / 5.00 |
-| CIC DoS–PortScan | banks | clipped/single_banks/margin | 2.97 / 38.88 | 1.91 / 25.25 | 1.40 / 5.00 | 3.71 / 35.39 | 3.71 / 35.39 | 6.35 / 68.55 | 3.60 / 5.00 |
-| CIC DoS–PortScan | banks | clipped/two_stage/classcond | 33.25 / 63.48 | 2.28 / 34.32 | 2.85 / 5.00 | 3.93 / 51.79 | 4.10 / 52.20 | 6.35 / 50.20 | 2.33 / 5.20 |
-| CIC DoS–PortScan | banks | clipped/two_stage/global | 33.25 / 63.48 | 2.28 / 34.32 | 2.99 / 5.32 | 4.36 / 51.79 | 4.52 / 52.20 | 6.46 / 50.20 | 2.24 / 5.00 |
-| CIC DoS–PortScan | banks | clipped/two_stage/margin | 33.25 / 63.48 | 2.28 / 34.32 | 1.82 / 5.00 | 4.20 / 51.79 | 4.37 / 52.20 | 6.35 / 50.20 | 3.35 / 5.00 |
-| CIC DoS–PortScan | banks | unclipped/single_banks/classcond | 2.97 / 38.88 | 1.91 / 25.25 | 1.22 / 4.62 | 0.93 / 6.90 | 1.81 / 14.95 | 4.04 / 64.42 | 4.41 / 5.58 |
-| CIC DoS–PortScan | banks | unclipped/single_banks/global | 2.97 / 38.88 | 1.91 / 25.25 | 1.46 / 4.98 | 1.50 / 8.79 | 1.50 / 8.79 | 5.18 / 66.72 | 3.54 / 5.00 |
-| CIC DoS–PortScan | banks | unclipped/single_banks/margin | 2.97 / 38.88 | 1.91 / 25.25 | 1.27 / 5.00 | 3.92 / 35.39 | 3.92 / 35.39 | 6.26 / 68.55 | 3.73 / 5.00 |
-| CIC DoS–PortScan | banks | unclipped/two_stage/classcond | 10.86 / 47.93 | 2.25 / 34.32 | 0.30 / 2.42 | 3.73 / 51.79 | 3.90 / 52.20 | 6.35 / 50.20 | 4.90 / 5.20 |
-| CIC DoS–PortScan | banks | unclipped/two_stage/global | 10.86 / 47.93 | 2.25 / 34.32 | 0.63 / 5.32 | 4.17 / 51.79 | 4.33 / 52.20 | 6.46 / 50.20 | 4.60 / 5.00 |
-| CIC DoS–PortScan | banks | unclipped/two_stage/margin | 10.86 / 47.93 | 2.25 / 34.32 | 0.60 / 5.00 | 4.02 / 51.79 | 4.18 / 52.20 | 6.35 / 50.20 | 4.57 / 5.00 |
-| CIC DoS–PortScan | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.44 / 2.38 | 0.38 / 4.06 | 0.38 / 4.06 | 0.89 / 14.25 | 4.70 / 5.00 |
-| CIC DoS–PortScan | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.25 / 1.15 | 0.10 / 1.64 | 0.10 / 1.64 | 0.38 / 6.10 | 4.75 / 5.00 |
-| CIC DoS–PortScan | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.13 / 1.08 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.87 / 5.00 |
-| CIC DoS–PortScan | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 1.96 / 29.92 | 0.20 / 0.81 | 0.09 / 1.34 | 0.09 / 1.35 | 6.20 / 50.20 | 4.87 / 5.00 |
-| CIC DoS–PortScan | banks | zcal/two_stage/global | 0.00 / 0.00 | 1.96 / 29.92 | 0.28 / 1.77 | 0.03 / 0.41 | 0.03 / 0.41 | 6.20 / 50.20 | 4.76 / 5.00 |
-| CIC DoS–PortScan | banks | zcal/two_stage/margin | 0.00 / 0.00 | 1.96 / 29.92 | 0.06 / 0.30 | 0.00 / 0.00 | 0.00 / 0.00 | 6.20 / 50.20 | 4.97 / 5.00 |
-| CIC DoS–PortScan | mc | clipped/single_mc/classcond | 0.60 / 2.46 | 0.32 / 1.24 | 2.48 / 3.73 | 6.68 / 41.75 | 6.68 / 41.75 | 11.36 / 56.37 | 3.28 / 5.00 |
-| CIC DoS–PortScan | mc | clipped/single_mc/global | 0.60 / 2.46 | 0.32 / 1.24 | 2.44 / 3.26 | 3.84 / 13.71 | 3.84 / 13.71 | 14.72 / 63.22 | 2.56 / 5.00 |
-| CIC DoS–PortScan | mc | clipped/single_mc/margin | 0.60 / 2.46 | 0.32 / 1.24 | 1.24 / 2.69 | 0.28 / 1.12 | 0.28 / 1.12 | 0.26 / 1.76 | 3.76 / 5.00 |
-| CIC DoS–PortScan | mc | unclipped/single_mc/classcond | 0.60 / 2.46 | 0.32 / 1.24 | 1.19 / 3.73 | 6.24 / 41.75 | 6.24 / 41.75 | 9.79 / 56.37 | 4.55 / 5.00 |
-| CIC DoS–PortScan | mc | unclipped/single_mc/global | 0.60 / 2.46 | 0.32 / 1.24 | 1.24 / 2.40 | 3.43 / 13.71 | 3.43 / 13.71 | 13.09 / 63.22 | 3.76 / 5.00 |
-| CIC DoS–PortScan | mc | unclipped/single_mc/margin | 0.60 / 2.46 | 0.32 / 1.24 | 0.77 / 2.54 | 0.14 / 0.91 | 0.14 / 0.91 | 0.22 / 1.76 | 4.23 / 5.00 |
-| CIC DoS–PortScan | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.65 / 1.94 | 0.04 / 0.17 | 0.04 / 0.17 | 0.01 / 0.12 | 4.41 / 5.00 |
-| CIC DoS–PortScan | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.23 / 0.97 | 0.10 / 0.61 | 0.10 / 0.61 | 0.00 / 0.00 | 4.77 / 5.00 |
-| CIC DoS–PortScan | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.31 / 1.92 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.69 / 5.00 |
-| UNSW Analysis–DoS | banks | clipped/single_banks/classcond | 0.36 / 1.20 | 0.18 / 0.61 | 3.67 / 8.90 | 17.09 / 65.43 | 17.09 / 65.43 | 1.03 / 7.00 | 4.34 / 5.00 |
-| UNSW Analysis–DoS | banks | clipped/single_banks/global | 0.36 / 1.20 | 0.18 / 0.61 | 0.29 / 1.26 | 1.68 / 17.94 | 1.68 / 17.94 | 1.24 / 8.21 | 4.71 / 5.00 |
-| UNSW Analysis–DoS | banks | clipped/single_banks/margin | 0.36 / 1.20 | 0.18 / 0.61 | 0.26 / 1.30 | 0.91 / 5.12 | 0.92 / 5.12 | 0.92 / 5.72 | 4.73 / 5.00 |
-| UNSW Analysis–DoS | banks | clipped/two_stage/classcond | 10.00 / 32.85 | 0.26 / 1.02 | 7.58 / 8.63 | 45.93 / 64.09 | 45.93 / 64.09 | 1.25 / 7.08 | 4.70 / 5.00 |
-| UNSW Analysis–DoS | banks | clipped/two_stage/global | 10.00 / 32.85 | 0.26 / 1.02 | 0.56 / 1.98 | 1.97 / 5.74 | 1.97 / 5.74 | 1.63 / 5.99 | 4.60 / 5.00 |
-| UNSW Analysis–DoS | banks | clipped/two_stage/margin | 10.00 / 32.85 | 0.26 / 1.02 | 0.24 / 1.10 | 1.89 / 9.48 | 1.90 / 9.48 | 1.09 / 5.91 | 4.90 / 5.00 |
-| UNSW Analysis–DoS | banks | unclipped/single_banks/classcond | 0.20 / 0.81 | 0.10 / 0.40 | 1.08 / 3.35 | 0.12 / 0.58 | 0.12 / 0.58 | 0.82 / 6.81 | 3.98 / 5.00 |
-| UNSW Analysis–DoS | banks | unclipped/single_banks/global | 0.20 / 0.81 | 0.10 / 0.40 | 0.31 / 0.76 | 1.35 / 9.21 | 1.36 / 9.24 | 0.74 / 3.11 | 4.69 / 5.00 |
-| UNSW Analysis–DoS | banks | unclipped/single_banks/margin | 0.20 / 0.81 | 0.10 / 0.40 | 0.23 / 1.30 | 0.57 / 3.02 | 0.58 / 3.06 | 0.58 / 2.65 | 4.77 / 5.00 |
-| UNSW Analysis–DoS | banks | unclipped/two_stage/classcond | 1.07 / 5.83 | 0.20 / 1.02 | 0.55 / 2.12 | 0.90 / 5.19 | 0.90 / 5.19 | 1.01 / 6.85 | 4.59 / 5.00 |
-| UNSW Analysis–DoS | banks | unclipped/two_stage/global | 1.07 / 5.83 | 0.20 / 1.02 | 0.26 / 1.40 | 1.89 / 9.62 | 1.90 / 9.62 | 0.68 / 2.76 | 4.91 / 5.00 |
-| UNSW Analysis–DoS | banks | unclipped/two_stage/margin | 1.07 / 5.83 | 0.20 / 1.02 | 0.23 / 1.10 | 1.60 / 9.62 | 1.60 / 9.62 | 0.55 / 2.68 | 4.91 / 5.00 |
-| UNSW Analysis–DoS | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.01 | 0.47 / 2.31 | 0.85 / 10.00 | 0.85 / 10.00 | 0.10 / 1.17 | 4.59 / 5.00 |
-| UNSW Analysis–DoS | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.01 | 0.95 / 3.93 | 0.05 / 0.38 | 0.05 / 0.45 | 0.06 / 0.58 | 4.04 / 5.00 |
-| UNSW Analysis–DoS | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.01 | 0.28 / 4.19 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.72 / 5.00 |
-| UNSW Analysis–DoS | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.14 / 0.95 | 0.80 / 4.45 | 0.25 / 1.17 | 0.25 / 1.17 | 0.37 / 2.41 | 4.23 / 5.00 |
-| UNSW Analysis–DoS | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.14 / 0.95 | 0.58 / 3.55 | 0.11 / 0.93 | 0.11 / 0.93 | 0.31 / 1.83 | 4.44 / 5.00 |
-| UNSW Analysis–DoS | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.14 / 0.95 | 0.33 / 4.66 | 0.11 / 0.79 | 0.11 / 0.79 | 0.18 / 1.83 | 4.69 / 5.00 |
-| UNSW Analysis–DoS | mc | clipped/single_mc/classcond | 0.23 / 0.62 | 0.12 / 0.35 | 5.67 / 9.55 | 30.29 / 69.62 | 30.29 / 69.62 | 1.18 / 3.31 | 3.89 / 5.00 |
-| UNSW Analysis–DoS | mc | clipped/single_mc/global | 0.23 / 0.62 | 0.12 / 0.35 | 0.20 / 0.57 | 0.65 / 1.65 | 0.67 / 1.68 | 0.89 / 3.11 | 4.80 / 5.00 |
-| UNSW Analysis–DoS | mc | clipped/single_mc/margin | 0.23 / 0.62 | 0.12 / 0.35 | 0.23 / 0.48 | 2.26 / 8.80 | 2.26 / 8.87 | 0.70 / 2.18 | 4.77 / 5.00 |
-| UNSW Analysis–DoS | mc | unclipped/single_mc/classcond | 0.20 / 0.62 | 0.11 / 0.35 | 1.64 / 2.40 | 0.78 / 3.20 | 0.78 / 3.20 | 1.16 / 3.31 | 3.59 / 5.00 |
-| UNSW Analysis–DoS | mc | unclipped/single_mc/global | 0.20 / 0.62 | 0.11 / 0.35 | 0.14 / 0.37 | 0.70 / 1.65 | 0.72 / 1.68 | 0.91 / 3.00 | 4.86 / 5.00 |
-| UNSW Analysis–DoS | mc | unclipped/single_mc/margin | 0.20 / 0.62 | 0.11 / 0.35 | 0.19 / 0.44 | 1.11 / 2.85 | 1.11 / 2.85 | 0.88 / 2.72 | 4.81 / 5.00 |
-| UNSW Analysis–DoS | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.87 / 2.63 | 0.40 / 1.68 | 0.40 / 1.68 | 0.37 / 1.60 | 4.41 / 5.00 |
-| UNSW Analysis–DoS | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.91 / 2.58 | 0.01 / 0.07 | 0.01 / 0.07 | 0.04 / 0.35 | 4.09 / 5.00 |
-| UNSW Analysis–DoS | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.13 / 0.76 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.87 / 5.00 |
-| UNSW Backdoor–Exploits | banks | clipped/single_banks/classcond | 0.30 / 0.98 | 0.15 / 0.49 | 4.91 / 9.45 | 27.02 / 62.20 | 27.02 / 62.20 | 1.59 / 7.13 | 4.24 / 5.00 |
-| UNSW Backdoor–Exploits | banks | clipped/single_banks/global | 0.30 / 0.98 | 0.15 / 0.49 | 0.44 / 4.30 | 0.71 / 3.39 | 0.71 / 3.39 | 1.34 / 4.69 | 4.56 / 5.00 |
-| UNSW Backdoor–Exploits | banks | clipped/single_banks/margin | 0.30 / 0.98 | 0.15 / 0.49 | 0.55 / 3.21 | 1.28 / 8.51 | 1.28 / 8.53 | 1.03 / 4.10 | 4.45 / 5.00 |
-| UNSW Backdoor–Exploits | banks | clipped/two_stage/classcond | 10.23 / 35.62 | 0.32 / 0.87 | 7.85 / 9.69 | 49.09 / 66.48 | 49.09 / 66.48 | 2.47 / 8.56 | 4.94 / 5.00 |
-| UNSW Backdoor–Exploits | banks | clipped/two_stage/global | 10.23 / 35.62 | 0.32 / 0.87 | 0.28 / 1.34 | 2.95 / 14.35 | 2.96 / 14.35 | 2.39 / 7.79 | 4.90 / 5.00 |
-| UNSW Backdoor–Exploits | banks | clipped/two_stage/margin | 10.23 / 35.62 | 0.32 / 0.87 | 0.23 / 1.17 | 2.54 / 12.24 | 2.57 / 12.24 | 1.53 / 8.32 | 4.94 / 5.00 |
-| UNSW Backdoor–Exploits | banks | unclipped/single_banks/classcond | 0.18 / 0.58 | 0.10 / 0.30 | 1.38 / 4.47 | 0.44 / 3.32 | 0.44 / 3.32 | 1.10 / 3.63 | 4.11 / 5.00 |
-| UNSW Backdoor–Exploits | banks | unclipped/single_banks/global | 0.18 / 0.58 | 0.10 / 0.30 | 0.45 / 4.30 | 0.70 / 4.05 | 0.71 / 4.07 | 0.72 / 3.84 | 4.55 / 5.00 |
-| UNSW Backdoor–Exploits | banks | unclipped/single_banks/margin | 0.18 / 0.58 | 0.10 / 0.30 | 0.54 / 3.21 | 1.02 / 4.77 | 1.03 / 4.84 | 0.93 / 3.74 | 4.46 / 5.00 |
-| UNSW Backdoor–Exploits | banks | unclipped/two_stage/classcond | 0.83 / 5.13 | 0.26 / 0.87 | 0.80 / 2.63 | 1.58 / 5.07 | 1.58 / 5.07 | 1.94 / 8.56 | 4.39 / 5.00 |
-| UNSW Backdoor–Exploits | banks | unclipped/two_stage/global | 0.83 / 5.13 | 0.26 / 0.87 | 0.28 / 1.34 | 2.80 / 14.35 | 2.82 / 14.35 | 1.46 / 7.79 | 4.91 / 5.00 |
-| UNSW Backdoor–Exploits | banks | unclipped/two_stage/margin | 0.83 / 5.13 | 0.26 / 0.87 | 0.26 / 1.25 | 3.02 / 12.53 | 3.05 / 12.55 | 1.65 / 7.90 | 4.90 / 5.00 |
-| UNSW Backdoor–Exploits | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.98 / 4.50 | 0.02 / 0.16 | 0.02 / 0.16 | 0.01 / 0.19 | 4.04 / 5.00 |
-| UNSW Backdoor–Exploits | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.00 | 1.44 / 4.47 | 0.01 / 0.23 | 0.01 / 0.23 | 0.00 / 0.04 | 3.56 / 5.00 |
-| UNSW Backdoor–Exploits | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.12 / 0.74 | 0.02 / 0.37 | 0.03 / 0.37 | 0.02 / 0.28 | 4.88 / 5.00 |
-| UNSW Backdoor–Exploits | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.19 / 0.79 | 0.52 / 3.02 | 0.26 / 2.91 | 0.26 / 2.91 | 1.03 / 7.26 | 4.53 / 5.00 |
-| UNSW Backdoor–Exploits | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.19 / 0.79 | 0.71 / 3.68 | 0.07 / 0.64 | 0.07 / 0.64 | 1.02 / 7.26 | 4.30 / 5.00 |
-| UNSW Backdoor–Exploits | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.19 / 0.79 | 0.21 / 1.78 | 0.10 / 0.71 | 0.10 / 0.71 | 1.02 / 7.26 | 4.84 / 5.00 |
-| UNSW Backdoor–Exploits | mc | clipped/single_mc/classcond | 0.24 / 0.65 | 0.12 / 0.32 | 3.90 / 8.49 | 13.14 / 53.44 | 13.14 / 53.44 | 1.40 / 3.42 | 3.40 / 5.00 |
-| UNSW Backdoor–Exploits | mc | clipped/single_mc/global | 0.24 / 0.65 | 0.12 / 0.32 | 0.53 / 1.95 | 1.44 / 4.68 | 1.44 / 4.68 | 1.64 / 4.76 | 4.47 / 5.00 |
-| UNSW Backdoor–Exploits | mc | clipped/single_mc/margin | 0.24 / 0.65 | 0.12 / 0.32 | 0.15 / 0.53 | 0.71 / 1.53 | 0.73 / 1.55 | 0.85 / 2.14 | 4.85 / 5.00 |
-| UNSW Backdoor–Exploits | mc | unclipped/single_mc/classcond | 0.22 / 0.65 | 0.11 / 0.32 | 1.82 / 3.67 | 0.61 / 2.20 | 0.61 / 2.20 | 1.11 / 2.14 | 3.75 / 5.00 |
-| UNSW Backdoor–Exploits | mc | unclipped/single_mc/global | 0.22 / 0.65 | 0.11 / 0.32 | 0.40 / 1.95 | 1.50 / 4.68 | 1.51 / 4.68 | 1.42 / 4.76 | 4.60 / 5.00 |
-| UNSW Backdoor–Exploits | mc | unclipped/single_mc/margin | 0.22 / 0.65 | 0.11 / 0.32 | 0.18 / 0.53 | 1.27 / 4.60 | 1.27 / 4.60 | 0.73 / 1.80 | 4.82 / 5.00 |
-| UNSW Backdoor–Exploits | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.57 / 2.61 | 0.07 / 0.20 | 0.07 / 0.20 | 0.04 / 0.13 | 4.56 / 5.00 |
-| UNSW Backdoor–Exploits | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.40 / 1.41 | 0.00 / 0.00 | 0.00 / 0.02 | 0.00 / 0.04 | 4.60 / 5.00 |
-| UNSW Backdoor–Exploits | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.04 / 0.18 | 0.02 / 0.07 | 0.02 / 0.07 | 0.02 / 0.08 | 4.96 / 5.00 |
-| UNSW DoS–Fuzzers | banks | clipped/single_banks/classcond | 0.41 / 1.42 | 0.21 / 0.71 | 4.34 / 8.55 | 20.43 / 63.98 | 20.43 / 63.98 | 0.98 / 3.75 | 3.62 / 5.00 |
-| UNSW DoS–Fuzzers | banks | clipped/single_banks/global | 0.41 / 1.42 | 0.21 / 0.71 | 0.39 / 1.70 | 0.93 / 4.25 | 0.93 / 4.25 | 0.99 / 5.03 | 4.61 / 5.00 |
-| UNSW DoS–Fuzzers | banks | clipped/single_banks/margin | 0.41 / 1.42 | 0.21 / 0.71 | 0.70 / 4.62 | 1.13 / 5.21 | 1.13 / 5.21 | 0.71 / 3.70 | 4.30 / 5.00 |
-| UNSW DoS–Fuzzers | banks | clipped/two_stage/classcond | 13.74 / 49.08 | 0.26 / 0.90 | 7.77 / 8.90 | 50.63 / 61.01 | 50.63 / 61.01 | 1.18 / 3.61 | 4.83 / 5.00 |
-| UNSW DoS–Fuzzers | banks | clipped/two_stage/global | 13.74 / 49.08 | 0.26 / 0.90 | 0.31 / 1.12 | 1.77 / 11.18 | 1.77 / 11.18 | 1.02 / 3.56 | 4.80 / 5.00 |
-| UNSW DoS–Fuzzers | banks | clipped/two_stage/margin | 13.74 / 49.08 | 0.26 / 0.90 | 0.16 / 0.71 | 1.46 / 5.42 | 1.46 / 5.42 | 0.94 / 3.20 | 4.91 / 5.00 |
-| UNSW DoS–Fuzzers | banks | unclipped/single_banks/classcond | 0.33 / 1.42 | 0.17 / 0.71 | 2.10 / 3.96 | 0.89 / 3.76 | 0.89 / 3.76 | 0.92 / 3.66 | 3.57 / 5.00 |
-| UNSW DoS–Fuzzers | banks | unclipped/single_banks/global | 0.33 / 1.42 | 0.17 / 0.71 | 0.38 / 1.70 | 1.04 / 7.63 | 1.04 / 7.63 | 0.61 / 3.66 | 4.62 / 5.00 |
-| UNSW DoS–Fuzzers | banks | unclipped/single_banks/margin | 0.33 / 1.42 | 0.17 / 0.71 | 0.73 / 4.62 | 1.45 / 9.02 | 1.45 / 9.02 | 0.63 / 3.56 | 4.27 / 5.00 |
-| UNSW DoS–Fuzzers | banks | unclipped/two_stage/classcond | 0.80 / 4.86 | 0.21 / 0.90 | 0.55 / 2.15 | 1.08 / 5.36 | 1.08 / 5.36 | 1.11 / 4.02 | 4.61 / 5.00 |
-| UNSW DoS–Fuzzers | banks | unclipped/two_stage/global | 0.80 / 4.86 | 0.21 / 0.90 | 0.17 / 1.12 | 1.56 / 11.18 | 1.56 / 11.18 | 0.77 / 3.75 | 4.93 / 5.00 |
-| UNSW DoS–Fuzzers | banks | unclipped/two_stage/margin | 0.80 / 4.86 | 0.21 / 0.90 | 0.15 / 0.71 | 1.30 / 5.42 | 1.30 / 5.42 | 0.91 / 3.02 | 4.91 / 5.00 |
-| UNSW DoS–Fuzzers | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 1.14 / 4.96 | 0.03 / 0.48 | 0.03 / 0.48 | 0.00 / 0.00 | 4.07 / 5.00 |
-| UNSW DoS–Fuzzers | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.00 | 1.53 / 4.58 | 0.00 / 0.02 | 0.00 / 0.02 | 0.00 / 0.00 | 3.47 / 5.00 |
-| UNSW DoS–Fuzzers | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.28 / 3.63 | 0.03 / 0.40 | 0.03 / 0.40 | 0.00 / 0.05 | 4.72 / 5.00 |
-| UNSW DoS–Fuzzers | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.11 / 0.87 | 0.59 / 2.86 | 0.87 / 9.46 | 0.87 / 9.46 | 0.55 / 2.38 | 4.62 / 5.00 |
-| UNSW DoS–Fuzzers | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.11 / 0.87 | 0.66 / 2.60 | 0.16 / 2.12 | 0.16 / 2.12 | 0.53 / 2.38 | 4.35 / 5.00 |
-| UNSW DoS–Fuzzers | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.11 / 0.87 | 0.16 / 1.08 | 0.17 / 0.78 | 0.17 / 0.78 | 0.52 / 2.38 | 4.89 / 5.00 |
-| UNSW DoS–Fuzzers | mc | clipped/single_mc/classcond | 0.24 / 0.58 | 0.13 / 0.32 | 4.24 / 9.15 | 25.45 / 70.68 | 25.45 / 70.68 | 1.03 / 1.69 | 4.15 / 5.00 |
-| UNSW DoS–Fuzzers | mc | clipped/single_mc/global | 0.24 / 0.58 | 0.13 / 0.32 | 0.13 / 0.44 | 0.84 / 1.98 | 0.84 / 1.98 | 0.78 / 1.37 | 4.87 / 5.00 |
-| UNSW DoS–Fuzzers | mc | clipped/single_mc/margin | 0.24 / 0.58 | 0.13 / 0.32 | 0.12 / 0.30 | 1.13 / 2.33 | 1.13 / 2.33 | 0.98 / 2.19 | 4.88 / 5.00 |
-| UNSW DoS–Fuzzers | mc | unclipped/single_mc/classcond | 0.23 / 0.58 | 0.12 / 0.32 | 1.38 / 2.99 | 0.42 / 0.80 | 0.42 / 0.80 | 0.99 / 1.69 | 4.18 / 5.00 |
-| UNSW DoS–Fuzzers | mc | unclipped/single_mc/global | 0.23 / 0.58 | 0.12 / 0.32 | 0.13 / 0.44 | 0.84 / 1.98 | 0.84 / 1.98 | 0.78 / 1.37 | 4.87 / 5.00 |
-| UNSW DoS–Fuzzers | mc | unclipped/single_mc/margin | 0.23 / 0.58 | 0.12 / 0.32 | 0.08 / 0.27 | 0.75 / 2.33 | 0.75 / 2.33 | 0.70 / 1.60 | 4.92 / 5.00 |
-| UNSW DoS–Fuzzers | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.02 | 0.71 / 3.34 | 0.47 / 3.13 | 0.47 / 3.13 | 0.20 / 1.33 | 4.62 / 5.00 |
-| UNSW DoS–Fuzzers | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.02 | 1.06 / 3.36 | 0.01 / 0.06 | 0.01 / 0.06 | 0.03 / 0.23 | 3.94 / 5.00 |
-| UNSW DoS–Fuzzers | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.02 | 0.04 / 0.25 | 0.07 / 0.27 | 0.07 / 0.27 | 0.02 / 0.09 | 4.96 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | clipped/single_banks/classcond | 0.42 / 2.91 | 0.21 / 1.48 | 5.21 / 9.27 | 23.50 / 66.75 | 23.50 / 66.75 | 0.87 / 5.70 | 4.00 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | clipped/single_banks/global | 0.42 / 2.91 | 0.21 / 1.48 | 0.84 / 3.92 | 1.23 / 9.87 | 1.25 / 9.97 | 1.15 / 6.33 | 4.16 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | clipped/single_banks/margin | 0.42 / 2.91 | 0.21 / 1.48 | 0.60 / 2.59 | 1.72 / 14.47 | 1.73 / 14.47 | 1.07 / 3.16 | 4.40 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | clipped/two_stage/classcond | 7.36 / 31.69 | 0.31 / 1.09 | 8.55 / 9.32 | 54.55 / 67.71 | 54.55 / 67.71 | 1.07 / 5.70 | 4.94 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | clipped/two_stage/global | 7.36 / 31.69 | 0.31 / 1.09 | 0.36 / 1.73 | 2.68 / 12.96 | 2.69 / 12.96 | 0.95 / 4.43 | 4.83 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | clipped/two_stage/margin | 7.36 / 31.69 | 0.31 / 1.09 | 0.39 / 1.57 | 2.85 / 16.55 | 2.86 / 16.60 | 0.67 / 4.43 | 4.76 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | unclipped/single_banks/classcond | 0.41 / 2.91 | 0.21 / 1.48 | 1.74 / 4.31 | 1.93 / 23.33 | 1.93 / 23.33 | 0.83 / 5.70 | 4.38 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | unclipped/single_banks/global | 0.41 / 2.91 | 0.21 / 1.48 | 0.83 / 3.92 | 1.11 / 10.32 | 1.12 / 10.32 | 1.07 / 5.70 | 4.17 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | unclipped/single_banks/margin | 0.41 / 2.91 | 0.21 / 1.48 | 0.65 / 2.59 | 2.46 / 14.73 | 2.48 / 14.73 | 0.87 / 3.16 | 4.35 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | unclipped/two_stage/classcond | 0.75 / 4.15 | 0.29 / 1.09 | 0.64 / 2.54 | 3.58 / 25.56 | 3.59 / 25.56 | 0.91 / 5.06 | 4.76 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | unclipped/two_stage/global | 0.75 / 4.15 | 0.29 / 1.09 | 0.27 / 1.73 | 1.75 / 8.45 | 1.77 / 8.45 | 0.71 / 2.53 | 4.91 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | unclipped/two_stage/margin | 0.75 / 4.15 | 0.29 / 1.09 | 0.37 / 1.59 | 2.72 / 16.85 | 2.72 / 16.85 | 0.71 / 3.80 | 4.77 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 1.60 / 4.44 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 3.57 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.98 / 4.36 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.02 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.26 / 3.86 | 0.02 / 0.15 | 0.02 / 0.15 | 0.00 / 0.00 | 4.74 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.20 / 1.00 | 0.55 / 2.57 | 0.01 / 0.10 | 0.01 / 0.10 | 0.08 / 0.63 | 4.55 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.20 / 1.00 | 0.59 / 2.22 | 0.04 / 0.25 | 0.04 / 0.25 | 0.12 / 0.63 | 4.43 / 5.00 |
-| UNSW Reconnaissance–Shellcode | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.20 / 1.00 | 0.13 / 0.41 | 0.03 / 0.10 | 0.03 / 0.10 | 0.08 / 0.63 | 4.90 / 5.00 |
-| UNSW Reconnaissance–Shellcode | mc | clipped/single_mc/classcond | 0.40 / 0.83 | 0.21 / 0.42 | 4.95 / 9.44 | 18.60 / 50.46 | 18.60 / 50.46 | 1.19 / 2.53 | 4.09 / 5.00 |
-| UNSW Reconnaissance–Shellcode | mc | clipped/single_mc/global | 0.40 / 0.83 | 0.21 / 0.42 | 0.44 / 1.28 | 1.09 / 4.00 | 1.09 / 4.00 | 1.50 / 5.70 | 4.56 / 5.00 |
-| UNSW Reconnaissance–Shellcode | mc | clipped/single_mc/margin | 0.40 / 0.83 | 0.21 / 0.42 | 0.97 / 4.17 | 3.52 / 9.11 | 3.54 / 9.16 | 0.87 / 2.53 | 4.02 / 5.00 |
-| UNSW Reconnaissance–Shellcode | mc | unclipped/single_mc/classcond | 0.38 / 0.83 | 0.20 / 0.42 | 1.25 / 4.26 | 0.10 / 0.56 | 0.10 / 0.56 | 1.03 / 2.53 | 3.85 / 5.00 |
-| UNSW Reconnaissance–Shellcode | mc | unclipped/single_mc/global | 0.38 / 0.83 | 0.20 / 0.42 | 0.44 / 1.28 | 1.09 / 4.00 | 1.09 / 4.00 | 1.34 / 5.70 | 4.56 / 5.00 |
-| UNSW Reconnaissance–Shellcode | mc | unclipped/single_mc/margin | 0.38 / 0.83 | 0.20 / 0.42 | 0.91 / 4.17 | 2.50 / 9.11 | 2.50 / 9.11 | 0.79 / 2.53 | 4.09 / 5.00 |
-| UNSW Reconnaissance–Shellcode | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.64 / 2.22 | 0.01 / 0.05 | 0.01 / 0.05 | 0.00 / 0.00 | 4.55 / 5.00 |
-| UNSW Reconnaissance–Shellcode | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.48 / 1.40 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.52 / 5.00 |
-| UNSW Reconnaissance–Shellcode | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.39 / 2.79 | 0.01 / 0.05 | 0.01 / 0.05 | 0.00 / 0.00 | 4.61 / 5.00 |
+| pair | track | mech/arch/rule | class ties (val) mean/max % | closed class changed (val) % | Unknown decision changed A↔B (val) % | A↔B (pseudo-unk.) % | A↔C (pseudo-unk.) % | order dep. of C % | known rej. A / C % | configs compared / total |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CIC BruteForce–DDoS | banks | clipped/single_banks/classcond | 2.56 / 14.98 | 1.29 / 7.60 | 2.99 / 5.33 | 3.15 / 12.91 | 3.15 / 12.91 | 2.07 / 12.30 | 3.89 / 8.51 | 11/16 (A inf. 5, B inf. 4) |
+| CIC BruteForce–DDoS | banks | clipped/single_banks/global | 2.56 / 14.98 | 1.29 / 7.60 | 2.60 / 4.92 | 0.82 / 7.70 | 0.82 / 7.73 | 0.52 / 3.48 | 2.40 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | clipped/single_banks/margin | 2.56 / 14.98 | 1.29 / 7.60 | 1.62 / 5.00 | 0.54 / 5.45 | 0.54 / 5.46 | 0.23 / 3.60 | 3.38 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | clipped/two_stage/classcond | 12.74 / 26.60 | 1.16 / 7.54 | 4.50 / 5.00 | 2.82 / 8.07 | 2.81 / 8.07 | 7.47 / 38.92 | 0.88 / 8.35 | 12/16 (A inf. 4, B inf. 4) |
+| CIC BruteForce–DDoS | banks | clipped/two_stage/global | 12.74 / 26.60 | 1.16 / 7.54 | 4.22 / 5.00 | 1.86 / 8.14 | 1.86 / 8.14 | 7.12 / 38.92 | 0.86 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | clipped/two_stage/margin | 12.74 / 26.60 | 1.16 / 7.54 | 1.32 / 5.00 | 1.31 / 13.37 | 1.32 / 13.38 | 4.20 / 38.92 | 3.84 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | unclipped/single_banks/classcond | 2.57 / 14.98 | 1.30 / 7.60 | 1.65 / 3.70 | 15.75 / 57.19 | 15.75 / 57.19 | 0.47 / 6.83 | 3.99 / 8.77 | 8/16 (A inf. 8, B inf. 7) |
+| CIC BruteForce–DDoS | banks | unclipped/single_banks/global | 2.57 / 14.98 | 1.30 / 7.60 | 2.48 / 4.92 | 0.50 / 5.09 | 0.50 / 5.11 | 0.16 / 1.56 | 2.52 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | unclipped/single_banks/margin | 2.57 / 14.98 | 1.30 / 7.60 | 1.52 / 5.00 | 0.30 / 2.19 | 0.30 / 2.19 | 0.13 / 2.13 | 3.48 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | unclipped/two_stage/classcond | 3.72 / 17.49 | 1.07 / 7.54 | 1.61 / 4.60 | 2.09 / 7.38 | 2.13 / 7.38 | 3.97 / 38.92 | 4.12 / 8.35 | 12/16 (A inf. 4, B inf. 4) |
+| CIC BruteForce–DDoS | banks | unclipped/two_stage/global | 3.72 / 17.49 | 1.07 / 7.54 | 1.98 / 4.95 | 0.75 / 4.30 | 0.77 / 4.31 | 3.96 / 38.92 | 3.11 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | unclipped/two_stage/margin | 3.72 / 17.49 | 1.07 / 7.54 | 1.11 / 5.00 | 0.92 / 4.30 | 0.95 / 4.31 | 3.96 / 38.92 | 4.02 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 1.05 / 2.77 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.43 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.56 / 2.64 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.44 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.25 / 1.39 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.74 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.18 / 1.00 | 1.92 / 6.10 | 0.06 / 0.65 | 0.06 / 0.65 | 3.98 / 38.92 | 4.21 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.18 / 1.00 | 1.01 / 3.43 | 0.02 / 0.23 | 0.02 / 0.23 | 3.97 / 38.92 | 4.08 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.18 / 1.00 | 0.62 / 4.51 | 0.00 / 0.00 | 0.00 / 0.00 | 3.96 / 38.92 | 4.39 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | mc | clipped/single_mc/classcond | 4.05 / 12.21 | 2.13 / 6.14 | 2.91 / 6.73 | 5.09 / 16.96 | 5.09 / 16.96 | 3.40 / 8.53 | 4.30 / 5.13 | 7/8 (A inf. 1, B inf. 1) |
+| CIC BruteForce–DDoS | mc | clipped/single_mc/global | 4.05 / 12.21 | 2.13 / 6.14 | 2.29 / 5.00 | 1.40 / 4.04 | 1.40 / 4.04 | 0.35 / 2.77 | 2.71 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | mc | clipped/single_mc/margin | 4.05 / 12.21 | 2.13 / 6.14 | 2.12 / 5.00 | 0.10 / 0.33 | 0.10 / 0.33 | 0.00 / 0.00 | 2.88 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | mc | unclipped/single_mc/classcond | 4.05 / 12.21 | 2.13 / 6.14 | 1.94 / 6.40 | 17.91 / 86.52 | 17.91 / 86.52 | 0.50 / 1.62 | 4.16 / 5.13 | 7/8 (A inf. 1, B inf. 1) |
+| CIC BruteForce–DDoS | mc | unclipped/single_mc/global | 4.05 / 12.21 | 2.13 / 6.14 | 2.29 / 5.00 | 1.40 / 4.04 | 1.40 / 4.04 | 0.35 / 2.77 | 2.71 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | mc | unclipped/single_mc/margin | 4.05 / 12.21 | 2.13 / 6.14 | 2.13 / 5.00 | 0.13 / 0.50 | 0.13 / 0.50 | 0.00 / 0.00 | 2.87 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 1.15 / 2.02 | 0.03 / 0.13 | 0.03 / 0.13 | 0.05 / 0.24 | 4.51 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.87 / 1.67 | 0.10 / 0.40 | 0.10 / 0.40 | 0.05 / 0.28 | 4.13 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC BruteForce–DDoS | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.05 / 0.20 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.95 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | clipped/single_banks/classcond | 0.25 / 2.22 | 0.13 / 1.11 | 1.81 / 3.19 | 1.58 / 3.75 | 1.58 / 3.75 | 0.92 / 5.77 | 3.58 / 11.75 | 12/16 (A inf. 4, B inf. 4) |
+| CIC DDoS–PortScan | banks | clipped/single_banks/global | 0.25 / 2.22 | 0.13 / 1.11 | 1.43 / 3.18 | 0.67 / 3.48 | 0.67 / 3.48 | 1.13 / 6.86 | 3.57 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | clipped/single_banks/margin | 0.25 / 2.22 | 0.13 / 1.11 | 0.54 / 2.78 | 0.15 / 1.77 | 0.15 / 1.77 | 0.07 / 0.97 | 4.45 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | clipped/two_stage/classcond | 20.84 / 46.62 | 0.55 / 6.63 | 5.02 / 5.44 | 4.60 / 30.42 | 4.61 / 30.68 | 5.23 / 44.93 | 0.72 / 5.52 | 15/16 (A inf. 1, B inf. 1) |
+| CIC DDoS–PortScan | banks | clipped/two_stage/global | 20.84 / 46.62 | 0.55 / 6.63 | 4.37 / 4.99 | 4.26 / 29.85 | 4.28 / 30.11 | 5.23 / 44.93 | 0.83 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | clipped/two_stage/margin | 20.84 / 46.62 | 0.55 / 6.63 | 1.70 / 4.87 | 2.29 / 28.39 | 2.31 / 28.64 | 5.23 / 44.93 | 3.55 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | unclipped/single_banks/classcond | 0.25 / 2.22 | 0.13 / 1.11 | 0.27 / 0.72 | 0.71 / 3.81 | 0.71 / 3.81 | 0.00 / 0.01 | 4.81 / 11.75 | 12/16 (A inf. 4, B inf. 4) |
+| CIC DDoS–PortScan | banks | unclipped/single_banks/global | 0.25 / 2.22 | 0.13 / 1.11 | 0.65 / 2.84 | 0.52 / 5.81 | 0.53 / 5.81 | 0.00 / 0.02 | 4.35 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | unclipped/single_banks/margin | 0.25 / 2.22 | 0.13 / 1.11 | 0.43 / 2.78 | 0.21 / 1.67 | 0.22 / 1.67 | 0.07 / 0.97 | 4.57 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | unclipped/two_stage/classcond | 4.25 / 26.44 | 0.50 / 6.63 | 0.35 / 1.47 | 2.78 / 28.48 | 2.83 / 28.73 | 5.23 / 44.93 | 4.82 / 5.52 | 15/16 (A inf. 1, B inf. 1) |
+| CIC DDoS–PortScan | banks | unclipped/two_stage/global | 4.25 / 26.44 | 0.50 / 6.63 | 0.57 / 4.09 | 2.66 / 29.15 | 2.71 / 29.40 | 5.23 / 44.93 | 4.68 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | unclipped/two_stage/margin | 4.25 / 26.44 | 0.50 / 6.63 | 0.54 / 4.06 | 2.60 / 28.39 | 2.64 / 28.64 | 5.23 / 44.93 | 4.72 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.01 | 0.89 / 4.32 | 1.63 / 19.15 | 1.63 / 19.15 | 2.84 / 35.87 | 4.16 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.01 | 0.60 / 3.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.40 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.01 | 0.39 / 3.22 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.61 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.50 / 6.57 | 0.18 / 0.66 | 0.03 / 0.18 | 0.03 / 0.18 | 5.23 / 44.93 | 4.87 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.50 / 6.57 | 0.24 / 0.96 | 0.03 / 0.30 | 0.03 / 0.30 | 5.23 / 44.93 | 4.77 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.50 / 6.57 | 0.06 / 0.50 | 0.00 / 0.00 | 0.00 / 0.00 | 5.23 / 44.93 | 4.95 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | mc | clipped/single_mc/classcond | 1.58 / 9.88 | 0.83 / 5.12 | 2.61 / 3.66 | 2.42 / 3.67 | 2.42 / 3.67 | 3.09 / 11.72 | 3.06 / 14.70 | 5/8 (A inf. 3, B inf. 3) |
+| CIC DDoS–PortScan | mc | clipped/single_mc/global | 1.58 / 9.88 | 0.83 / 5.12 | 1.64 / 3.61 | 0.92 / 3.46 | 0.93 / 3.47 | 1.74 / 7.28 | 3.36 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | mc | clipped/single_mc/margin | 1.58 / 9.88 | 0.83 / 5.12 | 1.44 / 5.00 | 1.01 / 8.04 | 1.01 / 8.05 | 2.78 / 22.24 | 3.56 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | mc | unclipped/single_mc/classcond | 1.58 / 9.88 | 0.83 / 5.12 | 0.51 / 0.87 | 0.76 / 1.35 | 0.76 / 1.35 | 1.69 / 11.72 | 4.71 / 14.70 | 5/8 (A inf. 3, B inf. 3) |
+| CIC DDoS–PortScan | mc | unclipped/single_mc/global | 1.58 / 9.88 | 0.83 / 5.12 | 0.69 / 2.06 | 4.37 / 34.47 | 4.37 / 34.47 | 0.97 / 7.46 | 4.31 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | mc | unclipped/single_mc/margin | 1.58 / 9.88 | 0.83 / 5.12 | 1.33 / 5.00 | 0.44 / 2.77 | 0.44 / 2.77 | 0.00 / 0.02 | 3.67 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.64 / 1.78 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.01 | 4.45 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.38 / 1.42 | 0.00 / 0.03 | 0.01 / 0.03 | 0.01 / 0.08 | 4.62 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DDoS–PortScan | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.02 / 0.11 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.98 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | clipped/single_banks/classcond | 2.97 / 38.88 | 1.91 / 25.25 | 2.70 / 4.62 | 3.21 / 23.51 | 3.94 / 23.51 | 5.50 / 64.42 | 2.96 / 5.58 | 15/16 (A inf. 0, B inf. 1) |
+| CIC DoS–PortScan | banks | clipped/single_banks/global | 2.97 / 38.88 | 1.91 / 25.25 | 2.82 / 4.98 | 1.91 / 8.79 | 1.91 / 8.79 | 6.83 / 66.72 | 2.18 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | clipped/single_banks/margin | 2.97 / 38.88 | 1.91 / 25.25 | 1.40 / 5.00 | 3.71 / 35.39 | 3.71 / 35.39 | 6.35 / 68.55 | 3.60 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | clipped/two_stage/classcond | 33.25 / 63.48 | 2.28 / 34.32 | 2.85 / 5.00 | 3.93 / 51.79 | 4.10 / 52.20 | 6.35 / 50.20 | 2.33 / 5.20 | 15/16 (A inf. 1, B inf. 1) |
+| CIC DoS–PortScan | banks | clipped/two_stage/global | 33.25 / 63.48 | 2.28 / 34.32 | 2.99 / 5.32 | 4.36 / 51.79 | 4.52 / 52.20 | 6.46 / 50.20 | 2.24 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | clipped/two_stage/margin | 33.25 / 63.48 | 2.28 / 34.32 | 1.82 / 5.00 | 4.20 / 51.79 | 4.37 / 52.20 | 6.35 / 50.20 | 3.35 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | unclipped/single_banks/classcond | 2.97 / 38.88 | 1.91 / 25.25 | 1.22 / 4.62 | 0.93 / 6.90 | 1.81 / 14.95 | 4.04 / 64.42 | 4.41 / 5.58 | 15/16 (A inf. 0, B inf. 1) |
+| CIC DoS–PortScan | banks | unclipped/single_banks/global | 2.97 / 38.88 | 1.91 / 25.25 | 1.46 / 4.98 | 1.50 / 8.79 | 1.50 / 8.79 | 5.18 / 66.72 | 3.54 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | unclipped/single_banks/margin | 2.97 / 38.88 | 1.91 / 25.25 | 1.27 / 5.00 | 3.92 / 35.39 | 3.92 / 35.39 | 6.26 / 68.55 | 3.73 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | unclipped/two_stage/classcond | 10.86 / 47.93 | 2.25 / 34.32 | 0.30 / 2.42 | 3.73 / 51.79 | 3.90 / 52.20 | 6.35 / 50.20 | 4.90 / 5.20 | 15/16 (A inf. 1, B inf. 1) |
+| CIC DoS–PortScan | banks | unclipped/two_stage/global | 10.86 / 47.93 | 2.25 / 34.32 | 0.63 / 5.32 | 4.17 / 51.79 | 4.33 / 52.20 | 6.46 / 50.20 | 4.60 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | unclipped/two_stage/margin | 10.86 / 47.93 | 2.25 / 34.32 | 0.60 / 5.00 | 4.02 / 51.79 | 4.18 / 52.20 | 6.35 / 50.20 | 4.57 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.44 / 2.38 | 0.38 / 4.06 | 0.38 / 4.06 | 0.89 / 14.25 | 4.70 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.25 / 1.15 | 0.10 / 1.64 | 0.10 / 1.64 | 0.38 / 6.10 | 4.75 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.13 / 1.08 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.87 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 1.96 / 29.92 | 0.20 / 0.81 | 0.09 / 1.34 | 0.09 / 1.35 | 6.20 / 50.20 | 4.87 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | zcal/two_stage/global | 0.00 / 0.00 | 1.96 / 29.92 | 0.28 / 1.77 | 0.03 / 0.41 | 0.03 / 0.41 | 6.20 / 50.20 | 4.76 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | banks | zcal/two_stage/margin | 0.00 / 0.00 | 1.96 / 29.92 | 0.06 / 0.30 | 0.00 / 0.00 | 0.00 / 0.00 | 6.20 / 50.20 | 4.97 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | mc | clipped/single_mc/classcond | 0.60 / 2.46 | 0.32 / 1.24 | 2.48 / 3.73 | 6.68 / 41.75 | 6.68 / 41.75 | 11.36 / 56.37 | 3.28 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | mc | clipped/single_mc/global | 0.60 / 2.46 | 0.32 / 1.24 | 2.44 / 3.26 | 3.84 / 13.71 | 3.84 / 13.71 | 14.72 / 63.22 | 2.56 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | mc | clipped/single_mc/margin | 0.60 / 2.46 | 0.32 / 1.24 | 1.24 / 2.69 | 0.28 / 1.12 | 0.28 / 1.12 | 0.26 / 1.76 | 3.76 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | mc | unclipped/single_mc/classcond | 0.60 / 2.46 | 0.32 / 1.24 | 1.19 / 3.73 | 6.24 / 41.75 | 6.24 / 41.75 | 9.79 / 56.37 | 4.55 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | mc | unclipped/single_mc/global | 0.60 / 2.46 | 0.32 / 1.24 | 1.24 / 2.40 | 3.43 / 13.71 | 3.43 / 13.71 | 13.09 / 63.22 | 3.76 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | mc | unclipped/single_mc/margin | 0.60 / 2.46 | 0.32 / 1.24 | 0.77 / 2.54 | 0.14 / 0.91 | 0.14 / 0.91 | 0.22 / 1.76 | 4.23 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.65 / 1.94 | 0.04 / 0.17 | 0.04 / 0.17 | 0.01 / 0.12 | 4.41 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.23 / 0.97 | 0.10 / 0.61 | 0.10 / 0.61 | 0.00 / 0.00 | 4.77 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| CIC DoS–PortScan | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.31 / 1.92 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.69 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | clipped/single_banks/classcond | 0.36 / 1.20 | 0.18 / 0.61 | 3.67 / 8.90 | 17.09 / 65.43 | 17.09 / 65.43 | 1.03 / 7.00 | 4.34 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | clipped/single_banks/global | 0.36 / 1.20 | 0.18 / 0.61 | 0.29 / 1.26 | 1.68 / 17.94 | 1.68 / 17.94 | 1.24 / 8.21 | 4.71 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | clipped/single_banks/margin | 0.36 / 1.20 | 0.18 / 0.61 | 0.26 / 1.30 | 0.91 / 5.12 | 0.92 / 5.12 | 0.92 / 5.72 | 4.73 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | clipped/two_stage/classcond | 10.00 / 32.85 | 0.26 / 1.02 | 7.58 / 8.63 | 45.93 / 64.09 | 45.93 / 64.09 | 1.25 / 7.08 | 4.70 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | clipped/two_stage/global | 10.00 / 32.85 | 0.26 / 1.02 | 0.56 / 1.98 | 1.97 / 5.74 | 1.97 / 5.74 | 1.63 / 5.99 | 4.60 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | clipped/two_stage/margin | 10.00 / 32.85 | 0.26 / 1.02 | 0.24 / 1.10 | 1.89 / 9.48 | 1.90 / 9.48 | 1.09 / 5.91 | 4.90 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | unclipped/single_banks/classcond | 0.20 / 0.81 | 0.10 / 0.40 | 1.08 / 3.35 | 0.12 / 0.58 | 0.12 / 0.58 | 0.82 / 6.81 | 3.98 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | unclipped/single_banks/global | 0.20 / 0.81 | 0.10 / 0.40 | 0.31 / 0.76 | 1.35 / 9.21 | 1.36 / 9.24 | 0.74 / 3.11 | 4.69 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | unclipped/single_banks/margin | 0.20 / 0.81 | 0.10 / 0.40 | 0.23 / 1.30 | 0.57 / 3.02 | 0.58 / 3.06 | 0.58 / 2.65 | 4.77 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | unclipped/two_stage/classcond | 1.07 / 5.83 | 0.20 / 1.02 | 0.55 / 2.12 | 0.90 / 5.19 | 0.90 / 5.19 | 1.01 / 6.85 | 4.59 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | unclipped/two_stage/global | 1.07 / 5.83 | 0.20 / 1.02 | 0.26 / 1.40 | 1.89 / 9.62 | 1.90 / 9.62 | 0.68 / 2.76 | 4.91 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | unclipped/two_stage/margin | 1.07 / 5.83 | 0.20 / 1.02 | 0.23 / 1.10 | 1.60 / 9.62 | 1.60 / 9.62 | 0.55 / 2.68 | 4.91 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.01 | 0.47 / 2.31 | 0.85 / 10.00 | 0.85 / 10.00 | 0.10 / 1.17 | 4.59 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.01 | 0.95 / 3.93 | 0.05 / 0.38 | 0.05 / 0.45 | 0.06 / 0.58 | 4.04 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.01 | 0.28 / 4.19 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.72 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.14 / 0.95 | 0.80 / 4.45 | 0.25 / 1.17 | 0.25 / 1.17 | 0.37 / 2.41 | 4.23 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.14 / 0.95 | 0.58 / 3.55 | 0.11 / 0.93 | 0.11 / 0.93 | 0.31 / 1.83 | 4.44 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.14 / 0.95 | 0.33 / 4.66 | 0.11 / 0.79 | 0.11 / 0.79 | 0.18 / 1.83 | 4.69 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | mc | clipped/single_mc/classcond | 0.23 / 0.62 | 0.12 / 0.35 | 5.67 / 9.55 | 30.29 / 69.62 | 30.29 / 69.62 | 1.18 / 3.31 | 3.89 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | mc | clipped/single_mc/global | 0.23 / 0.62 | 0.12 / 0.35 | 0.20 / 0.57 | 0.65 / 1.65 | 0.67 / 1.68 | 0.89 / 3.11 | 4.80 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | mc | clipped/single_mc/margin | 0.23 / 0.62 | 0.12 / 0.35 | 0.23 / 0.48 | 2.26 / 8.80 | 2.26 / 8.87 | 0.70 / 2.18 | 4.77 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | mc | unclipped/single_mc/classcond | 0.20 / 0.62 | 0.11 / 0.35 | 1.64 / 2.40 | 0.78 / 3.20 | 0.78 / 3.20 | 1.16 / 3.31 | 3.59 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | mc | unclipped/single_mc/global | 0.20 / 0.62 | 0.11 / 0.35 | 0.14 / 0.37 | 0.70 / 1.65 | 0.72 / 1.68 | 0.91 / 3.00 | 4.86 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | mc | unclipped/single_mc/margin | 0.20 / 0.62 | 0.11 / 0.35 | 0.19 / 0.44 | 1.11 / 2.85 | 1.11 / 2.85 | 0.88 / 2.72 | 4.81 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.87 / 2.63 | 0.40 / 1.68 | 0.40 / 1.68 | 0.37 / 1.60 | 4.41 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.91 / 2.58 | 0.01 / 0.07 | 0.01 / 0.07 | 0.04 / 0.35 | 4.09 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Analysis–DoS | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.13 / 0.76 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.87 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | clipped/single_banks/classcond | 0.30 / 0.98 | 0.15 / 0.49 | 4.91 / 9.45 | 27.02 / 62.20 | 27.02 / 62.20 | 1.59 / 7.13 | 4.24 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | clipped/single_banks/global | 0.30 / 0.98 | 0.15 / 0.49 | 0.44 / 4.30 | 0.71 / 3.39 | 0.71 / 3.39 | 1.34 / 4.69 | 4.56 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | clipped/single_banks/margin | 0.30 / 0.98 | 0.15 / 0.49 | 0.55 / 3.21 | 1.28 / 8.51 | 1.28 / 8.53 | 1.03 / 4.10 | 4.45 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | clipped/two_stage/classcond | 10.23 / 35.62 | 0.32 / 0.87 | 7.85 / 9.69 | 49.09 / 66.48 | 49.09 / 66.48 | 2.47 / 8.56 | 4.94 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | clipped/two_stage/global | 10.23 / 35.62 | 0.32 / 0.87 | 0.28 / 1.34 | 2.95 / 14.35 | 2.96 / 14.35 | 2.39 / 7.79 | 4.90 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | clipped/two_stage/margin | 10.23 / 35.62 | 0.32 / 0.87 | 0.23 / 1.17 | 2.54 / 12.24 | 2.57 / 12.24 | 1.53 / 8.32 | 4.94 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | unclipped/single_banks/classcond | 0.18 / 0.58 | 0.10 / 0.30 | 1.38 / 4.47 | 0.44 / 3.32 | 0.44 / 3.32 | 1.10 / 3.63 | 4.11 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | unclipped/single_banks/global | 0.18 / 0.58 | 0.10 / 0.30 | 0.45 / 4.30 | 0.70 / 4.05 | 0.71 / 4.07 | 0.72 / 3.84 | 4.55 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | unclipped/single_banks/margin | 0.18 / 0.58 | 0.10 / 0.30 | 0.54 / 3.21 | 1.02 / 4.77 | 1.03 / 4.84 | 0.93 / 3.74 | 4.46 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | unclipped/two_stage/classcond | 0.83 / 5.13 | 0.26 / 0.87 | 0.80 / 2.63 | 1.58 / 5.07 | 1.58 / 5.07 | 1.94 / 8.56 | 4.39 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | unclipped/two_stage/global | 0.83 / 5.13 | 0.26 / 0.87 | 0.28 / 1.34 | 2.80 / 14.35 | 2.82 / 14.35 | 1.46 / 7.79 | 4.91 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | unclipped/two_stage/margin | 0.83 / 5.13 | 0.26 / 0.87 | 0.26 / 1.25 | 3.02 / 12.53 | 3.05 / 12.55 | 1.65 / 7.90 | 4.90 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.98 / 4.50 | 0.02 / 0.16 | 0.02 / 0.16 | 0.01 / 0.19 | 4.04 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.00 | 1.44 / 4.47 | 0.01 / 0.23 | 0.01 / 0.23 | 0.00 / 0.04 | 3.56 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.12 / 0.74 | 0.02 / 0.37 | 0.03 / 0.37 | 0.02 / 0.28 | 4.88 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.19 / 0.79 | 0.52 / 3.02 | 0.26 / 2.91 | 0.26 / 2.91 | 1.03 / 7.26 | 4.53 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.19 / 0.79 | 0.71 / 3.68 | 0.07 / 0.64 | 0.07 / 0.64 | 1.02 / 7.26 | 4.30 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.19 / 0.79 | 0.21 / 1.78 | 0.10 / 0.71 | 0.10 / 0.71 | 1.02 / 7.26 | 4.84 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | mc | clipped/single_mc/classcond | 0.24 / 0.65 | 0.12 / 0.32 | 3.90 / 8.49 | 13.14 / 53.44 | 13.14 / 53.44 | 1.40 / 3.42 | 3.40 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | mc | clipped/single_mc/global | 0.24 / 0.65 | 0.12 / 0.32 | 0.53 / 1.95 | 1.44 / 4.68 | 1.44 / 4.68 | 1.64 / 4.76 | 4.47 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | mc | clipped/single_mc/margin | 0.24 / 0.65 | 0.12 / 0.32 | 0.15 / 0.53 | 0.71 / 1.53 | 0.73 / 1.55 | 0.85 / 2.14 | 4.85 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | mc | unclipped/single_mc/classcond | 0.22 / 0.65 | 0.11 / 0.32 | 1.82 / 3.67 | 0.61 / 2.20 | 0.61 / 2.20 | 1.11 / 2.14 | 3.75 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | mc | unclipped/single_mc/global | 0.22 / 0.65 | 0.11 / 0.32 | 0.40 / 1.95 | 1.50 / 4.68 | 1.51 / 4.68 | 1.42 / 4.76 | 4.60 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | mc | unclipped/single_mc/margin | 0.22 / 0.65 | 0.11 / 0.32 | 0.18 / 0.53 | 1.27 / 4.60 | 1.27 / 4.60 | 0.73 / 1.80 | 4.82 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.57 / 2.61 | 0.07 / 0.20 | 0.07 / 0.20 | 0.04 / 0.13 | 4.56 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.40 / 1.41 | 0.00 / 0.00 | 0.00 / 0.02 | 0.00 / 0.04 | 4.60 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Backdoor–Exploits | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.04 / 0.18 | 0.02 / 0.07 | 0.02 / 0.07 | 0.02 / 0.08 | 4.96 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | clipped/single_banks/classcond | 0.41 / 1.42 | 0.21 / 0.71 | 4.34 / 8.55 | 20.43 / 63.98 | 20.43 / 63.98 | 0.98 / 3.75 | 3.62 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | clipped/single_banks/global | 0.41 / 1.42 | 0.21 / 0.71 | 0.39 / 1.70 | 0.93 / 4.25 | 0.93 / 4.25 | 0.99 / 5.03 | 4.61 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | clipped/single_banks/margin | 0.41 / 1.42 | 0.21 / 0.71 | 0.70 / 4.62 | 1.13 / 5.21 | 1.13 / 5.21 | 0.71 / 3.70 | 4.30 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | clipped/two_stage/classcond | 13.74 / 49.08 | 0.26 / 0.90 | 7.77 / 8.90 | 50.63 / 61.01 | 50.63 / 61.01 | 1.18 / 3.61 | 4.83 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | clipped/two_stage/global | 13.74 / 49.08 | 0.26 / 0.90 | 0.31 / 1.12 | 1.77 / 11.18 | 1.77 / 11.18 | 1.02 / 3.56 | 4.80 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | clipped/two_stage/margin | 13.74 / 49.08 | 0.26 / 0.90 | 0.16 / 0.71 | 1.46 / 5.42 | 1.46 / 5.42 | 0.94 / 3.20 | 4.91 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | unclipped/single_banks/classcond | 0.33 / 1.42 | 0.17 / 0.71 | 2.10 / 3.96 | 0.89 / 3.76 | 0.89 / 3.76 | 0.92 / 3.66 | 3.57 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | unclipped/single_banks/global | 0.33 / 1.42 | 0.17 / 0.71 | 0.38 / 1.70 | 1.04 / 7.63 | 1.04 / 7.63 | 0.61 / 3.66 | 4.62 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | unclipped/single_banks/margin | 0.33 / 1.42 | 0.17 / 0.71 | 0.73 / 4.62 | 1.45 / 9.02 | 1.45 / 9.02 | 0.63 / 3.56 | 4.27 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | unclipped/two_stage/classcond | 0.80 / 4.86 | 0.21 / 0.90 | 0.55 / 2.15 | 1.08 / 5.36 | 1.08 / 5.36 | 1.11 / 4.02 | 4.61 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | unclipped/two_stage/global | 0.80 / 4.86 | 0.21 / 0.90 | 0.17 / 1.12 | 1.56 / 11.18 | 1.56 / 11.18 | 0.77 / 3.75 | 4.93 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | unclipped/two_stage/margin | 0.80 / 4.86 | 0.21 / 0.90 | 0.15 / 0.71 | 1.30 / 5.42 | 1.30 / 5.42 | 0.91 / 3.02 | 4.91 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 1.14 / 4.96 | 0.03 / 0.48 | 0.03 / 0.48 | 0.00 / 0.00 | 4.07 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.00 | 1.53 / 4.58 | 0.00 / 0.02 | 0.00 / 0.02 | 0.00 / 0.00 | 3.47 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.28 / 3.63 | 0.03 / 0.40 | 0.03 / 0.40 | 0.00 / 0.05 | 4.72 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.11 / 0.87 | 0.59 / 2.86 | 0.87 / 9.46 | 0.87 / 9.46 | 0.55 / 2.38 | 4.62 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.11 / 0.87 | 0.66 / 2.60 | 0.16 / 2.12 | 0.16 / 2.12 | 0.53 / 2.38 | 4.35 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.11 / 0.87 | 0.16 / 1.08 | 0.17 / 0.78 | 0.17 / 0.78 | 0.52 / 2.38 | 4.89 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | mc | clipped/single_mc/classcond | 0.24 / 0.58 | 0.13 / 0.32 | 4.24 / 9.15 | 25.45 / 70.68 | 25.45 / 70.68 | 1.03 / 1.69 | 4.15 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | mc | clipped/single_mc/global | 0.24 / 0.58 | 0.13 / 0.32 | 0.13 / 0.44 | 0.84 / 1.98 | 0.84 / 1.98 | 0.78 / 1.37 | 4.87 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | mc | clipped/single_mc/margin | 0.24 / 0.58 | 0.13 / 0.32 | 0.12 / 0.30 | 1.13 / 2.33 | 1.13 / 2.33 | 0.98 / 2.19 | 4.88 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | mc | unclipped/single_mc/classcond | 0.23 / 0.58 | 0.12 / 0.32 | 1.38 / 2.99 | 0.42 / 0.80 | 0.42 / 0.80 | 0.99 / 1.69 | 4.18 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | mc | unclipped/single_mc/global | 0.23 / 0.58 | 0.12 / 0.32 | 0.13 / 0.44 | 0.84 / 1.98 | 0.84 / 1.98 | 0.78 / 1.37 | 4.87 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | mc | unclipped/single_mc/margin | 0.23 / 0.58 | 0.12 / 0.32 | 0.08 / 0.27 | 0.75 / 2.33 | 0.75 / 2.33 | 0.70 / 1.60 | 4.92 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.02 | 0.71 / 3.34 | 0.47 / 3.13 | 0.47 / 3.13 | 0.20 / 1.33 | 4.62 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.02 | 1.06 / 3.36 | 0.01 / 0.06 | 0.01 / 0.06 | 0.03 / 0.23 | 3.94 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW DoS–Fuzzers | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.02 | 0.04 / 0.25 | 0.07 / 0.27 | 0.07 / 0.27 | 0.02 / 0.09 | 4.96 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | clipped/single_banks/classcond | 0.42 / 2.91 | 0.21 / 1.48 | 5.21 / 9.27 | 23.50 / 66.75 | 23.50 / 66.75 | 0.87 / 5.70 | 4.00 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | clipped/single_banks/global | 0.42 / 2.91 | 0.21 / 1.48 | 0.84 / 3.92 | 1.23 / 9.87 | 1.25 / 9.97 | 1.15 / 6.33 | 4.16 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | clipped/single_banks/margin | 0.42 / 2.91 | 0.21 / 1.48 | 0.60 / 2.59 | 1.72 / 14.47 | 1.73 / 14.47 | 1.07 / 3.16 | 4.40 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | clipped/two_stage/classcond | 7.36 / 31.69 | 0.31 / 1.09 | 8.55 / 9.32 | 54.55 / 67.71 | 54.55 / 67.71 | 1.07 / 5.70 | 4.94 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | clipped/two_stage/global | 7.36 / 31.69 | 0.31 / 1.09 | 0.36 / 1.73 | 2.68 / 12.96 | 2.69 / 12.96 | 0.95 / 4.43 | 4.83 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | clipped/two_stage/margin | 7.36 / 31.69 | 0.31 / 1.09 | 0.39 / 1.57 | 2.85 / 16.55 | 2.86 / 16.60 | 0.67 / 4.43 | 4.76 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | unclipped/single_banks/classcond | 0.41 / 2.91 | 0.21 / 1.48 | 1.74 / 4.31 | 1.93 / 23.33 | 1.93 / 23.33 | 0.83 / 5.70 | 4.38 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | unclipped/single_banks/global | 0.41 / 2.91 | 0.21 / 1.48 | 0.83 / 3.92 | 1.11 / 10.32 | 1.12 / 10.32 | 1.07 / 5.70 | 4.17 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | unclipped/single_banks/margin | 0.41 / 2.91 | 0.21 / 1.48 | 0.65 / 2.59 | 2.46 / 14.73 | 2.48 / 14.73 | 0.87 / 3.16 | 4.35 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | unclipped/two_stage/classcond | 0.75 / 4.15 | 0.29 / 1.09 | 0.64 / 2.54 | 3.58 / 25.56 | 3.59 / 25.56 | 0.91 / 5.06 | 4.76 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | unclipped/two_stage/global | 0.75 / 4.15 | 0.29 / 1.09 | 0.27 / 1.73 | 1.75 / 8.45 | 1.77 / 8.45 | 0.71 / 2.53 | 4.91 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | unclipped/two_stage/margin | 0.75 / 4.15 | 0.29 / 1.09 | 0.37 / 1.59 | 2.72 / 16.85 | 2.72 / 16.85 | 0.71 / 3.80 | 4.77 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | zcal/single_banks/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 1.60 / 4.44 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 3.57 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | zcal/single_banks/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.98 / 4.36 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.02 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | zcal/single_banks/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.26 / 3.86 | 0.02 / 0.15 | 0.02 / 0.15 | 0.00 / 0.00 | 4.74 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | zcal/two_stage/classcond | 0.00 / 0.00 | 0.20 / 1.00 | 0.55 / 2.57 | 0.01 / 0.10 | 0.01 / 0.10 | 0.08 / 0.63 | 4.55 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | zcal/two_stage/global | 0.00 / 0.00 | 0.20 / 1.00 | 0.59 / 2.22 | 0.04 / 0.25 | 0.04 / 0.25 | 0.12 / 0.63 | 4.43 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | banks | zcal/two_stage/margin | 0.00 / 0.00 | 0.20 / 1.00 | 0.13 / 0.41 | 0.03 / 0.10 | 0.03 / 0.10 | 0.08 / 0.63 | 4.90 / 5.00 | 16/16 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | mc | clipped/single_mc/classcond | 0.40 / 0.83 | 0.21 / 0.42 | 4.95 / 9.44 | 18.60 / 50.46 | 18.60 / 50.46 | 1.19 / 2.53 | 4.09 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | mc | clipped/single_mc/global | 0.40 / 0.83 | 0.21 / 0.42 | 0.44 / 1.28 | 1.09 / 4.00 | 1.09 / 4.00 | 1.50 / 5.70 | 4.56 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | mc | clipped/single_mc/margin | 0.40 / 0.83 | 0.21 / 0.42 | 0.97 / 4.17 | 3.52 / 9.11 | 3.54 / 9.16 | 0.87 / 2.53 | 4.02 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | mc | unclipped/single_mc/classcond | 0.38 / 0.83 | 0.20 / 0.42 | 1.25 / 4.26 | 0.10 / 0.56 | 0.10 / 0.56 | 1.03 / 2.53 | 3.85 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | mc | unclipped/single_mc/global | 0.38 / 0.83 | 0.20 / 0.42 | 0.44 / 1.28 | 1.09 / 4.00 | 1.09 / 4.00 | 1.34 / 5.70 | 4.56 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | mc | unclipped/single_mc/margin | 0.38 / 0.83 | 0.20 / 0.42 | 0.91 / 4.17 | 2.50 / 9.11 | 2.50 / 9.11 | 0.79 / 2.53 | 4.09 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | mc | zcal/single_mc/classcond | 0.00 / 0.00 | 0.00 / 0.00 | 0.64 / 2.22 | 0.01 / 0.05 | 0.01 / 0.05 | 0.00 / 0.00 | 4.55 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | mc | zcal/single_mc/global | 0.00 / 0.00 | 0.00 / 0.00 | 0.48 / 1.40 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 4.52 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+| UNSW Reconnaissance–Shellcode | mc | zcal/single_mc/margin | 0.00 / 0.00 | 0.00 / 0.00 | 0.39 / 2.79 | 0.01 / 0.05 | 0.01 / 0.05 | 0.00 / 0.00 | 4.61 / 5.00 | 8/8 (A inf. 0, B inf. 0) |
+
+Unknown-decision columns and 'known rej.' are computed only over configurations whose corrected calibration is feasible (A and B; Phase 6's legacy calibrator C never reports infeasibility). The last column gives how many configurations entered those means and how many were infeasible under A or B; class-tie and closed-class columns use every configuration.
 
 ## R2.2 Task 4: legacy vs corrected standardisation (zcal)
 
@@ -235,71 +237,73 @@ Legacy: location/scale from the jittered validation scores, scale floor 1e-6; co
 
 Pseudo-unknown metrics with legacy vs corrected zcal (same models and calibrators), mean over grid configurations; Δ = corrected − legacy, in percentage points (AUROC in absolute units). 'max |Δ|' is the largest absolute difference over configurations.
 
-| pair | track | arch/rule (5%) | pseudo-unk. recall corrected % | Δ recall pp | Δ precision pp | Δ known-attack F1 pp | Δ AUROC |
-|---|---|---|---|---|---|---|---|
-| CIC BruteForce–DDoS | banks | single_banks/classcond | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.002) | +0.243 (max 1.340) | -0.00282 (max 0.01370) |
-| CIC BruteForce–DDoS | banks | single_banks/global | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.014 (max 0.143) | -0.00001 (max 0.00012) |
-| CIC BruteForce–DDoS | banks | single_banks/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.129 (max 1.332) | -0.00000 (max 0.00001) |
-| CIC BruteForce–DDoS | banks | two_stage/classcond | 0.1 | +0.019 (max 0.649) | +0.089 (max 1.376) | +0.797 (max 2.922) | +0.01682 (max 0.09025) |
-| CIC BruteForce–DDoS | banks | two_stage/global | 0.1 | -0.017 (max 0.233) | -0.030 (max 0.442) | +0.810 (max 3.231) | +0.01511 (max 0.07957) |
-| CIC BruteForce–DDoS | banks | two_stage/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.566 (max 4.842) | +0.01594 (max 0.11681) |
-| CIC BruteForce–DDoS | mc | single_mc/classcond | 0.9 | +0.002 (max 0.135) | +0.197 (max 1.305) | +0.211 (max 0.690) | -0.00554 (max 0.04423) |
-| CIC BruteForce–DDoS | mc | single_mc/global | 0.8 | -0.096 (max 0.404) | +0.258 (max 1.753) | +0.004 (max 0.033) | +0.00002 (max 0.00016) |
-| CIC BruteForce–DDoS | mc | single_mc/margin | 0.3 | +0.000 (max 0.000) | +0.003 (max 0.025) | +0.006 (max 0.025) | -0.00000 (max 0.00002) |
-| CIC DDoS–PortScan | banks | single_banks/classcond | 2.7 | -1.631 (max 19.148) | -0.426 (max 3.939) | +0.049 (max 0.316) | -0.00053 (max 0.02690) |
-| CIC DDoS–PortScan | banks | single_banks/global | 7.2 | +0.000 (max 0.000) | +0.200 (max 1.848) | +0.013 (max 0.098) | +0.00005 (max 0.00020) |
-| CIC DDoS–PortScan | banks | single_banks/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.001 (max 0.024) | -0.00000 (max 0.00008) |
-| CIC DDoS–PortScan | banks | two_stage/classcond | 0.4 | -0.004 (max 0.147) | +0.106 (max 1.594) | +0.217 (max 1.083) | +0.02587 (max 0.17523) |
-| CIC DDoS–PortScan | banks | two_stage/global | 0.1 | -0.022 (max 0.300) | -0.113 (max 1.770) | +0.114 (max 0.811) | +0.02472 (max 0.16886) |
-| CIC DDoS–PortScan | banks | two_stage/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.085 (max 0.809) | +0.01434 (max 0.11789) |
-| CIC DDoS–PortScan | mc | single_mc/classcond | 0.1 | +0.001 (max 0.005) | +0.143 (max 0.926) | +0.360 (max 1.259) | +0.00427 (max 0.02201) |
-| CIC DDoS–PortScan | mc | single_mc/global | 0.1 | -0.005 (max 0.029) | +0.010 (max 0.093) | -0.000 (max 0.000) | +0.00006 (max 0.00026) |
-| CIC DDoS–PortScan | mc | single_mc/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | -0.000 (max 0.000) | +0.00004 (max 0.00024) |
-| CIC DoS–PortScan | banks | single_banks/classcond | 5.3 | -0.143 (max 4.064) | +0.465 (max 5.595) | +0.078 (max 0.731) | -0.00160 (max 0.01570) |
-| CIC DoS–PortScan | banks | single_banks/global | 4.3 | -0.102 (max 1.636) | +0.155 (max 1.069) | +0.027 (max 0.311) | +0.00003 (max 0.00015) |
-| CIC DoS–PortScan | banks | single_banks/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.000 (max 0.004) | -0.00000 (max 0.00002) |
-| CIC DoS–PortScan | banks | two_stage/classcond | 0.2 | +0.088 (max 1.345) | +0.599 (max 8.998) | +0.413 (max 2.072) | +0.02105 (max 0.24963) |
-| CIC DoS–PortScan | banks | two_stage/global | 0.1 | +0.025 (max 0.412) | +0.206 (max 3.436) | +0.006 (max 0.413) | +0.02068 (max 0.24661) |
-| CIC DoS–PortScan | banks | two_stage/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | -0.027 (max 0.376) | +0.01076 (max 0.17138) |
-| CIC DoS–PortScan | mc | single_mc/classcond | 5.6 | -0.026 (max 0.170) | -0.014 (max 0.466) | +0.381 (max 1.593) | -0.00087 (max 0.01219) |
-| CIC DoS–PortScan | mc | single_mc/global | 2.7 | -0.102 (max 0.612) | -0.182 (max 0.797) | +0.003 (max 0.022) | +0.00011 (max 0.00054) |
-| CIC DoS–PortScan | mc | single_mc/margin | 0.5 | +0.000 (max 0.000) | +0.001 (max 0.006) | -0.000 (max 0.000) | +0.00001 (max 0.00003) |
-| UNSW Analysis–DoS | banks | single_banks/classcond | 1.3 | +0.812 (max 10.000) | +0.501 (max 5.891) | +0.033 (max 0.222) | +0.02212 (max 0.12745) |
-| UNSW Analysis–DoS | banks | single_banks/global | 4.8 | -0.049 (max 0.378) | +0.527 (max 5.809) | +0.003 (max 0.040) | +0.00003 (max 0.00026) |
-| UNSW Analysis–DoS | banks | single_banks/margin | 7.5 | +0.000 (max 0.000) | +0.849 (max 13.379) | +0.161 (max 2.573) | -0.00000 (max 0.00003) |
-| UNSW Analysis–DoS | banks | two_stage/classcond | 7.4 | -0.090 (max 1.168) | +3.427 (max 43.663) | +0.120 (max 0.586) | +0.00351 (max 0.01669) |
-| UNSW Analysis–DoS | banks | two_stage/global | 24.2 | -0.110 (max 0.928) | +2.544 (max 26.926) | +0.101 (max 0.570) | +0.00147 (max 0.01140) |
-| UNSW Analysis–DoS | banks | two_stage/margin | 24.4 | -0.101 (max 0.790) | +1.786 (max 28.744) | +0.236 (max 3.515) | +0.00053 (max 0.00761) |
-| UNSW Analysis–DoS | mc | single_mc/classcond | 1.6 | +0.120 (max 1.615) | +0.089 (max 1.034) | -0.021 (max 0.169) | -0.00007 (max 0.03566) |
-| UNSW Analysis–DoS | mc | single_mc/global | 2.4 | -0.009 (max 0.069) | +0.269 (max 1.213) | +0.007 (max 0.024) | +0.00003 (max 0.00011) |
-| UNSW Analysis–DoS | mc | single_mc/margin | 5.5 | +0.000 (max 0.000) | +0.066 (max 0.301) | +0.016 (max 0.130) | +0.00001 (max 0.00003) |
-| UNSW Backdoor–Exploits | banks | single_banks/classcond | 0.2 | +0.015 (max 0.161) | +0.165 (max 1.856) | +0.075 (max 0.499) | +0.00218 (max 0.01175) |
-| UNSW Backdoor–Exploits | banks | single_banks/global | 0.9 | -0.015 (max 0.232) | +0.774 (max 8.983) | +0.002 (max 0.035) | +0.00001 (max 0.00006) |
-| UNSW Backdoor–Exploits | banks | single_banks/margin | 5.4 | +0.022 (max 0.375) | +0.136 (max 1.151) | +0.023 (max 0.449) | +0.00000 (max 0.00005) |
-| UNSW Backdoor–Exploits | banks | two_stage/classcond | 4.1 | +0.195 (max 2.909) | +0.894 (max 4.552) | +0.099 (max 0.738) | +0.00699 (max 0.04071) |
-| UNSW Backdoor–Exploits | banks | two_stage/global | 9.7 | -0.038 (max 0.643) | +2.029 (max 13.570) | +0.127 (max 0.897) | +0.00489 (max 0.03311) |
-| UNSW Backdoor–Exploits | banks | two_stage/margin | 17.7 | +0.003 (max 0.428) | +0.235 (max 2.177) | +0.037 (max 0.179) | +0.00178 (max 0.01214) |
-| UNSW Backdoor–Exploits | mc | single_mc/classcond | 0.7 | +0.002 (max 0.196) | +0.123 (max 1.073) | +0.068 (max 0.529) | +0.00512 (max 0.01782) |
-| UNSW Backdoor–Exploits | mc | single_mc/global | 1.1 | +0.000 (max 0.000) | +0.072 (max 0.328) | +0.001 (max 0.005) | -0.00001 (max 0.00005) |
-| UNSW Backdoor–Exploits | mc | single_mc/margin | 5.7 | -0.018 (max 0.071) | +0.019 (max 0.185) | +0.000 (max 0.004) | -0.00000 (max 0.00000) |
-| UNSW DoS–Fuzzers | banks | single_banks/classcond | 0.1 | +0.011 (max 0.189) | +0.175 (max 2.395) | +0.036 (max 0.444) | +0.00422 (max 0.02610) |
-| UNSW DoS–Fuzzers | banks | single_banks/global | 0.4 | -0.001 (max 0.021) | +0.036 (max 0.272) | +0.004 (max 0.068) | +0.00000 (max 0.00005) |
-| UNSW DoS–Fuzzers | banks | single_banks/margin | 6.3 | -0.024 (max 0.399) | +0.503 (max 7.565) | +0.000 (max 0.022) | +0.00000 (max 0.00004) |
-| UNSW DoS–Fuzzers | banks | two_stage/classcond | 4.4 | +0.686 (max 9.458) | +0.910 (max 9.316) | +0.092 (max 0.564) | +0.00425 (max 0.02484) |
-| UNSW DoS–Fuzzers | banks | two_stage/global | 10.6 | -0.152 (max 2.123) | +1.171 (max 8.438) | +0.092 (max 0.585) | +0.00157 (max 0.00803) |
-| UNSW DoS–Fuzzers | banks | two_stage/margin | 19.3 | -0.155 (max 0.778) | +0.083 (max 1.851) | +0.039 (max 0.366) | +0.00046 (max 0.00332) |
-| UNSW DoS–Fuzzers | mc | single_mc/classcond | 1.3 | -0.381 (max 3.132) | -0.337 (max 3.111) | -0.005 (max 0.211) | +0.02035 (max 0.12317) |
-| UNSW DoS–Fuzzers | mc | single_mc/global | 3.4 | -0.013 (max 0.063) | +0.500 (max 2.646) | +0.003 (max 0.024) | -0.00000 (max 0.00009) |
-| UNSW DoS–Fuzzers | mc | single_mc/margin | 14.2 | -0.066 (max 0.273) | -0.008 (max 0.245) | +0.002 (max 0.012) | +0.00000 (max 0.00002) |
-| UNSW Reconnaissance–Shellcode | banks | single_banks/classcond | 0.0 | +0.000 (max 0.000) | +0.004 (max 0.052) | +0.005 (max 0.239) | +0.00526 (max 0.05816) |
-| UNSW Reconnaissance–Shellcode | banks | single_banks/global | 0.3 | +0.000 (max 0.000) | +0.010 (max 0.127) | -0.000 (max 0.001) | -0.00001 (max 0.00009) |
-| UNSW Reconnaissance–Shellcode | banks | single_banks/margin | 3.6 | -0.016 (max 0.152) | +0.088 (max 1.411) | +0.167 (max 2.610) | +0.00000 (max 0.00001) |
-| UNSW Reconnaissance–Shellcode | banks | two_stage/classcond | 1.4 | -0.003 (max 0.101) | +0.037 (max 0.183) | +0.141 (max 0.613) | +0.00037 (max 0.00859) |
-| UNSW Reconnaissance–Shellcode | banks | two_stage/global | 3.8 | -0.038 (max 0.253) | +0.231 (max 1.552) | +0.137 (max 0.611) | -0.00074 (max 0.00568) |
-| UNSW Reconnaissance–Shellcode | banks | two_stage/margin | 9.1 | -0.003 (max 0.101) | +0.074 (max 0.477) | +0.073 (max 0.464) | -0.00083 (max 0.00505) |
-| UNSW Reconnaissance–Shellcode | mc | single_mc/classcond | 0.3 | +0.013 (max 0.051) | +0.012 (max 0.051) | -0.004 (max 0.104) | -0.00179 (max 0.03676) |
-| UNSW Reconnaissance–Shellcode | mc | single_mc/global | 1.3 | +0.000 (max 0.000) | +0.079 (max 0.569) | -0.000 (max 0.002) | -0.00004 (max 0.00010) |
-| UNSW Reconnaissance–Shellcode | mc | single_mc/margin | 4.3 | +0.006 (max 0.051) | +0.036 (max 0.161) | +0.001 (max 0.011) | -0.00000 (max 0.00001) |
+| pair | track | arch/rule (5%) | pseudo-unk. recall corrected % | Δ recall pp | Δ precision pp | Δ known-attack F1 pp | Δ AUROC | configs compared / total |
+|---|---|---|---|---|---|---|---|---|
+| CIC BruteForce–DDoS | banks | single_banks/classcond | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.002) | +0.243 (max 1.340) | -0.00282 (max 0.01370) | 16/16 |
+| CIC BruteForce–DDoS | banks | single_banks/global | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.014 (max 0.143) | -0.00001 (max 0.00012) | 16/16 |
+| CIC BruteForce–DDoS | banks | single_banks/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.129 (max 1.332) | -0.00000 (max 0.00001) | 16/16 |
+| CIC BruteForce–DDoS | banks | two_stage/classcond | 0.1 | +0.019 (max 0.649) | +0.089 (max 1.376) | +0.797 (max 2.922) | +0.01682 (max 0.09025) | 16/16 |
+| CIC BruteForce–DDoS | banks | two_stage/global | 0.1 | -0.017 (max 0.233) | -0.030 (max 0.442) | +0.810 (max 3.231) | +0.01511 (max 0.07957) | 16/16 |
+| CIC BruteForce–DDoS | banks | two_stage/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.566 (max 4.842) | +0.01594 (max 0.11681) | 16/16 |
+| CIC BruteForce–DDoS | mc | single_mc/classcond | 0.9 | +0.002 (max 0.135) | +0.197 (max 1.305) | +0.211 (max 0.690) | -0.00554 (max 0.04423) | 8/8 |
+| CIC BruteForce–DDoS | mc | single_mc/global | 0.8 | -0.096 (max 0.404) | +0.258 (max 1.753) | +0.004 (max 0.033) | +0.00002 (max 0.00016) | 8/8 |
+| CIC BruteForce–DDoS | mc | single_mc/margin | 0.3 | +0.000 (max 0.000) | +0.003 (max 0.025) | +0.006 (max 0.025) | -0.00000 (max 0.00002) | 8/8 |
+| CIC DDoS–PortScan | banks | single_banks/classcond | 2.7 | -1.631 (max 19.148) | -0.426 (max 3.939) | +0.049 (max 0.316) | -0.00053 (max 0.02690) | 16/16 |
+| CIC DDoS–PortScan | banks | single_banks/global | 7.2 | +0.000 (max 0.000) | +0.200 (max 1.848) | +0.013 (max 0.098) | +0.00005 (max 0.00020) | 16/16 |
+| CIC DDoS–PortScan | banks | single_banks/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.001 (max 0.024) | -0.00000 (max 0.00008) | 16/16 |
+| CIC DDoS–PortScan | banks | two_stage/classcond | 0.4 | -0.004 (max 0.147) | +0.106 (max 1.594) | +0.217 (max 1.083) | +0.02587 (max 0.17523) | 16/16 |
+| CIC DDoS–PortScan | banks | two_stage/global | 0.1 | -0.022 (max 0.300) | -0.113 (max 1.770) | +0.114 (max 0.811) | +0.02472 (max 0.16886) | 16/16 |
+| CIC DDoS–PortScan | banks | two_stage/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.085 (max 0.809) | +0.01434 (max 0.11789) | 16/16 |
+| CIC DDoS–PortScan | mc | single_mc/classcond | 0.1 | +0.001 (max 0.005) | +0.143 (max 0.926) | +0.360 (max 1.259) | +0.00427 (max 0.02201) | 8/8 |
+| CIC DDoS–PortScan | mc | single_mc/global | 0.1 | -0.005 (max 0.029) | +0.010 (max 0.093) | -0.000 (max 0.000) | +0.00006 (max 0.00026) | 8/8 |
+| CIC DDoS–PortScan | mc | single_mc/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | -0.000 (max 0.000) | +0.00004 (max 0.00024) | 8/8 |
+| CIC DoS–PortScan | banks | single_banks/classcond | 5.3 | -0.143 (max 4.064) | +0.465 (max 5.595) | +0.078 (max 0.731) | -0.00160 (max 0.01570) | 16/16 |
+| CIC DoS–PortScan | banks | single_banks/global | 4.3 | -0.102 (max 1.636) | +0.155 (max 1.069) | +0.027 (max 0.311) | +0.00003 (max 0.00015) | 16/16 |
+| CIC DoS–PortScan | banks | single_banks/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | +0.000 (max 0.004) | -0.00000 (max 0.00002) | 16/16 |
+| CIC DoS–PortScan | banks | two_stage/classcond | 0.2 | +0.088 (max 1.345) | +0.599 (max 8.998) | +0.413 (max 2.072) | +0.02105 (max 0.24963) | 16/16 |
+| CIC DoS–PortScan | banks | two_stage/global | 0.1 | +0.025 (max 0.412) | +0.206 (max 3.436) | +0.006 (max 0.413) | +0.02068 (max 0.24661) | 16/16 |
+| CIC DoS–PortScan | banks | two_stage/margin | 0.0 | +0.000 (max 0.000) | +0.000 (max 0.000) | -0.027 (max 0.376) | +0.01076 (max 0.17138) | 16/16 |
+| CIC DoS–PortScan | mc | single_mc/classcond | 5.6 | -0.026 (max 0.170) | -0.014 (max 0.466) | +0.381 (max 1.593) | -0.00087 (max 0.01219) | 8/8 |
+| CIC DoS–PortScan | mc | single_mc/global | 2.7 | -0.102 (max 0.612) | -0.182 (max 0.797) | +0.003 (max 0.022) | +0.00011 (max 0.00054) | 8/8 |
+| CIC DoS–PortScan | mc | single_mc/margin | 0.5 | +0.000 (max 0.000) | +0.001 (max 0.006) | -0.000 (max 0.000) | +0.00001 (max 0.00003) | 8/8 |
+| UNSW Analysis–DoS | banks | single_banks/classcond | 1.3 | +0.812 (max 10.000) | +0.501 (max 5.891) | +0.033 (max 0.222) | +0.02212 (max 0.12745) | 16/16 |
+| UNSW Analysis–DoS | banks | single_banks/global | 4.8 | -0.049 (max 0.378) | +0.527 (max 5.809) | +0.003 (max 0.040) | +0.00003 (max 0.00026) | 16/16 |
+| UNSW Analysis–DoS | banks | single_banks/margin | 7.5 | +0.000 (max 0.000) | +0.849 (max 13.379) | +0.161 (max 2.573) | -0.00000 (max 0.00003) | 16/16 |
+| UNSW Analysis–DoS | banks | two_stage/classcond | 7.4 | -0.090 (max 1.168) | +3.427 (max 43.663) | +0.120 (max 0.586) | +0.00351 (max 0.01669) | 16/16 |
+| UNSW Analysis–DoS | banks | two_stage/global | 24.2 | -0.110 (max 0.928) | +2.544 (max 26.926) | +0.101 (max 0.570) | +0.00147 (max 0.01140) | 16/16 |
+| UNSW Analysis–DoS | banks | two_stage/margin | 24.4 | -0.101 (max 0.790) | +1.786 (max 28.744) | +0.236 (max 3.515) | +0.00053 (max 0.00761) | 16/16 |
+| UNSW Analysis–DoS | mc | single_mc/classcond | 1.6 | +0.120 (max 1.615) | +0.089 (max 1.034) | -0.021 (max 0.169) | -0.00007 (max 0.03566) | 8/8 |
+| UNSW Analysis–DoS | mc | single_mc/global | 2.4 | -0.009 (max 0.069) | +0.269 (max 1.213) | +0.007 (max 0.024) | +0.00003 (max 0.00011) | 8/8 |
+| UNSW Analysis–DoS | mc | single_mc/margin | 5.5 | +0.000 (max 0.000) | +0.066 (max 0.301) | +0.016 (max 0.130) | +0.00001 (max 0.00003) | 8/8 |
+| UNSW Backdoor–Exploits | banks | single_banks/classcond | 0.2 | +0.015 (max 0.161) | +0.165 (max 1.856) | +0.075 (max 0.499) | +0.00218 (max 0.01175) | 16/16 |
+| UNSW Backdoor–Exploits | banks | single_banks/global | 0.9 | -0.015 (max 0.232) | +0.774 (max 8.983) | +0.002 (max 0.035) | +0.00001 (max 0.00006) | 16/16 |
+| UNSW Backdoor–Exploits | banks | single_banks/margin | 5.4 | +0.022 (max 0.375) | +0.136 (max 1.151) | +0.023 (max 0.449) | +0.00000 (max 0.00005) | 16/16 |
+| UNSW Backdoor–Exploits | banks | two_stage/classcond | 4.1 | +0.195 (max 2.909) | +0.894 (max 4.552) | +0.099 (max 0.738) | +0.00699 (max 0.04071) | 16/16 |
+| UNSW Backdoor–Exploits | banks | two_stage/global | 9.7 | -0.038 (max 0.643) | +2.029 (max 13.570) | +0.127 (max 0.897) | +0.00489 (max 0.03311) | 16/16 |
+| UNSW Backdoor–Exploits | banks | two_stage/margin | 17.7 | +0.003 (max 0.428) | +0.235 (max 2.177) | +0.037 (max 0.179) | +0.00178 (max 0.01214) | 16/16 |
+| UNSW Backdoor–Exploits | mc | single_mc/classcond | 0.7 | +0.002 (max 0.196) | +0.123 (max 1.073) | +0.068 (max 0.529) | +0.00512 (max 0.01782) | 8/8 |
+| UNSW Backdoor–Exploits | mc | single_mc/global | 1.1 | +0.000 (max 0.000) | +0.072 (max 0.328) | +0.001 (max 0.005) | -0.00001 (max 0.00005) | 8/8 |
+| UNSW Backdoor–Exploits | mc | single_mc/margin | 5.7 | -0.018 (max 0.071) | +0.019 (max 0.185) | +0.000 (max 0.004) | -0.00000 (max 0.00000) | 8/8 |
+| UNSW DoS–Fuzzers | banks | single_banks/classcond | 0.1 | +0.011 (max 0.189) | +0.175 (max 2.395) | +0.036 (max 0.444) | +0.00422 (max 0.02610) | 16/16 |
+| UNSW DoS–Fuzzers | banks | single_banks/global | 0.4 | -0.001 (max 0.021) | +0.036 (max 0.272) | +0.004 (max 0.068) | +0.00000 (max 0.00005) | 16/16 |
+| UNSW DoS–Fuzzers | banks | single_banks/margin | 6.3 | -0.024 (max 0.399) | +0.503 (max 7.565) | +0.000 (max 0.022) | +0.00000 (max 0.00004) | 16/16 |
+| UNSW DoS–Fuzzers | banks | two_stage/classcond | 4.4 | +0.686 (max 9.458) | +0.910 (max 9.316) | +0.092 (max 0.564) | +0.00425 (max 0.02484) | 16/16 |
+| UNSW DoS–Fuzzers | banks | two_stage/global | 10.6 | -0.152 (max 2.123) | +1.171 (max 8.438) | +0.092 (max 0.585) | +0.00157 (max 0.00803) | 16/16 |
+| UNSW DoS–Fuzzers | banks | two_stage/margin | 19.3 | -0.155 (max 0.778) | +0.083 (max 1.851) | +0.039 (max 0.366) | +0.00046 (max 0.00332) | 16/16 |
+| UNSW DoS–Fuzzers | mc | single_mc/classcond | 1.3 | -0.381 (max 3.132) | -0.337 (max 3.111) | -0.005 (max 0.211) | +0.02035 (max 0.12317) | 8/8 |
+| UNSW DoS–Fuzzers | mc | single_mc/global | 3.4 | -0.013 (max 0.063) | +0.500 (max 2.646) | +0.003 (max 0.024) | -0.00000 (max 0.00009) | 8/8 |
+| UNSW DoS–Fuzzers | mc | single_mc/margin | 14.2 | -0.066 (max 0.273) | -0.008 (max 0.245) | +0.002 (max 0.012) | +0.00000 (max 0.00002) | 8/8 |
+| UNSW Reconnaissance–Shellcode | banks | single_banks/classcond | 0.0 | +0.000 (max 0.000) | +0.004 (max 0.052) | +0.005 (max 0.239) | +0.00526 (max 0.05816) | 16/16 |
+| UNSW Reconnaissance–Shellcode | banks | single_banks/global | 0.3 | +0.000 (max 0.000) | +0.010 (max 0.127) | -0.000 (max 0.001) | -0.00001 (max 0.00009) | 16/16 |
+| UNSW Reconnaissance–Shellcode | banks | single_banks/margin | 3.6 | -0.016 (max 0.152) | +0.088 (max 1.411) | +0.167 (max 2.610) | +0.00000 (max 0.00001) | 16/16 |
+| UNSW Reconnaissance–Shellcode | banks | two_stage/classcond | 1.4 | -0.003 (max 0.101) | +0.037 (max 0.183) | +0.141 (max 0.613) | +0.00037 (max 0.00859) | 16/16 |
+| UNSW Reconnaissance–Shellcode | banks | two_stage/global | 3.8 | -0.038 (max 0.253) | +0.231 (max 1.552) | +0.137 (max 0.611) | -0.00074 (max 0.00568) | 16/16 |
+| UNSW Reconnaissance–Shellcode | banks | two_stage/margin | 9.1 | -0.003 (max 0.101) | +0.074 (max 0.477) | +0.073 (max 0.464) | -0.00083 (max 0.00505) | 16/16 |
+| UNSW Reconnaissance–Shellcode | mc | single_mc/classcond | 0.3 | +0.013 (max 0.051) | +0.012 (max 0.051) | -0.004 (max 0.104) | -0.00179 (max 0.03676) | 8/8 |
+| UNSW Reconnaissance–Shellcode | mc | single_mc/global | 1.3 | +0.000 (max 0.000) | +0.079 (max 0.569) | -0.000 (max 0.002) | -0.00004 (max 0.00010) | 8/8 |
+| UNSW Reconnaissance–Shellcode | mc | single_mc/margin | 4.3 | +0.006 (max 0.051) | +0.036 (max 0.161) | +0.001 (max 0.011) | -0.00000 (max 0.00001) | 8/8 |
+
+Only configurations whose calibration is feasible under both the legacy and corrected zcal enter the means; the last column gives how many did.
 
 ## R2.3 Task 5: comparability of the independently trained banks
 
@@ -539,18 +543,20 @@ Order: specificity s ∈ {2, 5, 10, 15} → weighted clauses → clauses × T (T
 
 'm' = matched training data: every model fitted on the same balanced sample S_bal (≤ 10,000 distinct capped rows per known class, randomly oversampled to exactly 10,000; indices in S_bal_cap_pos.npy / S_bal_fit_idx.npy), same Boolean features for TM and *_boolean trees (the continuous trees use the same rows' raw features), no class weights, same partitions, same selection rule (selection-half J at 5%, decisions infeasible at any budget excluded) and the same strict budget definition. Configurations: the TM ones from the hyperparameter stage, the tree ones from the grid stage. Mean ± SD over seeds; known metrics on the rep half of known validation rows, pseudo-unknown metrics mean over the two directions (rep half).
 
+**Infeasible calibrations (revision 3).** The decision is selected on seed 42. If it is infeasible for another seed at some budget, that seed is not dropped: it uses the best decision feasible at that budget, chosen on the same seed's selection half only (validation data), and the cell is marked **†**. If no decision is feasible the seed has no result and the cell is marked **‡ k/n** (k of n seeds; incomplete aggregate). The column 'seeds primary/fallback/failed' gives the counts for every system and budget; `final.json` also holds the means over primary seeds only (`agg[b].primary_only`). Closed-set metrics do not depend on the budget and are taken from a budget at which the selected decision is feasible, so every seed enters them.
+
 ### Closed-set (no rejection)
 
 | pair | system | closed-set macro F1 (known classes) | native tmu predict F1 | native = custom argmax % | class-tie rows % | saturated rows % | size KB | train s |
 |---|---|---|---|---|---|---|---|---|
-| CIC BruteForce–DDoS | TM_mc_single | 0.976 ± 0.008 | 0.957 ± 0.024 | 100.00 | — | — | 21.9 | 19.0 |
-| CIC BruteForce–DDoS | TM_banks_single | 0.986 ± 0.000 | — | — | 0.00 | 99.9 ± 0.0 | 681.1 | 249.7 |
-| CIC BruteForce–DDoS | OpenSATM_two_stage | 0.981 ± 0.005 | — | — | 0.16 ± 0.07 | 99.9 ± 0.0 | 681.1 | 249.7 |
-| CIC BruteForce–DDoS | TM_banks_best_mechanism | 0.986 ± 0.000 | — | — | 0.00 | 99.9 ± 0.0 | 681.1 | 249.7 |
-| CIC BruteForce–DDoS | RF_boolean | 0.985 ± 0.006 | — | — | 0.00 ± 0.00 | — | 29.9 | 9.4 |
-| CIC BruteForce–DDoS | XGB_boolean | 0.844 ± 0.013 | — | — | 0.00 | — | 4.2 | 0.7 |
+| CIC BruteForce–DDoS | TM_mc_single | 0.959 ± 0.025 | 0.957 ± 0.024 | 100.00 | 0.02 ± 0.02 | 100.0 | 21.9 | 21.3 |
+| CIC BruteForce–DDoS | TM_banks_single | 0.986 ± 0.000 | — | — | 0.00 | 99.9 ± 0.0 | 681.1 | 276.1 |
+| CIC BruteForce–DDoS | OpenSATM_two_stage | 0.981 ± 0.005 | — | — | 0.16 ± 0.07 | 99.9 ± 0.0 | 681.1 | 276.1 |
+| CIC BruteForce–DDoS | TM_banks_best_mechanism | 0.986 ± 0.000 | — | — | 0.00 | 99.9 ± 0.0 | 681.1 | 276.1 |
+| CIC BruteForce–DDoS | RF_boolean | 0.985 ± 0.006 | — | — | 0.00 ± 0.00 | — | 29.9 | 10.0 |
+| CIC BruteForce–DDoS | XGB_boolean | 0.844 ± 0.013 | — | — | 0.00 | — | 4.2 | 1.2 |
 | CIC BruteForce–DDoS | RF_continuous | 0.957 ± 0.017 | — | — | 1.75 ± 1.65 | — | 5.3 | 0.5 |
-| CIC BruteForce–DDoS | XGB_continuous | 0.947 ± 0.004 | — | — | 0.00 | — | 12.4 | 0.8 |
+| CIC BruteForce–DDoS | XGB_continuous | 0.947 ± 0.004 | — | — | 0.00 | — | 12.4 | 1.9 |
 | CIC DDoS–PortScan | TM_mc_single | 0.945 ± 0.033 | 0.945 ± 0.033 | 100.00 | 0.03 ± 0.03 | 100.0 ± 0.0 | 22.5 | 9.0 |
 | CIC DDoS–PortScan | TM_banks_single | 0.987 ± 0.006 | — | — | 0.00 ± 0.00 | 100.0 | 41.9 | 91.2 |
 | CIC DDoS–PortScan | OpenSATM_two_stage | 0.980 ± 0.007 | — | — | 0.00 | 100.0 | 41.9 | 91.2 |
@@ -604,186 +610,186 @@ Order: specificity s ∈ {2, 5, 10, 15} → weighted clauses → clauses × T (T
 
 **Budget 1%**
 
-| pair | system | decision | unknown recall % | precision % | F1 % | known-attack F1 | AUROC | AUPRC | actual known rej. % | Normal FA % | unknowns → Normal % | threshold ties / kmax (cal) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CIC BruteForce–DDoS | TM_mc_single | unclipped/single_mc/classcond | 40.7 ± 3.3 | 46.2 ± 0.7 | 43.2 ± 2.1 | 0.972 ± 0.010 | 0.973 ± 0.013 | 0.527 ± 0.065 | 0.82 ± 0.08 | 0.91 ± 0.04 | 48.6 ± 1.4 | — |
-| CIC BruteForce–DDoS | TM_banks_single | platt/single_banks/classcond | 72.4 ± 36.8 | 58.8 ± 12.5 | 60.8 ± 23.8 | 0.977 ± 0.006 | 0.938 ± 0.079 | 0.515 ± 0.186 | 0.90 ± 0.02 | 0.95 ± 0.05 | 16.8 ± 23.4 | 39/382 |
-| CIC BruteForce–DDoS | OpenSATM_two_stage | unclipped/two_stage/classcond | 9.8 ± 3.8 | 32.9 ± 5.3 | 15.0 ± 5.1 | 0.807 ± 0.106 | 0.111 ± 0.042 | 0.107 ± 0.042 | 0.90 ± 0.03 | 0.01 ± 0.00 | 89.9 ± 3.5 | 153/382 |
-| CIC BruteForce–DDoS | TM_banks_best_mechanism | platt/single_banks/classcond | 72.4 ± 36.8 | 58.8 ± 12.5 | 60.8 ± 23.8 | 0.977 ± 0.006 | 0.938 ± 0.079 | 0.515 ± 0.186 | 0.90 ± 0.02 | 0.95 ± 0.05 | 16.8 ± 23.4 | 39/382 |
-| CIC BruteForce–DDoS | RF_boolean | proba/tree/margin | 83.2 ± 23.5 | 52.5 ± 21.4 | 62.3 ± 22.5 | 0.982 ± 0.000 | 0.995 ± 0.001 | 0.884 ± 0.031 | 0.93 ± 0.01 | 1.60 ± 0.00 | 0.0 | 7/382 |
-| CIC BruteForce–DDoS | XGB_boolean | proba/tree/margin | 20.9 ± 20.6 | 10.4 ± 8.4 | 13.8 ± 12.0 | 0.970 ± 0.011 | 0.778 ± 0.149 | 0.334 ± 0.139 | 0.93 ± 0.03 | 1.75 ± 0.03 | 0.0 | 13/382 |
-| CIC BruteForce–DDoS | RF_continuous | proba/tree/global | 41.7 ± 36.9 | 36.9 ± 27.3 | 37.8 ± 30.1 | 0.963 ± 0.015 | 0.942 ± 0.033 | 0.450 ± 0.191 | 0.33 ± 0.42 | 8.20 ± 4.47 | 14.3 ± 16.7 | 2251/382 |
-| CIC BruteForce–DDoS | XGB_continuous | proba/tree/margin | 97.7 ± 3.2 | 69.3 ± 0.7 | 79.1 ± 0.8 | 0.987 ± 0.002 | 0.996 ± 0.001 | 0.738 ± 0.062 | 0.81 ± 0.07 | 1.57 ± 0.13 | 0.0 | 60/382 |
-| CIC DDoS–PortScan | TM_mc_single | unclipped/single_mc/classcond | 19.9 ± 22.5 | 33.6 ± 25.5 | 21.8 ± 22.0 | 0.977 ± 0.021 | 0.970 ± 0.011 | 0.764 ± 0.066 | 0.90 ± 0.05 | 0.98 ± 0.05 | 33.5 ± 23.4 | 68/321 |
-| CIC DDoS–PortScan | TM_banks_single | unclipped/single_banks/classcond | 32.0 ± 15.2 | 52.1 ± 14.1 | 37.1 ± 12.9 | 0.989 ± 0.007 | 0.987 ± 0.002 | 0.848 ± 0.015 | 0.90 ± 0.03 | 0.90 ± 0.07 | 33.5 ± 23.3 | 6/321 |
-| CIC DDoS–PortScan | OpenSATM_two_stage | platt/two_stage/global | 32.4 ± 6.8 | 44.5 ± 1.0 | 37.1 ± 5.0 | 0.970 ± 0.009 | 0.414 ± 0.114 | 0.444 ± 0.093 | 0.91 ± 0.03 | 0.00 | 58.7 ± 11.7 | 9/321 |
-| CIC DDoS–PortScan | TM_banks_best_mechanism | platt/gate:combined/combined | 32.0 ± 15.2 | 52.0 ± 14.1 | 37.1 ± 12.9 | 0.982 ± 0.000 | 0.981 ± 0.005 | 0.842 ± 0.039 | 0.90 ± 0.03 | 0.90 ± 0.07 | 33.5 ± 23.3 | 2/321 |
-| CIC DDoS–PortScan | RF_boolean | proba/tree/margin | 50.1 ± 0.0 | 48.7 ± 0.2 | 49.0 ± 0.0 | 0.979 ± 0.000 | 0.941 ± 0.035 | 0.760 ± 0.083 | 0.88 ± 0.01 | 1.13 ± 0.01 | 0.0 | 36/321 |
-| CIC DDoS–PortScan | XGB_boolean | proba/tree/global | 0.0 | 0.0 | 0.0 | 0.996 ± 0.000 | 0.894 ± 0.005 | 0.548 ± 0.017 | 0.85 ± 0.02 | 1.10 ± 0.02 | 50.0 | 1/321 |
-| CIC DDoS–PortScan | RF_continuous | proba/tree/margin | 50.0 ± 0.0 | 49.1 ± 1.0 | 49.2 ± 0.3 | 0.994 ± 0.008 | 0.945 ± 0.036 | 0.751 ± 0.080 | 0.68 ± 0.20 | 0.88 ± 0.26 | 0.0 ± 0.0 | 307/321 |
-| CIC DDoS–PortScan | XGB_continuous | proba/tree/margin | 0.0 | 0.5 ± 0.0 | 0.1 ± 0.0 | 0.993 ± 0.010 | 0.975 ± 0.001 | 0.750 ± 0.004 | 0.87 ± 0.06 | 1.12 ± 0.07 | 50.0 | 10/321 |
-| CIC DoS–PortScan | TM_mc_single | clipped/single_mc/margin | 38.5 ± 15.4 | 61.7 ± 18.8 | 44.1 ± 14.0 | 0.994 ± 0.009 | 0.964 ± 0.034 | 0.844 ± 0.093 | 0.93 ± 0.01 | 1.09 ± 0.01 | 33.3 ± 23.4 | 17/291 |
-| CIC DoS–PortScan | TM_banks_single | unclipped/single_banks/relmargin | 39.2 ± 14.8 | 47.1 ± 1.4 | 41.3 ± 10.7 | 1.000 | 0.989 ± 0.000 | 0.909 ± 0.006 | 0.95 ± 0.01 | 1.10 ± 0.02 | 50.0 | 22/291 |
-| CIC DoS–PortScan | OpenSATM_two_stage | clipped/two_stage/global | 37.7 ± 11.3 | 49.6 ± 0.4 | 41.8 ± 8.1 | 0.983 ± 0.000 | 0.465 ± 0.040 | 0.469 ± 0.084 | 0.16 ± 0.18 | 0.17 ± 0.22 | 62.3 ± 11.3 | 4111/291 |
-| CIC DoS–PortScan | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 39.2 ± 14.8 | 47.1 ± 1.4 | 41.3 ± 10.7 | 1.000 | 0.989 ± 0.000 | 0.909 ± 0.006 | 0.95 ± 0.01 | 1.10 ± 0.02 | 50.0 | 22/291 |
-| CIC DoS–PortScan | RF_boolean | proba/tree/margin | 98.6 ± 1.2 | 96.8 ± 1.0 | 97.7 ± 0.1 | 0.998 ± 0.003 | 0.996 ± 0.003 | 0.976 ± 0.016 | 0.74 ± 0.25 | 0.87 ± 0.30 | 1.4 ± 1.2 | 9836/291 |
-| CIC DoS–PortScan | XGB_boolean | proba/tree/margin | 98.4 ± 1.4 | 96.0 ± 0.1 | 97.2 ± 0.7 | 1.000 | 0.995 ± 0.000 | 0.973 ± 0.002 | 0.93 ± 0.03 | 1.09 ± 0.03 | 0.7 ± 0.8 | 6/291 |
-| CIC DoS–PortScan | RF_continuous | proba/tree/global | 100.0 | 96.2 ± 0.6 | 98.1 ± 0.3 | 0.983 ± 0.000 | 0.999 ± 0.000 | 0.992 ± 0.000 | 0.89 ± 0.16 | 1.02 ± 0.19 | 0.0 | 94/291 |
-| CIC DoS–PortScan | XGB_continuous | proba/tree/margin | 59.7 ± 28.1 | 78.6 ± 22.8 | 66.8 ± 25.6 | 1.000 | 0.992 ± 0.000 | 0.945 ± 0.000 | 0.92 ± 0.02 | 1.07 ± 0.02 | 23.2 ± 20.3 | 10/291 |
-| UNSW Analysis–DoS | TM_mc_single | range/single_mc/margin | 15.2 ± 2.0 | 17.9 ± 1.6 | 14.3 ± 1.5 | 0.504 ± 0.006 | 0.961 ± 0.002 | 0.169 ± 0.011 | 1.01 ± 0.06 | 2.10 ± 0.13 | 0.3 ± 0.2 | 7/465 |
-| UNSW Analysis–DoS | TM_banks_single | range/single_banks/margin | 7.5 ± 2.9 | 11.2 ± 3.3 | 8.0 ± 2.8 | 0.471 ± 0.009 | 0.951 ± 0.005 | 0.136 ± 0.017 | 1.03 ± 0.00 | 2.58 ± 0.07 | 0.0 ± 0.0 | 1/465 |
-| UNSW Analysis–DoS | OpenSATM_two_stage | range/two_stage/margin | 8.6 ± 3.0 | 12.7 ± 3.4 | 9.2 ± 2.9 | 0.469 ± 0.008 | 0.944 ± 0.016 | 0.145 ± 0.019 | 1.02 ± 0.03 | 2.05 ± 0.11 | 1.2 ± 1.4 | 3/465 |
-| UNSW Analysis–DoS | TM_banks_best_mechanism | range/two_stage/margin | 8.6 ± 3.0 | 12.7 ± 3.4 | 9.2 ± 2.9 | 0.469 ± 0.008 | 0.944 ± 0.016 | 0.145 ± 0.019 | 1.02 ± 0.03 | 2.05 ± 0.11 | 1.2 ± 1.4 | 3/465 |
-| UNSW Analysis–DoS | RF_boolean | proba/tree/global | 19.2 ± 0.7 | 21.1 ± 0.5 | 17.4 ± 0.6 | 0.528 ± 0.001 | 0.961 ± 0.001 | 0.193 ± 0.001 | 0.95 ± 0.01 | 2.05 ± 0.00 | 0.0 ± 0.0 | 13/465 |
-| UNSW Analysis–DoS | XGB_boolean | proba/tree/global | 13.0 ± 0.6 | 14.8 ± 0.6 | 11.8 ± 0.6 | 0.501 ± 0.001 | 0.960 ± 0.001 | 0.152 ± 0.005 | 1.05 ± 0.00 | 2.18 ± 0.02 | 0.0 | 1/465 |
-| UNSW Analysis–DoS | RF_continuous | proba/tree/global | 12.9 ± 4.5 | 17.7 ± 3.8 | 12.4 ± 3.7 | 0.625 ± 0.007 | 0.958 ± 0.001 | 0.193 ± 0.010 | 0.72 ± 0.16 | 2.14 ± 0.01 | 0.0 | 329/465 |
-| UNSW Analysis–DoS | XGB_continuous | proba/tree/global | 14.1 ± 2.0 | 16.4 ± 3.6 | 13.0 ± 2.8 | 0.622 ± 0.003 | 0.970 ± 0.001 | 0.186 ± 0.012 | 0.95 ± 0.01 | 2.17 ± 0.01 | 0.0 | 1/465 |
-| UNSW Backdoor–Exploits | TM_mc_single | unclipped/single_mc/global | 14.7 ± 0.3 | 25.8 ± 1.0 | 14.6 ± 0.5 | 0.509 ± 0.016 | 0.932 ± 0.024 | 0.227 ± 0.028 | 0.92 ± 0.03 | 2.21 ± 0.06 | 0.3 ± 0.2 | 26/451 |
-| UNSW Backdoor–Exploits | TM_banks_single | unclipped/single_banks/relmargin | 16.0 ± 1.3 | 28.0 ± 1.9 | 16.7 ± 1.7 | 0.458 ± 0.005 | 0.964 ± 0.001 | 0.262 ± 0.013 | 0.97 ± 0.03 | 2.22 ± 0.03 | 0.0 ± 0.0 | 7/451 |
-| UNSW Backdoor–Exploits | OpenSATM_two_stage | range/two_stage/global | 13.9 ± 1.3 | 26.5 ± 0.8 | 15.1 ± 1.1 | 0.477 ± 0.023 | 0.945 ± 0.007 | 0.257 ± 0.012 | 0.98 ± 0.03 | 1.56 ± 0.09 | 2.2 ± 0.9 | 6/451 |
-| UNSW Backdoor–Exploits | TM_banks_best_mechanism | range/two_stage/global | 13.9 ± 1.3 | 26.5 ± 0.8 | 15.1 ± 1.1 | 0.477 ± 0.023 | 0.945 ± 0.007 | 0.257 ± 0.012 | 0.98 ± 0.03 | 1.56 ± 0.09 | 2.2 ± 0.9 | 6/451 |
-| UNSW Backdoor–Exploits | RF_boolean | proba/tree/global | 15.2 ± 1.1 | 25.0 ± 0.7 | 14.3 ± 0.4 | 0.552 ± 0.007 | 0.965 ± 0.000 | 0.241 ± 0.002 | 0.94 ± 0.02 | 1.81 ± 0.02 | 0.0 ± 0.0 | 10/451 |
-| UNSW Backdoor–Exploits | XGB_boolean | proba/tree/global | 14.9 ± 0.3 | 22.2 ± 0.6 | 12.7 ± 0.3 | 0.539 ± 0.001 | 0.962 ± 0.000 | 0.222 ± 0.001 | 0.93 ± 0.02 | 1.81 ± 0.01 | 0.0 ± 0.0 | 15/451 |
-| UNSW Backdoor–Exploits | RF_continuous | proba/tree/global | 15.6 ± 0.6 | 23.1 ± 0.4 | 13.6 ± 0.1 | 0.630 ± 0.005 | 0.964 ± 0.001 | 0.231 ± 0.004 | 1.00 ± 0.02 | 1.89 ± 0.00 | 0.0 | 1/451 |
-| UNSW Backdoor–Exploits | XGB_continuous | proba/tree/global | 14.1 ± 0.5 | 19.2 ± 1.7 | 11.3 ± 0.8 | 0.665 ± 0.002 | 0.964 ± 0.000 | 0.220 ± 0.003 | 1.00 ± 0.04 | 1.84 ± 0.01 | 0.0 | 2/451 |
-| UNSW DoS–Fuzzers | TM_mc_single | unclipped/single_mc/global | 24.2 ± 0.5 | 38.2 ± 1.6 | 29.4 ± 0.6 | 0.416 ± 0.003 | 0.945 ± 0.005 | 0.329 ± 0.006 | 0.96 ± 0.02 | 2.38 ± 0.06 | 0.1 ± 0.0 | 59/456 |
-| UNSW DoS–Fuzzers | TM_banks_single | unclipped/single_banks/relmargin | 14.4 ± 1.2 | 26.1 ± 1.0 | 18.4 ± 1.2 | 0.416 ± 0.001 | 0.959 ± 0.001 | 0.264 ± 0.003 | 0.98 ± 0.07 | 2.06 ± 0.02 | 0.9 ± 0.5 | 1/456 |
-| UNSW DoS–Fuzzers | OpenSATM_two_stage | unclipped/two_stage/relmargin | 12.5 ± 2.1 | 24.9 ± 1.8 | 16.5 ± 2.3 | 0.419 ± 0.001 | 0.853 ± 0.057 | 0.229 ± 0.023 | 0.94 ± 0.08 | 1.16 ± 0.24 | 13.3 ± 6.6 | 4/456 |
-| UNSW DoS–Fuzzers | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 14.4 ± 1.2 | 26.1 ± 1.0 | 18.4 ± 1.2 | 0.416 ± 0.001 | 0.959 ± 0.001 | 0.264 ± 0.003 | 0.98 ± 0.07 | 2.06 ± 0.02 | 0.9 ± 0.5 | 1/456 |
-| UNSW DoS–Fuzzers | RF_boolean | proba/tree/global | 16.0 ± 0.0 | 28.4 ± 0.5 | 20.5 ± 0.1 | 0.450 ± 0.003 | 0.962 ± 0.000 | 0.281 ± 0.005 | 1.04 ± 0.03 | 1.31 ± 0.05 | 11.7 ± 0.4 | 3/456 |
-| UNSW DoS–Fuzzers | XGB_boolean | proba/tree/global | 20.9 ± 1.3 | 34.0 ± 1.0 | 25.7 ± 1.2 | 0.409 ± 0.003 | 0.962 ± 0.000 | 0.315 ± 0.006 | 1.01 ± 0.02 | 1.74 ± 0.02 | 1.5 ± 0.6 | 5/456 |
-| UNSW DoS–Fuzzers | RF_continuous | proba/tree/global | 9.9 ± 1.9 | 21.4 ± 2.9 | 13.5 ± 2.3 | 0.544 ± 0.003 | 0.962 ± 0.001 | 0.258 ± 0.015 | 0.93 ± 0.04 | 1.32 ± 0.01 | 10.7 ± 0.0 | 3/456 |
-| UNSW DoS–Fuzzers | XGB_continuous | proba/tree/global | 20.6 ± 0.9 | 33.9 ± 1.5 | 25.5 ± 1.1 | 0.481 ± 0.004 | 0.964 ± 0.000 | 0.299 ± 0.003 | 1.00 ± 0.01 | 2.06 ± 0.12 | 1.4 ± 1.1 | 6/456 |
-| UNSW Reconnaissance–Shellcode | TM_mc_single | range/single_mc/margin | 15.2 ± 7.5 | 10.1 ± 5.1 | 9.4 ± 5.1 | 0.365 ± 0.019 | 0.922 ± 0.008 | 0.084 ± 0.020 | 0.96 ± 0.06 | 2.44 ± 0.07 | 0.0 | 19/469 |
-| UNSW Reconnaissance–Shellcode | TM_banks_single | unclipped/single_banks/global | 28.3 ± 9.2 | 17.3 ± 4.3 | 17.3 ± 5.0 | 0.400 ± 0.007 | 0.961 ± 0.010 | 0.143 ± 0.020 | 1.01 ± 0.03 | 2.34 ± 0.05 | 0.0 | 16/469 |
-| UNSW Reconnaissance–Shellcode | OpenSATM_two_stage | clipped/two_stage/global | 24.2 ± 17.1 | 14.0 ± 9.9 | 14.4 ± 10.2 | 0.398 ± 0.010 | 0.967 ± 0.006 | 0.154 ± 0.029 | 0.67 ± 0.48 | 1.99 ± 0.02 | 0.0 | 198/469 |
-| UNSW Reconnaissance–Shellcode | TM_banks_best_mechanism | clipped/two_stage/global | 24.2 ± 17.1 | 14.0 ± 9.9 | 14.4 ± 10.2 | 0.398 ± 0.010 | 0.967 ± 0.006 | 0.154 ± 0.029 | 0.67 ± 0.48 | 1.99 ± 0.02 | 0.0 | 198/469 |
-| UNSW Reconnaissance–Shellcode | RF_boolean | proba/tree/global | 5.8 ± 0.5 | 5.6 ± 1.0 | 4.7 ± 0.8 | 0.420 ± 0.016 | 0.932 ± 0.002 | 0.081 ± 0.005 | 1.02 ± 0.05 | 1.95 ± 0.00 | 0.0 | 9/469 |
-| UNSW Reconnaissance–Shellcode | XGB_boolean | proba/tree/global | 9.2 ± 1.2 | 6.4 ± 0.2 | 5.7 ± 0.2 | 0.410 ± 0.000 | 0.943 ± 0.001 | 0.075 ± 0.001 | 1.00 ± 0.04 | 2.10 ± 0.01 | 0.0 | 26/469 |
-| UNSW Reconnaissance–Shellcode | RF_continuous | proba/tree/global | 9.7 ± 4.0 | 8.7 ± 2.2 | 7.4 ± 2.2 | 0.489 ± 0.023 | 0.944 ± 0.005 | 0.086 ± 0.011 | 0.99 ± 0.01 | 1.99 ± 0.00 | 0.0 | 15/469 |
-| UNSW Reconnaissance–Shellcode | XGB_continuous | proba/tree/global | 44.6 ± 1.4 | 27.1 ± 0.5 | 29.2 ± 0.7 | 0.402 ± 0.004 | 0.974 ± 0.001 | 0.237 ± 0.009 | 0.99 ± 0.02 | 2.49 ± 0.01 | 0.0 | 17/469 |
+| pair | system | decision | unknown recall % | precision % | F1 % | known-attack F1 | AUROC | AUPRC | actual known rej. % | Normal FA % | unknowns → Normal % | threshold ties / kmax (cal) | seeds primary/fallback/failed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CIC BruteForce–DDoS | TM_mc_single | unclipped/single_mc/classcond | 53.7 ± 18.7 | 52.1 ± 8.4 | 52.0 ± 12.6 | 0.967 ± 0.011 | 0.977 ± 0.012 | 0.559 ± 0.070 | 0.83 ± 0.06 | 2.63 ± 2.43 | 38.3 ± 14.5 | 72/382 | 2/1/0 † |
+| CIC BruteForce–DDoS | TM_banks_single | platt/single_banks/classcond | 72.4 ± 36.8 | 58.8 ± 12.5 | 60.8 ± 23.8 | 0.977 ± 0.006 | 0.938 ± 0.079 | 0.515 ± 0.186 | 0.90 ± 0.02 | 0.95 ± 0.05 | 16.8 ± 23.4 | 39/382 | 3/0/0 |
+| CIC BruteForce–DDoS | OpenSATM_two_stage | unclipped/two_stage/classcond | 9.8 ± 3.8 | 32.9 ± 5.3 | 15.0 ± 5.1 | 0.807 ± 0.106 | 0.111 ± 0.042 | 0.107 ± 0.042 | 0.90 ± 0.03 | 0.01 ± 0.00 | 89.9 ± 3.5 | 153/382 | 3/0/0 |
+| CIC BruteForce–DDoS | TM_banks_best_mechanism | platt/single_banks/classcond | 72.4 ± 36.8 | 58.8 ± 12.5 | 60.8 ± 23.8 | 0.977 ± 0.006 | 0.938 ± 0.079 | 0.515 ± 0.186 | 0.90 ± 0.02 | 0.95 ± 0.05 | 16.8 ± 23.4 | 39/382 | 3/0/0 |
+| CIC BruteForce–DDoS | RF_boolean | proba/tree/margin | 83.2 ± 23.5 | 52.5 ± 21.4 | 62.3 ± 22.5 | 0.982 ± 0.000 | 0.995 ± 0.001 | 0.884 ± 0.031 | 0.93 ± 0.01 | 1.60 ± 0.00 | 0.0 | 7/382 | 3/0/0 |
+| CIC BruteForce–DDoS | XGB_boolean | proba/tree/margin | 20.9 ± 20.6 | 10.4 ± 8.4 | 13.8 ± 12.0 | 0.970 ± 0.011 | 0.778 ± 0.149 | 0.334 ± 0.139 | 0.93 ± 0.03 | 1.75 ± 0.03 | 0.0 | 13/382 | 3/0/0 |
+| CIC BruteForce–DDoS | RF_continuous | proba/tree/global | 41.7 ± 36.9 | 36.9 ± 27.3 | 37.8 ± 30.1 | 0.963 ± 0.015 | 0.942 ± 0.033 | 0.450 ± 0.191 | 0.33 ± 0.42 | 8.20 ± 4.47 | 14.3 ± 16.7 | 2251/382 | 3/0/0 |
+| CIC BruteForce–DDoS | XGB_continuous | proba/tree/margin | 97.7 ± 3.2 | 69.3 ± 0.7 | 79.1 ± 0.8 | 0.987 ± 0.002 | 0.996 ± 0.001 | 0.738 ± 0.062 | 0.81 ± 0.07 | 1.57 ± 0.13 | 0.0 | 60/382 | 3/0/0 |
+| CIC DDoS–PortScan | TM_mc_single | unclipped/single_mc/classcond | 19.9 ± 22.5 | 33.6 ± 25.5 | 21.8 ± 22.0 | 0.977 ± 0.021 | 0.970 ± 0.011 | 0.764 ± 0.066 | 0.90 ± 0.05 | 0.98 ± 0.05 | 33.5 ± 23.4 | 68/321 | 3/0/0 |
+| CIC DDoS–PortScan | TM_banks_single | unclipped/single_banks/classcond | 32.0 ± 15.2 | 52.1 ± 14.1 | 37.1 ± 12.9 | 0.989 ± 0.007 | 0.987 ± 0.002 | 0.848 ± 0.015 | 0.90 ± 0.03 | 0.90 ± 0.07 | 33.5 ± 23.3 | 6/321 | 3/0/0 |
+| CIC DDoS–PortScan | OpenSATM_two_stage | platt/two_stage/global | 32.4 ± 6.8 | 44.5 ± 1.0 | 37.1 ± 5.0 | 0.970 ± 0.009 | 0.414 ± 0.114 | 0.444 ± 0.093 | 0.91 ± 0.03 | 0.00 | 58.7 ± 11.7 | 9/321 | 3/0/0 |
+| CIC DDoS–PortScan | TM_banks_best_mechanism | platt/gate:combined/combined | 32.0 ± 15.2 | 52.0 ± 14.1 | 37.1 ± 12.9 | 0.982 ± 0.000 | 0.981 ± 0.005 | 0.842 ± 0.039 | 0.90 ± 0.03 | 0.90 ± 0.07 | 33.5 ± 23.3 | 2/321 | 3/0/0 |
+| CIC DDoS–PortScan | RF_boolean | proba/tree/margin | 50.1 ± 0.0 | 48.7 ± 0.2 | 49.0 ± 0.0 | 0.979 ± 0.000 | 0.941 ± 0.035 | 0.760 ± 0.083 | 0.88 ± 0.01 | 1.13 ± 0.01 | 0.0 | 36/321 | 3/0/0 |
+| CIC DDoS–PortScan | XGB_boolean | proba/tree/global | 0.0 | 0.0 | 0.0 | 0.996 ± 0.000 | 0.894 ± 0.005 | 0.548 ± 0.017 | 0.85 ± 0.02 | 1.10 ± 0.02 | 50.0 | 1/321 | 3/0/0 |
+| CIC DDoS–PortScan | RF_continuous | proba/tree/margin | 50.0 ± 0.0 | 49.1 ± 1.0 | 49.2 ± 0.3 | 0.994 ± 0.008 | 0.945 ± 0.036 | 0.751 ± 0.080 | 0.68 ± 0.20 | 0.88 ± 0.26 | 0.0 ± 0.0 | 307/321 | 3/0/0 |
+| CIC DDoS–PortScan | XGB_continuous | proba/tree/margin | 0.0 | 0.5 ± 0.0 | 0.1 ± 0.0 | 0.993 ± 0.010 | 0.975 ± 0.001 | 0.750 ± 0.004 | 0.87 ± 0.06 | 1.12 ± 0.07 | 50.0 | 10/321 | 3/0/0 |
+| CIC DoS–PortScan | TM_mc_single | clipped/single_mc/margin | 38.5 ± 15.4 | 61.7 ± 18.8 | 44.1 ± 14.0 | 0.994 ± 0.009 | 0.964 ± 0.034 | 0.844 ± 0.093 | 0.93 ± 0.01 | 1.09 ± 0.01 | 33.3 ± 23.4 | 17/291 | 3/0/0 |
+| CIC DoS–PortScan | TM_banks_single | unclipped/single_banks/relmargin | 39.2 ± 14.8 | 47.1 ± 1.4 | 41.3 ± 10.7 | 1.000 | 0.989 ± 0.000 | 0.909 ± 0.006 | 0.95 ± 0.01 | 1.10 ± 0.02 | 50.0 | 22/291 | 3/0/0 |
+| CIC DoS–PortScan | OpenSATM_two_stage | clipped/two_stage/global | 37.7 ± 11.3 | 49.6 ± 0.4 | 41.8 ± 8.1 | 0.983 ± 0.000 | 0.465 ± 0.040 | 0.469 ± 0.084 | 0.16 ± 0.18 | 0.17 ± 0.22 | 62.3 ± 11.3 | 4111/291 | 3/0/0 |
+| CIC DoS–PortScan | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 39.2 ± 14.8 | 47.1 ± 1.4 | 41.3 ± 10.7 | 1.000 | 0.989 ± 0.000 | 0.909 ± 0.006 | 0.95 ± 0.01 | 1.10 ± 0.02 | 50.0 | 22/291 | 3/0/0 |
+| CIC DoS–PortScan | RF_boolean | proba/tree/margin | 98.6 ± 1.2 | 96.8 ± 1.0 | 97.7 ± 0.1 | 0.998 ± 0.003 | 0.996 ± 0.003 | 0.976 ± 0.016 | 0.74 ± 0.25 | 0.87 ± 0.30 | 1.4 ± 1.2 | 9836/291 | 3/0/0 |
+| CIC DoS–PortScan | XGB_boolean | proba/tree/margin | 98.4 ± 1.4 | 96.0 ± 0.1 | 97.2 ± 0.7 | 1.000 | 0.995 ± 0.000 | 0.973 ± 0.002 | 0.93 ± 0.03 | 1.09 ± 0.03 | 0.7 ± 0.8 | 6/291 | 3/0/0 |
+| CIC DoS–PortScan | RF_continuous | proba/tree/global | 100.0 | 96.2 ± 0.6 | 98.1 ± 0.3 | 0.983 ± 0.000 | 0.999 ± 0.000 | 0.992 ± 0.000 | 0.89 ± 0.16 | 1.02 ± 0.19 | 0.0 | 94/291 | 3/0/0 |
+| CIC DoS–PortScan | XGB_continuous | proba/tree/margin | 59.7 ± 28.1 | 78.6 ± 22.8 | 66.8 ± 25.6 | 1.000 | 0.992 ± 0.000 | 0.945 ± 0.000 | 0.92 ± 0.02 | 1.07 ± 0.02 | 23.2 ± 20.3 | 10/291 | 3/0/0 |
+| UNSW Analysis–DoS | TM_mc_single | range/single_mc/margin | 15.2 ± 2.0 | 17.9 ± 1.6 | 14.3 ± 1.5 | 0.504 ± 0.006 | 0.961 ± 0.002 | 0.169 ± 0.011 | 1.01 ± 0.06 | 2.10 ± 0.13 | 0.3 ± 0.2 | 7/465 | 3/0/0 |
+| UNSW Analysis–DoS | TM_banks_single | range/single_banks/margin | 7.5 ± 2.9 | 11.2 ± 3.3 | 8.0 ± 2.8 | 0.471 ± 0.009 | 0.951 ± 0.005 | 0.136 ± 0.017 | 1.03 ± 0.00 | 2.58 ± 0.07 | 0.0 ± 0.0 | 1/465 | 3/0/0 |
+| UNSW Analysis–DoS | OpenSATM_two_stage | range/two_stage/margin | 8.6 ± 3.0 | 12.7 ± 3.4 | 9.2 ± 2.9 | 0.469 ± 0.008 | 0.944 ± 0.016 | 0.145 ± 0.019 | 1.02 ± 0.03 | 2.05 ± 0.11 | 1.2 ± 1.4 | 3/465 | 3/0/0 |
+| UNSW Analysis–DoS | TM_banks_best_mechanism | range/two_stage/margin | 8.6 ± 3.0 | 12.7 ± 3.4 | 9.2 ± 2.9 | 0.469 ± 0.008 | 0.944 ± 0.016 | 0.145 ± 0.019 | 1.02 ± 0.03 | 2.05 ± 0.11 | 1.2 ± 1.4 | 3/465 | 3/0/0 |
+| UNSW Analysis–DoS | RF_boolean | proba/tree/global | 19.2 ± 0.7 | 21.1 ± 0.5 | 17.4 ± 0.6 | 0.528 ± 0.001 | 0.961 ± 0.001 | 0.193 ± 0.001 | 0.95 ± 0.01 | 2.05 ± 0.00 | 0.0 ± 0.0 | 13/465 | 3/0/0 |
+| UNSW Analysis–DoS | XGB_boolean | proba/tree/global | 13.0 ± 0.6 | 14.8 ± 0.6 | 11.8 ± 0.6 | 0.501 ± 0.001 | 0.960 ± 0.001 | 0.152 ± 0.005 | 1.05 ± 0.00 | 2.18 ± 0.02 | 0.0 | 1/465 | 3/0/0 |
+| UNSW Analysis–DoS | RF_continuous | proba/tree/global | 12.9 ± 4.5 | 17.7 ± 3.8 | 12.4 ± 3.7 | 0.625 ± 0.007 | 0.958 ± 0.001 | 0.193 ± 0.010 | 0.72 ± 0.16 | 2.14 ± 0.01 | 0.0 | 329/465 | 3/0/0 |
+| UNSW Analysis–DoS | XGB_continuous | proba/tree/global | 14.1 ± 2.0 | 16.4 ± 3.6 | 13.0 ± 2.8 | 0.622 ± 0.003 | 0.970 ± 0.001 | 0.186 ± 0.012 | 0.95 ± 0.01 | 2.17 ± 0.01 | 0.0 | 1/465 | 3/0/0 |
+| UNSW Backdoor–Exploits | TM_mc_single | unclipped/single_mc/global | 14.7 ± 0.3 | 25.8 ± 1.0 | 14.6 ± 0.5 | 0.509 ± 0.016 | 0.932 ± 0.024 | 0.227 ± 0.028 | 0.92 ± 0.03 | 2.21 ± 0.06 | 0.3 ± 0.2 | 26/451 | 3/0/0 |
+| UNSW Backdoor–Exploits | TM_banks_single | unclipped/single_banks/relmargin | 16.0 ± 1.3 | 28.0 ± 1.9 | 16.7 ± 1.7 | 0.458 ± 0.005 | 0.964 ± 0.001 | 0.262 ± 0.013 | 0.97 ± 0.03 | 2.22 ± 0.03 | 0.0 ± 0.0 | 7/451 | 3/0/0 |
+| UNSW Backdoor–Exploits | OpenSATM_two_stage | range/two_stage/global | 13.9 ± 1.3 | 26.5 ± 0.8 | 15.1 ± 1.1 | 0.477 ± 0.023 | 0.945 ± 0.007 | 0.257 ± 0.012 | 0.98 ± 0.03 | 1.56 ± 0.09 | 2.2 ± 0.9 | 6/451 | 3/0/0 |
+| UNSW Backdoor–Exploits | TM_banks_best_mechanism | range/two_stage/global | 13.9 ± 1.3 | 26.5 ± 0.8 | 15.1 ± 1.1 | 0.477 ± 0.023 | 0.945 ± 0.007 | 0.257 ± 0.012 | 0.98 ± 0.03 | 1.56 ± 0.09 | 2.2 ± 0.9 | 6/451 | 3/0/0 |
+| UNSW Backdoor–Exploits | RF_boolean | proba/tree/global | 15.2 ± 1.1 | 25.0 ± 0.7 | 14.3 ± 0.4 | 0.552 ± 0.007 | 0.965 ± 0.000 | 0.241 ± 0.002 | 0.94 ± 0.02 | 1.81 ± 0.02 | 0.0 ± 0.0 | 10/451 | 3/0/0 |
+| UNSW Backdoor–Exploits | XGB_boolean | proba/tree/global | 14.9 ± 0.3 | 22.2 ± 0.6 | 12.7 ± 0.3 | 0.539 ± 0.001 | 0.962 ± 0.000 | 0.222 ± 0.001 | 0.93 ± 0.02 | 1.81 ± 0.01 | 0.0 ± 0.0 | 15/451 | 3/0/0 |
+| UNSW Backdoor–Exploits | RF_continuous | proba/tree/global | 15.6 ± 0.6 | 23.1 ± 0.4 | 13.6 ± 0.1 | 0.630 ± 0.005 | 0.964 ± 0.001 | 0.231 ± 0.004 | 1.00 ± 0.02 | 1.89 ± 0.00 | 0.0 | 1/451 | 3/0/0 |
+| UNSW Backdoor–Exploits | XGB_continuous | proba/tree/global | 14.1 ± 0.5 | 19.2 ± 1.7 | 11.3 ± 0.8 | 0.665 ± 0.002 | 0.964 ± 0.000 | 0.220 ± 0.003 | 1.00 ± 0.04 | 1.84 ± 0.01 | 0.0 | 2/451 | 3/0/0 |
+| UNSW DoS–Fuzzers | TM_mc_single | unclipped/single_mc/global | 24.2 ± 0.5 | 38.2 ± 1.6 | 29.4 ± 0.6 | 0.416 ± 0.003 | 0.945 ± 0.005 | 0.329 ± 0.006 | 0.96 ± 0.02 | 2.38 ± 0.06 | 0.1 ± 0.0 | 59/456 | 3/0/0 |
+| UNSW DoS–Fuzzers | TM_banks_single | unclipped/single_banks/relmargin | 14.4 ± 1.2 | 26.1 ± 1.0 | 18.4 ± 1.2 | 0.416 ± 0.001 | 0.959 ± 0.001 | 0.264 ± 0.003 | 0.98 ± 0.07 | 2.06 ± 0.02 | 0.9 ± 0.5 | 1/456 | 3/0/0 |
+| UNSW DoS–Fuzzers | OpenSATM_two_stage | unclipped/two_stage/relmargin | 12.5 ± 2.1 | 24.9 ± 1.8 | 16.5 ± 2.3 | 0.419 ± 0.001 | 0.853 ± 0.057 | 0.229 ± 0.023 | 0.94 ± 0.08 | 1.16 ± 0.24 | 13.3 ± 6.6 | 4/456 | 3/0/0 |
+| UNSW DoS–Fuzzers | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 14.4 ± 1.2 | 26.1 ± 1.0 | 18.4 ± 1.2 | 0.416 ± 0.001 | 0.959 ± 0.001 | 0.264 ± 0.003 | 0.98 ± 0.07 | 2.06 ± 0.02 | 0.9 ± 0.5 | 1/456 | 3/0/0 |
+| UNSW DoS–Fuzzers | RF_boolean | proba/tree/global | 16.0 ± 0.0 | 28.4 ± 0.5 | 20.5 ± 0.1 | 0.450 ± 0.003 | 0.962 ± 0.000 | 0.281 ± 0.005 | 1.04 ± 0.03 | 1.31 ± 0.05 | 11.7 ± 0.4 | 3/456 | 3/0/0 |
+| UNSW DoS–Fuzzers | XGB_boolean | proba/tree/global | 20.9 ± 1.3 | 34.0 ± 1.0 | 25.7 ± 1.2 | 0.409 ± 0.003 | 0.962 ± 0.000 | 0.315 ± 0.006 | 1.01 ± 0.02 | 1.74 ± 0.02 | 1.5 ± 0.6 | 5/456 | 3/0/0 |
+| UNSW DoS–Fuzzers | RF_continuous | proba/tree/global | 9.9 ± 1.9 | 21.4 ± 2.9 | 13.5 ± 2.3 | 0.544 ± 0.003 | 0.962 ± 0.001 | 0.258 ± 0.015 | 0.93 ± 0.04 | 1.32 ± 0.01 | 10.7 ± 0.0 | 3/456 | 3/0/0 |
+| UNSW DoS–Fuzzers | XGB_continuous | proba/tree/global | 20.6 ± 0.9 | 33.9 ± 1.5 | 25.5 ± 1.1 | 0.481 ± 0.004 | 0.964 ± 0.000 | 0.299 ± 0.003 | 1.00 ± 0.01 | 2.06 ± 0.12 | 1.4 ± 1.1 | 6/456 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | TM_mc_single | range/single_mc/margin | 15.2 ± 7.5 | 10.1 ± 5.1 | 9.4 ± 5.1 | 0.365 ± 0.019 | 0.922 ± 0.008 | 0.084 ± 0.020 | 0.96 ± 0.06 | 2.44 ± 0.07 | 0.0 | 19/469 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | TM_banks_single | unclipped/single_banks/global | 28.3 ± 9.2 | 17.3 ± 4.3 | 17.3 ± 5.0 | 0.400 ± 0.007 | 0.961 ± 0.010 | 0.143 ± 0.020 | 1.01 ± 0.03 | 2.34 ± 0.05 | 0.0 | 16/469 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | OpenSATM_two_stage | clipped/two_stage/global | 24.2 ± 17.1 | 14.0 ± 9.9 | 14.4 ± 10.2 | 0.398 ± 0.010 | 0.967 ± 0.006 | 0.154 ± 0.029 | 0.67 ± 0.48 | 1.99 ± 0.02 | 0.0 | 198/469 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | TM_banks_best_mechanism | clipped/two_stage/global | 24.2 ± 17.1 | 14.0 ± 9.9 | 14.4 ± 10.2 | 0.398 ± 0.010 | 0.967 ± 0.006 | 0.154 ± 0.029 | 0.67 ± 0.48 | 1.99 ± 0.02 | 0.0 | 198/469 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | RF_boolean | proba/tree/global | 5.8 ± 0.5 | 5.6 ± 1.0 | 4.7 ± 0.8 | 0.420 ± 0.016 | 0.932 ± 0.002 | 0.081 ± 0.005 | 1.02 ± 0.05 | 1.95 ± 0.00 | 0.0 | 9/469 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | XGB_boolean | proba/tree/global | 9.2 ± 1.2 | 6.4 ± 0.2 | 5.7 ± 0.2 | 0.410 ± 0.000 | 0.943 ± 0.001 | 0.075 ± 0.001 | 1.00 ± 0.04 | 2.10 ± 0.01 | 0.0 | 26/469 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | RF_continuous | proba/tree/global | 9.7 ± 4.0 | 8.7 ± 2.2 | 7.4 ± 2.2 | 0.489 ± 0.023 | 0.944 ± 0.005 | 0.086 ± 0.011 | 0.99 ± 0.01 | 1.99 ± 0.00 | 0.0 | 15/469 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | XGB_continuous | proba/tree/global | 44.6 ± 1.4 | 27.1 ± 0.5 | 29.2 ± 0.7 | 0.402 ± 0.004 | 0.974 ± 0.001 | 0.237 ± 0.009 | 0.99 ± 0.02 | 2.49 ± 0.01 | 0.0 | 17/469 | 3/0/0 |
 
 **Budget 5%**
 
-| pair | system | decision | unknown recall % | precision % | F1 % | known-attack F1 | AUROC | AUPRC | actual known rej. % | Normal FA % | unknowns → Normal % | threshold ties / kmax (cal) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CIC BruteForce–DDoS | TM_mc_single | unclipped/single_mc/classcond | 97.6 ± 1.4 | 41.4 ± 0.0 | 52.3 ± 0.4 | 0.940 ± 0.005 | 0.983 ± 0.002 | 0.547 ± 0.034 | 4.37 ± 0.07 | 4.69 ± 0.20 | 0.0 | — |
-| CIC BruteForce–DDoS | TM_banks_single | platt/single_banks/classcond | 100.0 ± 0.0 | 40.3 ± 0.3 | 51.9 ± 0.3 | 0.968 ± 0.007 | 0.993 ± 0.003 | 0.605 ± 0.061 | 4.79 ± 0.09 | 5.07 ± 0.14 | 0.0 | 428/1913 |
-| CIC BruteForce–DDoS | OpenSATM_two_stage | unclipped/two_stage/classcond | 10.1 ± 3.5 | 14.7 ± 4.0 | 11.9 ± 3.8 | 0.721 ± 0.034 | 0.115 ± 0.048 | 0.111 ± 0.042 | 4.64 ± 0.21 | 0.01 ± 0.00 | 89.9 ± 3.5 | 1281/1913 |
-| CIC BruteForce–DDoS | TM_banks_best_mechanism | platt/single_banks/classcond | 100.0 ± 0.0 | 40.3 ± 0.3 | 51.9 ± 0.3 | 0.968 ± 0.007 | 0.993 ± 0.003 | 0.605 ± 0.061 | 4.79 ± 0.09 | 5.07 ± 0.14 | 0.0 | 428/1913 |
-| CIC BruteForce–DDoS | RF_boolean | proba/tree/margin | 100.0 | 42.0 ± 1.3 | 53.6 ± 1.3 | 0.983 ± 0.000 | 0.995 ± 0.001 | 0.884 ± 0.031 | 4.34 ± 0.32 | 6.67 ± 0.51 | 0.0 | 3427/1913 |
-| CIC BruteForce–DDoS | XGB_boolean | proba/tree/margin | 71.3 ± 21.0 | 27.8 ± 16.2 | 34.3 ± 18.9 | 0.977 ± 0.007 | 0.778 ± 0.149 | 0.334 ± 0.139 | 3.67 ± 0.48 | 5.56 ± 0.70 | 0.0 | 2050/1913 |
-| CIC BruteForce–DDoS | RF_continuous | proba/tree/global | 54.2 ± 25.1 | 41.7 ± 20.9 | 43.0 ± 23.9 | 0.966 ± 0.020 | 0.942 ± 0.033 | 0.450 ± 0.191 | 1.41 ± 1.36 | 9.40 ± 2.77 | 2.8 ± 2.1 | 2447/1913 |
-| CIC BruteForce–DDoS | XGB_continuous | proba/tree/margin | 100.0 | 41.6 ± 2.0 | 53.2 ± 2.0 | 0.997 ± 0.002 | 0.996 ± 0.001 | 0.738 ± 0.062 | 4.47 ± 0.51 | 6.97 ± 0.82 | 0.0 | 458/1913 |
-| CIC DDoS–PortScan | TM_mc_single | unclipped/single_mc/classcond | 74.4 ± 17.1 | 63.3 ± 12.6 | 68.0 ± 14.9 | 0.965 ± 0.021 | 0.937 ± 0.044 | 0.697 ± 0.097 | 4.72 ± 0.14 | 4.83 ± 0.22 | 0.0 | 687/1609 |
-| CIC DDoS–PortScan | TM_banks_single | unclipped/single_banks/classcond | 91.3 ± 5.4 | 74.5 ± 0.7 | 82.0 ± 2.6 | 0.978 ± 0.008 | 0.979 ± 0.003 | 0.790 ± 0.010 | 4.58 ± 0.18 | 4.49 ± 0.30 | 0.0 | 187/1609 |
-| CIC DDoS–PortScan | OpenSATM_two_stage | platt/two_stage/global | 40.9 ± 11.5 | 32.6 ± 3.7 | 36.0 ± 7.1 | 0.881 ± 0.031 | 0.414 ± 0.114 | 0.444 ± 0.093 | 4.84 ± 0.04 | 0.00 | 58.7 ± 11.7 | 31/1609 |
-| CIC DDoS–PortScan | TM_banks_best_mechanism | platt/gate:combined/combined | 91.8 ± 5.2 | 74.7 ± 0.7 | 82.3 ± 2.4 | 0.976 ± 0.000 | 0.981 ± 0.005 | 0.842 ± 0.039 | 4.58 ± 0.17 | 4.49 ± 0.30 | 0.0 | 173/1609 |
-| CIC DDoS–PortScan | RF_boolean | proba/tree/margin | 79.3 ± 14.7 | 75.6 ± 7.8 | 76.0 ± 10.4 | 0.983 ± 0.000 | 0.941 ± 0.035 | 0.760 ± 0.083 | 3.35 ± 1.20 | 4.27 ± 1.55 | 0.0 | 1706/1609 |
-| CIC DDoS–PortScan | XGB_boolean | proba/tree/global | 53.1 ± 0.0 | 48.2 ± 1.2 | 49.4 ± 0.5 | 0.983 ± 0.000 | 0.894 ± 0.005 | 0.548 ± 0.017 | 4.37 ± 0.37 | 5.54 ± 0.49 | 0.0 | 382/1609 |
-| CIC DDoS–PortScan | RF_continuous | proba/tree/margin | 66.8 ± 23.5 | 56.5 ± 15.2 | 60.9 ± 18.8 | 0.989 ± 0.008 | 0.945 ± 0.036 | 0.751 ± 0.080 | 2.88 ± 1.33 | 3.69 ± 1.70 | 0.0 | 12255/1609 |
-| CIC DDoS–PortScan | XGB_continuous | proba/tree/margin | 98.0 ± 2.8 | 76.2 ± 0.8 | 85.6 ± 0.6 | 0.983 ± 0.000 | 0.975 ± 0.001 | 0.750 ± 0.004 | 4.59 ± 0.35 | 5.88 ± 0.44 | 0.0 | 97/1609 |
-| CIC DoS–PortScan | TM_mc_single | clipped/single_mc/margin | 82.1 ± 23.8 | 71.0 ± 19.1 | 76.0 ± 21.4 | 0.989 ± 0.008 | 0.964 ± 0.034 | 0.844 ± 0.093 | 4.00 ± 0.27 | 4.61 ± 0.35 | 16.6 ± 23.5 | 446/1456 |
-| CIC DoS–PortScan | TM_banks_single | unclipped/single_banks/relmargin | 100.0 | 82.7 ± 0.3 | 90.5 ± 0.2 | 0.980 ± 0.003 | 0.989 ± 0.000 | 0.909 ± 0.006 | 4.75 ± 0.11 | 5.22 ± 0.55 | 0.0 | 119/1456 |
-| CIC DoS–PortScan | OpenSATM_two_stage | clipped/two_stage/global | 37.7 ± 11.3 | 49.6 ± 0.4 | 41.8 ± 8.1 | 0.983 ± 0.000 | 0.465 ± 0.040 | 0.469 ± 0.084 | 0.16 ± 0.18 | 0.17 ± 0.22 | 62.3 ± 11.3 | 4111/1456 |
-| CIC DoS–PortScan | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 100.0 | 82.7 ± 0.3 | 90.5 ± 0.2 | 0.980 ± 0.003 | 0.989 ± 0.000 | 0.909 ± 0.006 | 4.75 ± 0.11 | 5.22 ± 0.55 | 0.0 | 119/1456 |
-| CIC DoS–PortScan | RF_boolean | proba/tree/margin | 99.8 ± 0.2 | 93.9 ± 2.7 | 96.7 ± 1.5 | 0.999 ± 0.002 | 0.996 ± 0.003 | 0.976 ± 0.016 | 1.49 ± 0.71 | 1.74 ± 0.82 | 0.2 ± 0.2 | 19774/1456 |
-| CIC DoS–PortScan | XGB_boolean | proba/tree/margin | 100.0 | 84.1 ± 0.8 | 91.4 ± 0.5 | 0.983 | 0.995 ± 0.000 | 0.973 ± 0.002 | 4.29 ± 0.26 | 4.99 ± 0.30 | 0.0 | 353/1456 |
-| CIC DoS–PortScan | RF_continuous | proba/tree/global | 100.0 | 90.9 ± 1.2 | 95.2 ± 0.7 | 0.983 ± 0.000 | 0.999 ± 0.000 | 0.992 ± 0.000 | 2.27 ± 0.33 | 2.62 ± 0.38 | 0.0 | 994/1456 |
-| CIC DoS–PortScan | XGB_continuous | proba/tree/margin | 100.0 | 82.8 ± 0.2 | 90.6 ± 0.1 | 0.982 | 0.992 ± 0.000 | 0.945 ± 0.000 | 4.72 ± 0.07 | 5.48 ± 0.08 | 0.0 | 206/1456 |
-| UNSW Analysis–DoS | TM_mc_single | range/single_mc/margin | 69.2 ± 3.5 | 16.2 ± 0.8 | 24.3 ± 1.3 | 0.473 ± 0.011 | 0.961 ± 0.002 | 0.169 ± 0.011 | 5.02 ± 0.04 | 2.23 ± 0.19 | 0.1 ± 0.1 | 8/2326 |
-| UNSW Analysis–DoS | TM_banks_single | range/single_banks/margin | 56.2 ± 7.3 | 14.7 ± 1.4 | 21.8 ± 2.3 | 0.431 ± 0.005 | 0.951 ± 0.005 | 0.136 ± 0.017 | 5.05 ± 0.03 | 2.66 ± 0.02 | 0.0 | 3/2326 |
-| UNSW Analysis–DoS | OpenSATM_two_stage | range/two_stage/margin | 60.2 ± 6.0 | 15.5 ± 1.2 | 23.0 ± 1.9 | 0.421 ± 0.003 | 0.944 ± 0.016 | 0.145 ± 0.019 | 4.98 ± 0.02 | 2.05 ± 0.11 | 1.2 ± 1.4 | 6/2326 |
-| UNSW Analysis–DoS | TM_banks_best_mechanism | range/two_stage/margin | 60.2 ± 6.0 | 15.5 ± 1.2 | 23.0 ± 1.9 | 0.421 ± 0.003 | 0.944 ± 0.016 | 0.145 ± 0.019 | 4.98 ± 0.02 | 2.05 ± 0.11 | 1.2 ± 1.4 | 6/2326 |
-| UNSW Analysis–DoS | RF_boolean | proba/tree/global | 82.4 ± 0.3 | 18.3 ± 0.1 | 27.7 ± 0.2 | 0.522 ± 0.002 | 0.961 ± 0.001 | 0.193 ± 0.001 | 5.04 ± 0.02 | 2.25 ± 0.01 | 0.0 | 23/2326 |
-| UNSW Analysis–DoS | XGB_boolean | proba/tree/global | 65.2 ± 1.8 | 15.8 ± 0.4 | 23.4 ± 0.7 | 0.478 ± 0.002 | 0.960 ± 0.001 | 0.152 ± 0.005 | 4.94 ± 0.01 | 2.30 ± 0.03 | 0.0 | 7/2326 |
-| UNSW Analysis–DoS | RF_continuous | proba/tree/global | 85.0 ± 0.5 | 19.4 ± 0.1 | 29.4 ± 0.1 | 0.608 ± 0.001 | 0.958 ± 0.001 | 0.193 ± 0.010 | 4.84 ± 0.03 | 2.27 ± 0.03 | 0.0 | 107/2326 |
-| UNSW Analysis–DoS | XGB_continuous | proba/tree/global | 85.8 ± 0.8 | 19.1 ± 0.1 | 29.0 ± 0.2 | 0.644 ± 0.000 | 0.970 ± 0.001 | 0.186 ± 0.012 | 5.01 ± 0.01 | 2.33 ± 0.02 | 0.0 | 1/2326 |
-| UNSW Backdoor–Exploits | TM_mc_single | unclipped/single_mc/global | 72.0 ± 4.7 | 24.2 ± 1.5 | 30.5 ± 2.3 | 0.455 ± 0.005 | 0.932 ± 0.024 | 0.227 ± 0.028 | 4.81 ± 0.04 | 2.41 ± 0.12 | 0.0 ± 0.0 | 12/2259 |
-| UNSW Backdoor–Exploits | TM_banks_single | unclipped/single_banks/relmargin | 68.9 ± 0.9 | 25.0 ± 0.3 | 31.8 ± 0.4 | 0.423 ± 0.010 | 0.964 ± 0.001 | 0.262 ± 0.013 | 4.92 ± 0.03 | 2.33 ± 0.01 | 0.0 | 6/2259 |
-| UNSW Backdoor–Exploits | OpenSATM_two_stage | range/two_stage/global | 75.9 ± 1.3 | 25.5 ± 0.4 | 32.8 ± 0.7 | 0.433 ± 0.006 | 0.945 ± 0.007 | 0.257 ± 0.012 | 4.97 ± 0.01 | 1.56 ± 0.09 | 2.2 ± 0.9 | 1/2259 |
-| UNSW Backdoor–Exploits | TM_banks_best_mechanism | range/two_stage/global | 75.9 ± 1.3 | 25.5 ± 0.4 | 32.8 ± 0.7 | 0.433 ± 0.006 | 0.945 ± 0.007 | 0.257 ± 0.012 | 4.97 ± 0.01 | 1.56 ± 0.09 | 2.2 ± 0.9 | 1/2259 |
-| UNSW Backdoor–Exploits | RF_boolean | proba/tree/global | 74.7 ± 0.5 | 24.1 ± 0.0 | 30.4 ± 0.1 | 0.478 ± 0.006 | 0.965 ± 0.000 | 0.241 ± 0.002 | 4.85 ± 0.03 | 2.03 ± 0.04 | 0.0 ± 0.0 | 3/2259 |
-| UNSW Backdoor–Exploits | XGB_boolean | proba/tree/global | 66.2 ± 0.5 | 21.6 ± 0.1 | 26.9 ± 0.1 | 0.455 ± 0.003 | 0.962 ± 0.000 | 0.222 ± 0.001 | 4.95 ± 0.01 | 1.90 ± 0.01 | 0.0 | 5/2259 |
-| UNSW Backdoor–Exploits | RF_continuous | proba/tree/global | 76.0 ± 0.2 | 23.7 ± 0.1 | 30.0 ± 0.1 | 0.569 ± 0.001 | 0.964 ± 0.001 | 0.231 ± 0.004 | 4.87 ± 0.02 | 2.17 ± 0.01 | 0.0 | 1/2259 |
-| UNSW Backdoor–Exploits | XGB_continuous | proba/tree/global | 74.0 ± 0.4 | 23.2 ± 0.1 | 29.2 ± 0.1 | 0.601 ± 0.004 | 0.964 ± 0.000 | 0.220 ± 0.003 | 4.89 ± 0.04 | 1.91 ± 0.01 | 0.0 | 1/2259 |
-| UNSW DoS–Fuzzers | TM_mc_single | unclipped/single_mc/global | 76.2 ± 1.1 | 28.8 ± 0.2 | 41.7 ± 0.2 | 0.400 ± 0.013 | 0.945 ± 0.005 | 0.329 ± 0.006 | 4.92 ± 0.08 | 2.57 ± 0.08 | 0.0 | 61/2280 |
-| UNSW DoS–Fuzzers | TM_banks_single | unclipped/single_banks/relmargin | 66.4 ± 1.6 | 25.8 ± 0.6 | 37.1 ± 0.9 | 0.409 ± 0.003 | 0.959 ± 0.001 | 0.264 ± 0.003 | 4.93 ± 0.04 | 2.44 ± 0.01 | 0.0 | 1/2280 |
-| UNSW DoS–Fuzzers | OpenSATM_two_stage | unclipped/two_stage/relmargin | 64.4 ± 3.5 | 25.5 ± 1.2 | 36.5 ± 1.7 | 0.406 ± 0.004 | 0.853 ± 0.057 | 0.229 ± 0.023 | 4.89 ± 0.03 | 1.16 ± 0.24 | 13.3 ± 6.6 | 11/2280 |
-| UNSW DoS–Fuzzers | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 66.4 ± 1.6 | 25.8 ± 0.6 | 37.1 ± 0.9 | 0.409 ± 0.003 | 0.959 ± 0.001 | 0.264 ± 0.003 | 4.93 ± 0.04 | 2.44 ± 0.01 | 0.0 | 1/2280 |
-| UNSW DoS–Fuzzers | RF_boolean | proba/tree/global | 70.3 ± 0.8 | 26.9 ± 0.2 | 38.9 ± 0.3 | 0.436 ± 0.001 | 0.962 ± 0.000 | 0.281 ± 0.005 | 4.98 ± 0.02 | 1.72 ± 0.03 | 6.0 ± 0.3 | 1/2280 |
-| UNSW DoS–Fuzzers | XGB_boolean | proba/tree/global | 69.7 ± 0.4 | 26.9 ± 0.2 | 38.8 ± 0.1 | 0.411 ± 0.003 | 0.962 ± 0.000 | 0.315 ± 0.006 | 4.93 ± 0.07 | 1.87 ± 0.06 | 0.5 ± 0.7 | 53/2280 |
-| UNSW DoS–Fuzzers | RF_continuous | proba/tree/global | 72.9 ± 0.1 | 27.6 ± 0.1 | 40.0 ± 0.1 | 0.534 ± 0.004 | 0.962 ± 0.001 | 0.258 ± 0.015 | 4.96 ± 0.02 | 1.75 ± 0.01 | 4.8 ± 0.3 | 1/2280 |
-| UNSW DoS–Fuzzers | XGB_continuous | proba/tree/global | 72.5 ± 0.6 | 27.6 ± 0.4 | 39.9 ± 0.5 | 0.514 ± 0.005 | 0.964 ± 0.000 | 0.299 ± 0.003 | 4.96 ± 0.04 | 2.24 ± 0.00 | 0.1 | 26/2280 |
-| UNSW Reconnaissance–Shellcode | TM_mc_single | range/single_mc/margin | 45.1 ± 11.4 | 7.4 ± 2.0 | 11.5 ± 3.2 | 0.339 ± 0.007 | 0.922 ± 0.008 | 0.084 ± 0.020 | 4.98 ± 0.07 | 2.82 ± 0.05 | 0.0 | 8/2348 |
-| UNSW Reconnaissance–Shellcode | TM_banks_single | unclipped/single_banks/global | 82.5 ± 3.7 | 12.6 ± 0.4 | 20.0 ± 0.8 | 0.354 ± 0.008 | 0.961 ± 0.010 | 0.143 ± 0.020 | 4.87 ± 0.04 | 2.63 ± 0.07 | 0.0 | 25/2348 |
-| UNSW Reconnaissance–Shellcode | OpenSATM_two_stage | clipped/two_stage/global | 86.6 ± 1.2 | 13.3 ± 0.1 | 21.0 ± 0.1 | 0.348 ± 0.008 | 0.967 ± 0.006 | 0.154 ± 0.029 | 4.88 ± 0.04 | 1.99 ± 0.02 | 0.0 | 10/2348 |
-| UNSW Reconnaissance–Shellcode | TM_banks_best_mechanism | clipped/two_stage/global | 86.6 ± 1.2 | 13.3 ± 0.1 | 21.0 ± 0.1 | 0.348 ± 0.008 | 0.967 ± 0.006 | 0.154 ± 0.029 | 4.88 ± 0.04 | 1.99 ± 0.02 | 0.0 | 10/2348 |
-| UNSW Reconnaissance–Shellcode | RF_boolean | proba/tree/global | 38.3 ± 11.2 | 7.8 ± 0.9 | 11.9 ± 1.5 | 0.405 ± 0.007 | 0.932 ± 0.002 | 0.081 ± 0.005 | 4.70 ± 0.20 | 1.98 ± 0.03 | 0.0 | 278/2348 |
-| UNSW Reconnaissance–Shellcode | XGB_boolean | proba/tree/global | 37.8 ± 4.7 | 6.5 ± 0.6 | 10.0 ± 1.0 | 0.369 ± 0.001 | 0.943 ± 0.001 | 0.075 ± 0.001 | 5.06 ± 0.02 | 2.11 ± 0.00 | 0.0 | 19/2348 |
-| UNSW Reconnaissance–Shellcode | RF_continuous | proba/tree/global | 39.6 ± 6.2 | 7.7 ± 0.7 | 11.9 ± 1.1 | 0.479 ± 0.007 | 0.944 ± 0.005 | 0.086 ± 0.011 | 5.05 ± 0.01 | 2.04 ± 0.03 | 0.0 | 1/2348 |
-| UNSW Reconnaissance–Shellcode | XGB_continuous | proba/tree/global | 80.5 ± 3.5 | 13.1 ± 0.3 | 20.7 ± 0.5 | 0.385 ± 0.007 | 0.974 ± 0.001 | 0.237 ± 0.009 | 5.08 ± 0.01 | 2.51 ± 0.01 | 0.0 | 17/2348 |
+| pair | system | decision | unknown recall % | precision % | F1 % | known-attack F1 | AUROC | AUPRC | actual known rej. % | Normal FA % | unknowns → Normal % | threshold ties / kmax (cal) | seeds primary/fallback/failed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CIC BruteForce–DDoS | TM_mc_single | unclipped/single_mc/classcond | 92.7 ± 7.1 | 40.2 ± 1.7 | 50.8 ± 2.2 | 0.927 ± 0.018 | 0.984 ± 0.002 | 0.573 ± 0.045 | 4.55 ± 0.26 | 6.11 ± 2.01 | 5.5 ± 7.7 | 474/1913 | 2/1/0 † |
+| CIC BruteForce–DDoS | TM_banks_single | platt/single_banks/classcond | 100.0 ± 0.0 | 40.3 ± 0.3 | 51.9 ± 0.3 | 0.968 ± 0.007 | 0.993 ± 0.003 | 0.605 ± 0.061 | 4.79 ± 0.09 | 5.07 ± 0.14 | 0.0 | 428/1913 | 3/0/0 |
+| CIC BruteForce–DDoS | OpenSATM_two_stage | unclipped/two_stage/classcond | 10.1 ± 3.5 | 14.7 ± 4.0 | 11.9 ± 3.8 | 0.721 ± 0.034 | 0.115 ± 0.048 | 0.111 ± 0.042 | 4.64 ± 0.21 | 0.01 ± 0.00 | 89.9 ± 3.5 | 1281/1913 | 3/0/0 |
+| CIC BruteForce–DDoS | TM_banks_best_mechanism | platt/single_banks/classcond | 100.0 ± 0.0 | 40.3 ± 0.3 | 51.9 ± 0.3 | 0.968 ± 0.007 | 0.993 ± 0.003 | 0.605 ± 0.061 | 4.79 ± 0.09 | 5.07 ± 0.14 | 0.0 | 428/1913 | 3/0/0 |
+| CIC BruteForce–DDoS | RF_boolean | proba/tree/margin | 100.0 | 42.0 ± 1.3 | 53.6 ± 1.3 | 0.983 ± 0.000 | 0.995 ± 0.001 | 0.884 ± 0.031 | 4.34 ± 0.32 | 6.67 ± 0.51 | 0.0 | 3427/1913 | 3/0/0 |
+| CIC BruteForce–DDoS | XGB_boolean | proba/tree/margin | 71.3 ± 21.0 | 27.8 ± 16.2 | 34.3 ± 18.9 | 0.977 ± 0.007 | 0.778 ± 0.149 | 0.334 ± 0.139 | 3.67 ± 0.48 | 5.56 ± 0.70 | 0.0 | 2050/1913 | 3/0/0 |
+| CIC BruteForce–DDoS | RF_continuous | proba/tree/global | 54.2 ± 25.1 | 41.7 ± 20.9 | 43.0 ± 23.9 | 0.966 ± 0.020 | 0.942 ± 0.033 | 0.450 ± 0.191 | 1.41 ± 1.36 | 9.40 ± 2.77 | 2.8 ± 2.1 | 2447/1913 | 3/0/0 |
+| CIC BruteForce–DDoS | XGB_continuous | proba/tree/margin | 100.0 | 41.6 ± 2.0 | 53.2 ± 2.0 | 0.997 ± 0.002 | 0.996 ± 0.001 | 0.738 ± 0.062 | 4.47 ± 0.51 | 6.97 ± 0.82 | 0.0 | 458/1913 | 3/0/0 |
+| CIC DDoS–PortScan | TM_mc_single | unclipped/single_mc/classcond | 74.4 ± 17.1 | 63.3 ± 12.6 | 68.0 ± 14.9 | 0.965 ± 0.021 | 0.937 ± 0.044 | 0.697 ± 0.097 | 4.72 ± 0.14 | 4.83 ± 0.22 | 0.0 | 687/1609 | 3/0/0 |
+| CIC DDoS–PortScan | TM_banks_single | unclipped/single_banks/classcond | 91.3 ± 5.4 | 74.5 ± 0.7 | 82.0 ± 2.6 | 0.978 ± 0.008 | 0.979 ± 0.003 | 0.790 ± 0.010 | 4.58 ± 0.18 | 4.49 ± 0.30 | 0.0 | 187/1609 | 3/0/0 |
+| CIC DDoS–PortScan | OpenSATM_two_stage | platt/two_stage/global | 40.9 ± 11.5 | 32.6 ± 3.7 | 36.0 ± 7.1 | 0.881 ± 0.031 | 0.414 ± 0.114 | 0.444 ± 0.093 | 4.84 ± 0.04 | 0.00 | 58.7 ± 11.7 | 31/1609 | 3/0/0 |
+| CIC DDoS–PortScan | TM_banks_best_mechanism | platt/gate:combined/combined | 91.8 ± 5.2 | 74.7 ± 0.7 | 82.3 ± 2.4 | 0.976 ± 0.000 | 0.981 ± 0.005 | 0.842 ± 0.039 | 4.58 ± 0.17 | 4.49 ± 0.30 | 0.0 | 173/1609 | 3/0/0 |
+| CIC DDoS–PortScan | RF_boolean | proba/tree/margin | 79.3 ± 14.7 | 75.6 ± 7.8 | 76.0 ± 10.4 | 0.983 ± 0.000 | 0.941 ± 0.035 | 0.760 ± 0.083 | 3.35 ± 1.20 | 4.27 ± 1.55 | 0.0 | 1706/1609 | 3/0/0 |
+| CIC DDoS–PortScan | XGB_boolean | proba/tree/global | 53.1 ± 0.0 | 48.2 ± 1.2 | 49.4 ± 0.5 | 0.983 ± 0.000 | 0.894 ± 0.005 | 0.548 ± 0.017 | 4.37 ± 0.37 | 5.54 ± 0.49 | 0.0 | 382/1609 | 3/0/0 |
+| CIC DDoS–PortScan | RF_continuous | proba/tree/margin | 66.8 ± 23.5 | 56.5 ± 15.2 | 60.9 ± 18.8 | 0.989 ± 0.008 | 0.945 ± 0.036 | 0.751 ± 0.080 | 2.88 ± 1.33 | 3.69 ± 1.70 | 0.0 | 12255/1609 | 3/0/0 |
+| CIC DDoS–PortScan | XGB_continuous | proba/tree/margin | 98.0 ± 2.8 | 76.2 ± 0.8 | 85.6 ± 0.6 | 0.983 ± 0.000 | 0.975 ± 0.001 | 0.750 ± 0.004 | 4.59 ± 0.35 | 5.88 ± 0.44 | 0.0 | 97/1609 | 3/0/0 |
+| CIC DoS–PortScan | TM_mc_single | clipped/single_mc/margin | 82.1 ± 23.8 | 71.0 ± 19.1 | 76.0 ± 21.4 | 0.989 ± 0.008 | 0.964 ± 0.034 | 0.844 ± 0.093 | 4.00 ± 0.27 | 4.61 ± 0.35 | 16.6 ± 23.5 | 446/1456 | 3/0/0 |
+| CIC DoS–PortScan | TM_banks_single | unclipped/single_banks/relmargin | 100.0 | 82.7 ± 0.3 | 90.5 ± 0.2 | 0.980 ± 0.003 | 0.989 ± 0.000 | 0.909 ± 0.006 | 4.75 ± 0.11 | 5.22 ± 0.55 | 0.0 | 119/1456 | 3/0/0 |
+| CIC DoS–PortScan | OpenSATM_two_stage | clipped/two_stage/global | 37.7 ± 11.3 | 49.6 ± 0.4 | 41.8 ± 8.1 | 0.983 ± 0.000 | 0.465 ± 0.040 | 0.469 ± 0.084 | 0.16 ± 0.18 | 0.17 ± 0.22 | 62.3 ± 11.3 | 4111/1456 | 3/0/0 |
+| CIC DoS–PortScan | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 100.0 | 82.7 ± 0.3 | 90.5 ± 0.2 | 0.980 ± 0.003 | 0.989 ± 0.000 | 0.909 ± 0.006 | 4.75 ± 0.11 | 5.22 ± 0.55 | 0.0 | 119/1456 | 3/0/0 |
+| CIC DoS–PortScan | RF_boolean | proba/tree/margin | 99.8 ± 0.2 | 93.9 ± 2.7 | 96.7 ± 1.5 | 0.999 ± 0.002 | 0.996 ± 0.003 | 0.976 ± 0.016 | 1.49 ± 0.71 | 1.74 ± 0.82 | 0.2 ± 0.2 | 19774/1456 | 3/0/0 |
+| CIC DoS–PortScan | XGB_boolean | proba/tree/margin | 100.0 | 84.1 ± 0.8 | 91.4 ± 0.5 | 0.983 | 0.995 ± 0.000 | 0.973 ± 0.002 | 4.29 ± 0.26 | 4.99 ± 0.30 | 0.0 | 353/1456 | 3/0/0 |
+| CIC DoS–PortScan | RF_continuous | proba/tree/global | 100.0 | 90.9 ± 1.2 | 95.2 ± 0.7 | 0.983 ± 0.000 | 0.999 ± 0.000 | 0.992 ± 0.000 | 2.27 ± 0.33 | 2.62 ± 0.38 | 0.0 | 994/1456 | 3/0/0 |
+| CIC DoS–PortScan | XGB_continuous | proba/tree/margin | 100.0 | 82.8 ± 0.2 | 90.6 ± 0.1 | 0.982 | 0.992 ± 0.000 | 0.945 ± 0.000 | 4.72 ± 0.07 | 5.48 ± 0.08 | 0.0 | 206/1456 | 3/0/0 |
+| UNSW Analysis–DoS | TM_mc_single | range/single_mc/margin | 69.2 ± 3.5 | 16.2 ± 0.8 | 24.3 ± 1.3 | 0.473 ± 0.011 | 0.961 ± 0.002 | 0.169 ± 0.011 | 5.02 ± 0.04 | 2.23 ± 0.19 | 0.1 ± 0.1 | 8/2326 | 3/0/0 |
+| UNSW Analysis–DoS | TM_banks_single | range/single_banks/margin | 56.2 ± 7.3 | 14.7 ± 1.4 | 21.8 ± 2.3 | 0.431 ± 0.005 | 0.951 ± 0.005 | 0.136 ± 0.017 | 5.05 ± 0.03 | 2.66 ± 0.02 | 0.0 | 3/2326 | 3/0/0 |
+| UNSW Analysis–DoS | OpenSATM_two_stage | range/two_stage/margin | 60.2 ± 6.0 | 15.5 ± 1.2 | 23.0 ± 1.9 | 0.421 ± 0.003 | 0.944 ± 0.016 | 0.145 ± 0.019 | 4.98 ± 0.02 | 2.05 ± 0.11 | 1.2 ± 1.4 | 6/2326 | 3/0/0 |
+| UNSW Analysis–DoS | TM_banks_best_mechanism | range/two_stage/margin | 60.2 ± 6.0 | 15.5 ± 1.2 | 23.0 ± 1.9 | 0.421 ± 0.003 | 0.944 ± 0.016 | 0.145 ± 0.019 | 4.98 ± 0.02 | 2.05 ± 0.11 | 1.2 ± 1.4 | 6/2326 | 3/0/0 |
+| UNSW Analysis–DoS | RF_boolean | proba/tree/global | 82.4 ± 0.3 | 18.3 ± 0.1 | 27.7 ± 0.2 | 0.522 ± 0.002 | 0.961 ± 0.001 | 0.193 ± 0.001 | 5.04 ± 0.02 | 2.25 ± 0.01 | 0.0 | 23/2326 | 3/0/0 |
+| UNSW Analysis–DoS | XGB_boolean | proba/tree/global | 65.2 ± 1.8 | 15.8 ± 0.4 | 23.4 ± 0.7 | 0.478 ± 0.002 | 0.960 ± 0.001 | 0.152 ± 0.005 | 4.94 ± 0.01 | 2.30 ± 0.03 | 0.0 | 7/2326 | 3/0/0 |
+| UNSW Analysis–DoS | RF_continuous | proba/tree/global | 85.0 ± 0.5 | 19.4 ± 0.1 | 29.4 ± 0.1 | 0.608 ± 0.001 | 0.958 ± 0.001 | 0.193 ± 0.010 | 4.84 ± 0.03 | 2.27 ± 0.03 | 0.0 | 107/2326 | 3/0/0 |
+| UNSW Analysis–DoS | XGB_continuous | proba/tree/global | 85.8 ± 0.8 | 19.1 ± 0.1 | 29.0 ± 0.2 | 0.644 ± 0.000 | 0.970 ± 0.001 | 0.186 ± 0.012 | 5.01 ± 0.01 | 2.33 ± 0.02 | 0.0 | 1/2326 | 3/0/0 |
+| UNSW Backdoor–Exploits | TM_mc_single | unclipped/single_mc/global | 72.0 ± 4.7 | 24.2 ± 1.5 | 30.5 ± 2.3 | 0.455 ± 0.005 | 0.932 ± 0.024 | 0.227 ± 0.028 | 4.81 ± 0.04 | 2.41 ± 0.12 | 0.0 ± 0.0 | 12/2259 | 3/0/0 |
+| UNSW Backdoor–Exploits | TM_banks_single | unclipped/single_banks/relmargin | 68.9 ± 0.9 | 25.0 ± 0.3 | 31.8 ± 0.4 | 0.423 ± 0.010 | 0.964 ± 0.001 | 0.262 ± 0.013 | 4.92 ± 0.03 | 2.33 ± 0.01 | 0.0 | 6/2259 | 3/0/0 |
+| UNSW Backdoor–Exploits | OpenSATM_two_stage | range/two_stage/global | 75.9 ± 1.3 | 25.5 ± 0.4 | 32.8 ± 0.7 | 0.433 ± 0.006 | 0.945 ± 0.007 | 0.257 ± 0.012 | 4.97 ± 0.01 | 1.56 ± 0.09 | 2.2 ± 0.9 | 1/2259 | 3/0/0 |
+| UNSW Backdoor–Exploits | TM_banks_best_mechanism | range/two_stage/global | 75.9 ± 1.3 | 25.5 ± 0.4 | 32.8 ± 0.7 | 0.433 ± 0.006 | 0.945 ± 0.007 | 0.257 ± 0.012 | 4.97 ± 0.01 | 1.56 ± 0.09 | 2.2 ± 0.9 | 1/2259 | 3/0/0 |
+| UNSW Backdoor–Exploits | RF_boolean | proba/tree/global | 74.7 ± 0.5 | 24.1 ± 0.0 | 30.4 ± 0.1 | 0.478 ± 0.006 | 0.965 ± 0.000 | 0.241 ± 0.002 | 4.85 ± 0.03 | 2.03 ± 0.04 | 0.0 ± 0.0 | 3/2259 | 3/0/0 |
+| UNSW Backdoor–Exploits | XGB_boolean | proba/tree/global | 66.2 ± 0.5 | 21.6 ± 0.1 | 26.9 ± 0.1 | 0.455 ± 0.003 | 0.962 ± 0.000 | 0.222 ± 0.001 | 4.95 ± 0.01 | 1.90 ± 0.01 | 0.0 | 5/2259 | 3/0/0 |
+| UNSW Backdoor–Exploits | RF_continuous | proba/tree/global | 76.0 ± 0.2 | 23.7 ± 0.1 | 30.0 ± 0.1 | 0.569 ± 0.001 | 0.964 ± 0.001 | 0.231 ± 0.004 | 4.87 ± 0.02 | 2.17 ± 0.01 | 0.0 | 1/2259 | 3/0/0 |
+| UNSW Backdoor–Exploits | XGB_continuous | proba/tree/global | 74.0 ± 0.4 | 23.2 ± 0.1 | 29.2 ± 0.1 | 0.601 ± 0.004 | 0.964 ± 0.000 | 0.220 ± 0.003 | 4.89 ± 0.04 | 1.91 ± 0.01 | 0.0 | 1/2259 | 3/0/0 |
+| UNSW DoS–Fuzzers | TM_mc_single | unclipped/single_mc/global | 76.2 ± 1.1 | 28.8 ± 0.2 | 41.7 ± 0.2 | 0.400 ± 0.013 | 0.945 ± 0.005 | 0.329 ± 0.006 | 4.92 ± 0.08 | 2.57 ± 0.08 | 0.0 | 61/2280 | 3/0/0 |
+| UNSW DoS–Fuzzers | TM_banks_single | unclipped/single_banks/relmargin | 66.4 ± 1.6 | 25.8 ± 0.6 | 37.1 ± 0.9 | 0.409 ± 0.003 | 0.959 ± 0.001 | 0.264 ± 0.003 | 4.93 ± 0.04 | 2.44 ± 0.01 | 0.0 | 1/2280 | 3/0/0 |
+| UNSW DoS–Fuzzers | OpenSATM_two_stage | unclipped/two_stage/relmargin | 64.4 ± 3.5 | 25.5 ± 1.2 | 36.5 ± 1.7 | 0.406 ± 0.004 | 0.853 ± 0.057 | 0.229 ± 0.023 | 4.89 ± 0.03 | 1.16 ± 0.24 | 13.3 ± 6.6 | 11/2280 | 3/0/0 |
+| UNSW DoS–Fuzzers | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 66.4 ± 1.6 | 25.8 ± 0.6 | 37.1 ± 0.9 | 0.409 ± 0.003 | 0.959 ± 0.001 | 0.264 ± 0.003 | 4.93 ± 0.04 | 2.44 ± 0.01 | 0.0 | 1/2280 | 3/0/0 |
+| UNSW DoS–Fuzzers | RF_boolean | proba/tree/global | 70.3 ± 0.8 | 26.9 ± 0.2 | 38.9 ± 0.3 | 0.436 ± 0.001 | 0.962 ± 0.000 | 0.281 ± 0.005 | 4.98 ± 0.02 | 1.72 ± 0.03 | 6.0 ± 0.3 | 1/2280 | 3/0/0 |
+| UNSW DoS–Fuzzers | XGB_boolean | proba/tree/global | 69.7 ± 0.4 | 26.9 ± 0.2 | 38.8 ± 0.1 | 0.411 ± 0.003 | 0.962 ± 0.000 | 0.315 ± 0.006 | 4.93 ± 0.07 | 1.87 ± 0.06 | 0.5 ± 0.7 | 53/2280 | 3/0/0 |
+| UNSW DoS–Fuzzers | RF_continuous | proba/tree/global | 72.9 ± 0.1 | 27.6 ± 0.1 | 40.0 ± 0.1 | 0.534 ± 0.004 | 0.962 ± 0.001 | 0.258 ± 0.015 | 4.96 ± 0.02 | 1.75 ± 0.01 | 4.8 ± 0.3 | 1/2280 | 3/0/0 |
+| UNSW DoS–Fuzzers | XGB_continuous | proba/tree/global | 72.5 ± 0.6 | 27.6 ± 0.4 | 39.9 ± 0.5 | 0.514 ± 0.005 | 0.964 ± 0.000 | 0.299 ± 0.003 | 4.96 ± 0.04 | 2.24 ± 0.00 | 0.1 | 26/2280 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | TM_mc_single | range/single_mc/margin | 45.1 ± 11.4 | 7.4 ± 2.0 | 11.5 ± 3.2 | 0.339 ± 0.007 | 0.922 ± 0.008 | 0.084 ± 0.020 | 4.98 ± 0.07 | 2.82 ± 0.05 | 0.0 | 8/2348 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | TM_banks_single | unclipped/single_banks/global | 82.5 ± 3.7 | 12.6 ± 0.4 | 20.0 ± 0.8 | 0.354 ± 0.008 | 0.961 ± 0.010 | 0.143 ± 0.020 | 4.87 ± 0.04 | 2.63 ± 0.07 | 0.0 | 25/2348 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | OpenSATM_two_stage | clipped/two_stage/global | 86.6 ± 1.2 | 13.3 ± 0.1 | 21.0 ± 0.1 | 0.348 ± 0.008 | 0.967 ± 0.006 | 0.154 ± 0.029 | 4.88 ± 0.04 | 1.99 ± 0.02 | 0.0 | 10/2348 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | TM_banks_best_mechanism | clipped/two_stage/global | 86.6 ± 1.2 | 13.3 ± 0.1 | 21.0 ± 0.1 | 0.348 ± 0.008 | 0.967 ± 0.006 | 0.154 ± 0.029 | 4.88 ± 0.04 | 1.99 ± 0.02 | 0.0 | 10/2348 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | RF_boolean | proba/tree/global | 38.3 ± 11.2 | 7.8 ± 0.9 | 11.9 ± 1.5 | 0.405 ± 0.007 | 0.932 ± 0.002 | 0.081 ± 0.005 | 4.70 ± 0.20 | 1.98 ± 0.03 | 0.0 | 278/2348 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | XGB_boolean | proba/tree/global | 37.8 ± 4.7 | 6.5 ± 0.6 | 10.0 ± 1.0 | 0.369 ± 0.001 | 0.943 ± 0.001 | 0.075 ± 0.001 | 5.06 ± 0.02 | 2.11 ± 0.00 | 0.0 | 19/2348 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | RF_continuous | proba/tree/global | 39.6 ± 6.2 | 7.7 ± 0.7 | 11.9 ± 1.1 | 0.479 ± 0.007 | 0.944 ± 0.005 | 0.086 ± 0.011 | 5.05 ± 0.01 | 2.04 ± 0.03 | 0.0 | 1/2348 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | XGB_continuous | proba/tree/global | 80.5 ± 3.5 | 13.1 ± 0.3 | 20.7 ± 0.5 | 0.385 ± 0.007 | 0.974 ± 0.001 | 0.237 ± 0.009 | 5.08 ± 0.01 | 2.51 ± 0.01 | 0.0 | 17/2348 | 3/0/0 |
 
 **Budget 10%**
 
-| pair | system | decision | unknown recall % | precision % | F1 % | known-attack F1 | AUROC | AUPRC | actual known rej. % | Normal FA % | unknowns → Normal % | threshold ties / kmax (cal) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CIC BruteForce–DDoS | TM_mc_single | unclipped/single_mc/classcond | 90.0 ± 13.7 | 29.6 ± 2.7 | 40.4 ± 3.4 | 0.931 ± 0.019 | 0.896 ± 0.125 | 0.438 ± 0.171 | 8.90 ± 1.07 | 8.97 ± 2.06 | 0.1 ± 0.1 | 2775/3827 |
-| CIC BruteForce–DDoS | TM_banks_single | platt/single_banks/classcond | 100.0 | 29.0 ± 0.0 | 40.4 ± 0.0 | 0.956 ± 0.004 | 0.993 ± 0.003 | 0.604 ± 0.061 | 9.57 ± 0.01 | 10.01 ± 0.53 | 0.0 | 240/3827 |
-| CIC BruteForce–DDoS | OpenSATM_two_stage | unclipped/two_stage/classcond | 10.1 ± 3.5 | 8.3 ± 2.5 | 9.1 ± 2.9 | 0.553 ± 0.004 | 0.123 ± 0.056 | 0.112 ± 0.042 | 9.83 ± 0.12 | 0.01 ± 0.00 | 89.9 ± 3.5 | 3039/3827 |
-| CIC BruteForce–DDoS | TM_banks_best_mechanism | platt/single_banks/classcond | 100.0 | 29.0 ± 0.0 | 40.4 ± 0.0 | 0.956 ± 0.004 | 0.993 ± 0.003 | 0.604 ± 0.061 | 9.57 ± 0.01 | 10.01 ± 0.53 | 0.0 | 240/3827 |
-| CIC BruteForce–DDoS | RF_boolean | proba/tree/margin | 100.0 | 37.8 ± 6.6 | 49.3 ± 6.7 | 0.983 ± 0.000 | 0.995 ± 0.001 | 0.884 ± 0.031 | 6.12 ± 2.64 | 9.39 ± 4.04 | 0.0 | 3493/3827 |
-| CIC BruteForce–DDoS | XGB_boolean | proba/tree/margin | 71.3 ± 21.0 | 20.5 ± 12.1 | 26.0 ± 14.8 | 0.976 ± 0.009 | 0.778 ± 0.149 | 0.334 ± 0.139 | 7.57 ± 2.46 | 11.23 ± 3.42 | 0.0 | 3323/3827 |
-| CIC BruteForce–DDoS | RF_continuous | proba/tree/global | 65.1 ± 18.8 | 28.6 ± 25.9 | 33.7 ± 28.5 | 0.972 ± 0.019 | 0.942 ± 0.033 | 0.450 ± 0.191 | 6.03 ± 3.64 | 15.70 ± 5.15 | 0.0 ± 0.0 | 2505/3827 |
-| CIC BruteForce–DDoS | XGB_continuous | proba/tree/margin | 100.0 | 31.8 ± 2.0 | 43.3 ± 2.0 | 0.993 ± 0.008 | 0.996 ± 0.001 | 0.738 ± 0.062 | 8.09 ± 1.02 | 12.43 ± 1.53 | 0.0 | 1496/3827 |
-| CIC DDoS–PortScan | TM_mc_single | unclipped/single_mc/classcond | 85.4 ± 12.8 | 59.1 ± 5.3 | 69.6 ± 7.5 | 0.942 ± 0.018 | 0.953 ± 0.031 | 0.727 ± 0.093 | 8.49 ± 1.05 | 7.74 ± 1.24 | 0.0 | 1738/3218 |
-| CIC DDoS–PortScan | TM_banks_single | unclipped/single_banks/classcond | 97.1 ± 2.1 | 60.4 ± 0.6 | 74.3 ± 1.1 | 0.960 ± 0.014 | 0.979 ± 0.002 | 0.786 ± 0.009 | 9.64 ± 0.07 | 9.67 ± 0.11 | 0.0 | 148/3218 |
-| CIC DDoS–PortScan | OpenSATM_two_stage | platt/two_stage/global | 41.3 ± 11.7 | 24.4 ± 4.0 | 30.6 ± 6.5 | 0.671 ± 0.057 | 0.414 ± 0.114 | 0.444 ± 0.093 | 9.77 ± 0.10 | 0.00 | 58.7 ± 11.7 | 76/3218 |
-| CIC DDoS–PortScan | TM_banks_best_mechanism | platt/gate:combined/combined | 97.3 ± 1.9 | 60.5 ± 0.7 | 74.5 ± 1.0 | 0.964 ± 0.009 | 0.981 ± 0.005 | 0.842 ± 0.039 | 9.62 ± 0.07 | 9.67 ± 0.11 | 0.0 | 29/3218 |
-| CIC DDoS–PortScan | RF_boolean | proba/tree/margin | 80.0 ± 14.1 | 66.3 ± 12.7 | 72.1 ± 13.3 | 0.983 ± 0.000 | 0.941 ± 0.035 | 0.760 ± 0.083 | 5.67 ± 2.38 | 7.26 ± 3.07 | 0.0 | 2867/3218 |
-| CIC DDoS–PortScan | XGB_boolean | proba/tree/global | 53.1 ± 0.0 | 38.0 ± 0.5 | 44.1 ± 0.3 | 0.983 ± 0.000 | 0.894 ± 0.005 | 0.548 ± 0.017 | 9.11 ± 0.31 | 11.62 ± 0.39 | 0.0 | 636/3218 |
-| CIC DDoS–PortScan | RF_continuous | proba/tree/margin | 66.8 ± 23.4 | 53.4 ± 17.5 | 59.2 ± 20.1 | 0.989 ± 0.008 | 0.945 ± 0.036 | 0.751 ± 0.080 | 4.62 ± 1.27 | 5.93 ± 1.64 | 0.0 | 12649/3218 |
-| CIC DDoS–PortScan | XGB_continuous | proba/tree/margin | 100.0 | 61.9 ± 1.5 | 76.3 ± 1.1 | 0.983 ± 0.000 | 0.975 ± 0.001 | 0.750 ± 0.004 | 9.34 ± 0.58 | 11.99 ± 0.75 | 0.0 | 240/3218 |
-| CIC DoS–PortScan | TM_mc_single | clipped/single_mc/margin | 83.3 ± 23.4 | 65.2 ± 20.7 | 73.1 ± 22.2 | 0.917 ± 0.106 | 0.964 ± 0.034 | 0.844 ± 0.093 | 7.08 ± 1.93 | 7.88 ± 1.75 | 16.6 ± 23.5 | 9864/2912 |
-| CIC DoS–PortScan | TM_banks_single | unclipped/single_banks/relmargin | 100.0 | 70.2 ± 0.3 | 82.5 ± 0.2 | 0.966 ± 0.015 | 0.989 ± 0.000 | 0.909 ± 0.006 | 9.62 ± 0.13 | 9.86 ± 1.79 | 0.0 | 296/2912 |
-| CIC DoS–PortScan | OpenSATM_two_stage | clipped/two_stage/global | 37.7 ± 11.3 | 49.6 ± 0.4 | 41.8 ± 8.1 | 0.983 ± 0.000 | 0.465 ± 0.040 | 0.469 ± 0.084 | 0.16 ± 0.18 | 0.17 ± 0.22 | 62.3 ± 11.3 | 4111/2912 |
-| CIC DoS–PortScan | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 100.0 | 70.2 ± 0.3 | 82.5 ± 0.2 | 0.966 ± 0.015 | 0.989 ± 0.000 | 0.909 ± 0.006 | 9.62 ± 0.13 | 9.86 ± 1.79 | 0.0 | 296/2912 |
-| CIC DoS–PortScan | RF_boolean | proba/tree/margin | 99.8 ± 0.2 | 86.4 ± 9.5 | 92.3 ± 5.6 | 0.999 ± 0.002 | 0.996 ± 0.003 | 0.976 ± 0.016 | 3.90 ± 3.13 | 4.55 ± 3.64 | 0.2 ± 0.2 | 27985/2912 |
-| CIC DoS–PortScan | XGB_boolean | proba/tree/margin | 100.0 | 71.9 ± 2.3 | 83.6 ± 1.5 | 0.983 | 0.995 ± 0.000 | 0.973 ± 0.002 | 8.92 ± 0.97 | 10.39 ± 1.13 | 0.0 | 610/2912 |
-| CIC DoS–PortScan | RF_continuous | proba/tree/global | 100.0 | 77.7 ± 2.4 | 87.5 ± 1.5 | 0.983 ± 0.000 | 0.999 ± 0.000 | 0.992 ± 0.000 | 6.53 ± 0.92 | 7.57 ± 1.08 | 0.0 | 1438/2912 |
-| CIC DoS–PortScan | XGB_continuous | proba/tree/margin | 100.0 | 71.2 ± 1.7 | 83.2 ± 1.2 | 0.982 | 0.992 ± 0.000 | 0.945 ± 0.000 | 9.19 ± 0.76 | 10.70 ± 0.88 | 0.0 | 1008/2912 |
-| UNSW Analysis–DoS | TM_mc_single | range/single_mc/margin | 96.3 ± 2.2 | 12.0 ± 0.2 | 20.3 ± 0.3 | 0.292 ± 0.017 | 0.961 ± 0.002 | 0.169 ± 0.011 | 10.14 ± 0.02 | 2.65 ± 0.29 | 0.0 ± 0.0 | 1/4652 |
-| UNSW Analysis–DoS | TM_banks_single | range/single_banks/margin | 95.4 ± 2.0 | 12.1 ± 0.2 | 20.4 ± 0.3 | 0.310 ± 0.020 | 0.951 ± 0.005 | 0.136 ± 0.017 | 10.05 ± 0.02 | 3.08 ± 0.04 | 0.0 | 1/4652 |
-| UNSW Analysis–DoS | OpenSATM_two_stage | range/two_stage/margin | 96.8 ± 2.2 | 12.3 ± 0.1 | 20.7 ± 0.2 | 0.279 ± 0.034 | 0.944 ± 0.016 | 0.145 ± 0.019 | 9.97 ± 0.04 | 2.05 ± 0.11 | 1.2 ± 1.4 | 1/4652 |
-| UNSW Analysis–DoS | TM_banks_best_mechanism | range/two_stage/margin | 96.8 ± 2.2 | 12.3 ± 0.1 | 20.7 ± 0.2 | 0.279 ± 0.034 | 0.944 ± 0.016 | 0.145 ± 0.019 | 9.97 ± 0.04 | 2.05 ± 0.11 | 1.2 ± 1.4 | 1/4652 |
-| UNSW Analysis–DoS | RF_boolean | proba/tree/global | 97.4 ± 0.4 | 12.3 ± 0.2 | 20.7 ± 0.3 | 0.317 ± 0.021 | 0.961 ± 0.001 | 0.193 ± 0.001 | 9.97 ± 0.25 | 2.91 ± 0.07 | 0.0 | 191/4652 |
-| UNSW Analysis–DoS | XGB_boolean | proba/tree/global | 98.7 ± 0.2 | 12.3 ± 0.0 | 20.8 ± 0.0 | 0.297 ± 0.001 | 0.960 ± 0.001 | 0.152 ± 0.005 | 10.06 ± 0.01 | 2.77 ± 0.03 | 0.0 | 1/4652 |
-| UNSW Analysis–DoS | RF_continuous | proba/tree/global | 95.9 ± 0.1 | 13.2 ± 0.3 | 21.8 ± 0.4 | 0.468 ± 0.003 | 0.958 ± 0.001 | 0.193 ± 0.010 | 9.02 ± 0.22 | 3.19 ± 0.07 | 0.0 | 1045/4652 |
-| UNSW Analysis–DoS | XGB_continuous | proba/tree/global | 99.1 ± 0.1 | 12.3 ± 0.0 | 20.8 ± 0.0 | 0.386 ± 0.012 | 0.970 ± 0.001 | 0.186 ± 0.012 | 10.12 ± 0.02 | 2.80 ± 0.01 | 0.0 | 1/4652 |
-| UNSW Backdoor–Exploits | TM_mc_single | unclipped/single_mc/global | 88.4 ± 7.3 | 18.0 ± 1.4 | 26.5 ± 2.3 | 0.395 ± 0.026 | 0.932 ± 0.024 | 0.227 ± 0.028 | 9.78 ± 0.04 | 5.42 ± 2.90 | 0.0 ± 0.0 | 165/4518 |
-| UNSW Backdoor–Exploits | TM_banks_single | unclipped/single_banks/relmargin | 99.7 ± 0.1 | 20.2 ± 0.1 | 30.2 ± 0.1 | 0.211 ± 0.014 | 0.964 ± 0.001 | 0.262 ± 0.013 | 9.92 ± 0.05 | 3.30 ± 0.14 | 0.0 | 8/4518 |
-| UNSW Backdoor–Exploits | OpenSATM_two_stage | range/two_stage/global | 97.4 ± 0.6 | 19.6 ± 0.2 | 29.3 ± 0.3 | 0.206 ± 0.055 | 0.945 ± 0.007 | 0.257 ± 0.012 | 9.97 ± 0.04 | 1.56 ± 0.09 | 2.2 ± 0.9 | 22/4518 |
-| UNSW Backdoor–Exploits | TM_banks_best_mechanism | range/two_stage/global | 97.4 ± 0.6 | 19.6 ± 0.2 | 29.3 ± 0.3 | 0.206 ± 0.055 | 0.945 ± 0.007 | 0.257 ± 0.012 | 9.97 ± 0.04 | 1.56 ± 0.09 | 2.2 ± 0.9 | 22/4518 |
-| UNSW Backdoor–Exploits | RF_boolean | proba/tree/global | 99.2 ± 0.4 | 20.0 ± 0.1 | 30.0 ± 0.1 | 0.180 ± 0.008 | 0.965 ± 0.000 | 0.241 ± 0.002 | 9.95 ± 0.02 | 2.89 ± 0.14 | 0.0 | 2/4518 |
-| UNSW Backdoor–Exploits | XGB_boolean | proba/tree/global | 98.3 ± 0.2 | 19.8 ± 0.0 | 29.6 ± 0.1 | 0.165 ± 0.003 | 0.962 ± 0.000 | 0.222 ± 0.001 | 9.95 ± 0.01 | 2.80 ± 0.02 | 0.0 | 1/4518 |
-| UNSW Backdoor–Exploits | RF_continuous | proba/tree/global | 98.6 ± 0.2 | 20.0 ± 0.0 | 29.8 ± 0.1 | 0.423 ± 0.003 | 0.964 ± 0.001 | 0.231 ± 0.004 | 9.89 ± 0.02 | 3.83 ± 0.07 | 0.0 | 1/4518 |
-| UNSW Backdoor–Exploits | XGB_continuous | proba/tree/global | 99.7 ± 0.2 | 20.1 ± 0.0 | 30.1 ± 0.0 | 0.238 ± 0.011 | 0.964 ± 0.000 | 0.220 ± 0.003 | 9.99 ± 0.02 | 2.97 ± 0.02 | 0.0 | 1/4518 |
-| UNSW DoS–Fuzzers | TM_mc_single | unclipped/single_mc/global | 90.5 ± 0.6 | 20.4 ± 0.7 | 33.2 ± 0.9 | 0.344 ± 0.012 | 0.945 ± 0.005 | 0.329 ± 0.006 | 9.24 ± 0.35 | 5.73 ± 0.90 | 0.0 | 702/4560 |
-| UNSW DoS–Fuzzers | TM_banks_single | unclipped/single_banks/relmargin | 98.0 ± 0.1 | 20.4 ± 0.0 | 33.8 ± 0.0 | 0.216 ± 0.012 | 0.959 ± 0.001 | 0.264 ± 0.003 | 9.94 ± 0.02 | 3.57 ± 0.38 | 0.0 | 18/4560 |
-| UNSW DoS–Fuzzers | OpenSATM_two_stage | unclipped/two_stage/relmargin | 86.2 ± 6.4 | 18.4 ± 1.2 | 30.4 ± 2.0 | 0.159 ± 0.009 | 0.853 ± 0.057 | 0.229 ± 0.023 | 9.95 ± 0.04 | 1.16 ± 0.24 | 13.3 ± 6.6 | 7/4560 |
-| UNSW DoS–Fuzzers | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 98.0 ± 0.1 | 20.4 ± 0.0 | 33.8 ± 0.0 | 0.216 ± 0.012 | 0.959 ± 0.001 | 0.264 ± 0.003 | 9.94 ± 0.02 | 3.57 ± 0.38 | 0.0 | 18/4560 |
-| UNSW DoS–Fuzzers | RF_boolean | proba/tree/global | 99.2 ± 0.1 | 20.6 ± 0.0 | 34.1 ± 0.0 | 0.210 ± 0.005 | 0.962 ± 0.000 | 0.281 ± 0.005 | 9.96 ± 0.01 | 2.72 ± 0.10 | 0.0 | 1/4560 |
-| UNSW DoS–Fuzzers | XGB_boolean | proba/tree/global | 98.4 ± 0.1 | 20.3 ± 0.0 | 33.6 ± 0.1 | 0.220 ± 0.002 | 0.962 ± 0.000 | 0.315 ± 0.006 | 10.08 ± 0.03 | 3.48 ± 0.04 | 0.0 | 1/4560 |
-| UNSW DoS–Fuzzers | RF_continuous | proba/tree/global | 98.6 ± 0.1 | 20.5 ± 0.1 | 34.0 ± 0.2 | 0.350 ± 0.014 | 0.962 ± 0.001 | 0.258 ± 0.015 | 9.94 ± 0.08 | 3.58 ± 0.24 | 0.0 | 70/4560 |
-| UNSW DoS–Fuzzers | XGB_continuous | proba/tree/global | 98.8 ± 0.1 | 20.4 ± 0.1 | 33.8 ± 0.1 | 0.271 ± 0.027 | 0.964 ± 0.000 | 0.299 ± 0.003 | 10.04 ± 0.03 | 3.68 ± 0.35 | 0.0 | 1/4560 |
-| UNSW Reconnaissance–Shellcode | TM_mc_single | range/single_mc/margin | 81.4 ± 7.8 | 7.3 ± 0.6 | 12.7 ± 1.0 | 0.301 ± 0.025 | 0.922 ± 0.008 | 0.084 ± 0.020 | 9.90 ± 0.18 | 5.55 ± 2.58 | 0.0 | 322/4696 |
-| UNSW Reconnaissance–Shellcode | TM_banks_single | unclipped/single_banks/global | 95.9 ± 3.1 | 8.5 ± 0.4 | 14.8 ± 0.7 | 0.309 ± 0.011 | 0.961 ± 0.010 | 0.143 ± 0.020 | 9.91 ± 0.03 | 4.50 ± 1.23 | 0.0 | 135/4696 |
-| UNSW Reconnaissance–Shellcode | OpenSATM_two_stage | clipped/two_stage/global | 97.4 ± 2.9 | 8.6 ± 0.4 | 15.0 ± 0.6 | 0.285 ± 0.018 | 0.967 ± 0.006 | 0.154 ± 0.029 | 9.96 ± 0.02 | 1.99 ± 0.02 | 0.0 | 21/4696 |
-| UNSW Reconnaissance–Shellcode | TM_banks_best_mechanism | clipped/two_stage/global | 97.4 ± 2.9 | 8.6 ± 0.4 | 15.0 ± 0.6 | 0.285 ± 0.018 | 0.967 ± 0.006 | 0.154 ± 0.029 | 9.96 ± 0.02 | 1.99 ± 0.02 | 0.0 | 21/4696 |
-| UNSW Reconnaissance–Shellcode | RF_boolean | proba/tree/global | 93.2 ± 1.0 | 8.7 ± 0.0 | 15.0 ± 0.0 | 0.330 ± 0.002 | 0.932 ± 0.002 | 0.081 ± 0.005 | 9.72 ± 0.02 | 2.34 ± 0.01 | 0.0 | 767/4696 |
-| UNSW Reconnaissance–Shellcode | XGB_boolean | proba/tree/global | 95.4 ± 0.1 | 8.5 ± 0.0 | 14.8 ± 0.0 | 0.299 ± 0.001 | 0.943 ± 0.001 | 0.075 ± 0.001 | 9.96 ± 0.01 | 2.55 | 0.0 | 2/4696 |
-| UNSW Reconnaissance–Shellcode | RF_continuous | proba/tree/global | 94.4 ± 2.2 | 8.5 ± 0.0 | 14.9 ± 0.1 | 0.363 ± 0.005 | 0.944 ± 0.005 | 0.086 ± 0.011 | 9.94 ± 0.03 | 2.58 ± 0.07 | 0.0 | 1/4696 |
-| UNSW Reconnaissance–Shellcode | XGB_continuous | proba/tree/global | 97.9 ± 0.1 | 8.9 ± 0.0 | 15.4 ± 0.0 | 0.338 ± 0.001 | 0.974 ± 0.001 | 0.237 ± 0.009 | 9.92 ± 0.01 | 2.59 ± 0.00 | 0.0 | 1/4696 |
+| pair | system | decision | unknown recall % | precision % | F1 % | known-attack F1 | AUROC | AUPRC | actual known rej. % | Normal FA % | unknowns → Normal % | threshold ties / kmax (cal) | seeds primary/fallback/failed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CIC BruteForce–DDoS | TM_mc_single | unclipped/single_mc/classcond | 90.0 ± 13.7 | 29.6 ± 2.7 | 40.4 ± 3.4 | 0.931 ± 0.019 | 0.896 ± 0.125 | 0.438 ± 0.171 | 8.90 ± 1.07 | 8.97 ± 2.06 | 0.1 ± 0.1 | 2775/3827 | 3/0/0 |
+| CIC BruteForce–DDoS | TM_banks_single | platt/single_banks/classcond | 100.0 | 29.0 ± 0.0 | 40.4 ± 0.0 | 0.956 ± 0.004 | 0.993 ± 0.003 | 0.604 ± 0.061 | 9.57 ± 0.01 | 10.01 ± 0.53 | 0.0 | 240/3827 | 3/0/0 |
+| CIC BruteForce–DDoS | OpenSATM_two_stage | unclipped/two_stage/classcond | 10.1 ± 3.5 | 8.3 ± 2.5 | 9.1 ± 2.9 | 0.553 ± 0.004 | 0.123 ± 0.056 | 0.112 ± 0.042 | 9.83 ± 0.12 | 0.01 ± 0.00 | 89.9 ± 3.5 | 3039/3827 | 3/0/0 |
+| CIC BruteForce–DDoS | TM_banks_best_mechanism | platt/single_banks/classcond | 100.0 | 29.0 ± 0.0 | 40.4 ± 0.0 | 0.956 ± 0.004 | 0.993 ± 0.003 | 0.604 ± 0.061 | 9.57 ± 0.01 | 10.01 ± 0.53 | 0.0 | 240/3827 | 3/0/0 |
+| CIC BruteForce–DDoS | RF_boolean | proba/tree/margin | 100.0 | 37.8 ± 6.6 | 49.3 ± 6.7 | 0.983 ± 0.000 | 0.995 ± 0.001 | 0.884 ± 0.031 | 6.12 ± 2.64 | 9.39 ± 4.04 | 0.0 | 3493/3827 | 3/0/0 |
+| CIC BruteForce–DDoS | XGB_boolean | proba/tree/margin | 71.3 ± 21.0 | 20.5 ± 12.1 | 26.0 ± 14.8 | 0.976 ± 0.009 | 0.778 ± 0.149 | 0.334 ± 0.139 | 7.57 ± 2.46 | 11.23 ± 3.42 | 0.0 | 3323/3827 | 3/0/0 |
+| CIC BruteForce–DDoS | RF_continuous | proba/tree/global | 65.1 ± 18.8 | 28.6 ± 25.9 | 33.7 ± 28.5 | 0.972 ± 0.019 | 0.942 ± 0.033 | 0.450 ± 0.191 | 6.03 ± 3.64 | 15.70 ± 5.15 | 0.0 ± 0.0 | 2505/3827 | 3/0/0 |
+| CIC BruteForce–DDoS | XGB_continuous | proba/tree/margin | 100.0 | 31.8 ± 2.0 | 43.3 ± 2.0 | 0.993 ± 0.008 | 0.996 ± 0.001 | 0.738 ± 0.062 | 8.09 ± 1.02 | 12.43 ± 1.53 | 0.0 | 1496/3827 | 3/0/0 |
+| CIC DDoS–PortScan | TM_mc_single | unclipped/single_mc/classcond | 85.4 ± 12.8 | 59.1 ± 5.3 | 69.6 ± 7.5 | 0.942 ± 0.018 | 0.953 ± 0.031 | 0.727 ± 0.093 | 8.49 ± 1.05 | 7.74 ± 1.24 | 0.0 | 1738/3218 | 3/0/0 |
+| CIC DDoS–PortScan | TM_banks_single | unclipped/single_banks/classcond | 97.1 ± 2.1 | 60.4 ± 0.6 | 74.3 ± 1.1 | 0.960 ± 0.014 | 0.979 ± 0.002 | 0.786 ± 0.009 | 9.64 ± 0.07 | 9.67 ± 0.11 | 0.0 | 148/3218 | 3/0/0 |
+| CIC DDoS–PortScan | OpenSATM_two_stage | platt/two_stage/global | 41.3 ± 11.7 | 24.4 ± 4.0 | 30.6 ± 6.5 | 0.671 ± 0.057 | 0.414 ± 0.114 | 0.444 ± 0.093 | 9.77 ± 0.10 | 0.00 | 58.7 ± 11.7 | 76/3218 | 3/0/0 |
+| CIC DDoS–PortScan | TM_banks_best_mechanism | platt/gate:combined/combined | 97.3 ± 1.9 | 60.5 ± 0.7 | 74.5 ± 1.0 | 0.964 ± 0.009 | 0.981 ± 0.005 | 0.842 ± 0.039 | 9.62 ± 0.07 | 9.67 ± 0.11 | 0.0 | 29/3218 | 3/0/0 |
+| CIC DDoS–PortScan | RF_boolean | proba/tree/margin | 80.0 ± 14.1 | 66.3 ± 12.7 | 72.1 ± 13.3 | 0.983 ± 0.000 | 0.941 ± 0.035 | 0.760 ± 0.083 | 5.67 ± 2.38 | 7.26 ± 3.07 | 0.0 | 2867/3218 | 3/0/0 |
+| CIC DDoS–PortScan | XGB_boolean | proba/tree/global | 53.1 ± 0.0 | 38.0 ± 0.5 | 44.1 ± 0.3 | 0.983 ± 0.000 | 0.894 ± 0.005 | 0.548 ± 0.017 | 9.11 ± 0.31 | 11.62 ± 0.39 | 0.0 | 636/3218 | 3/0/0 |
+| CIC DDoS–PortScan | RF_continuous | proba/tree/margin | 66.8 ± 23.4 | 53.4 ± 17.5 | 59.2 ± 20.1 | 0.989 ± 0.008 | 0.945 ± 0.036 | 0.751 ± 0.080 | 4.62 ± 1.27 | 5.93 ± 1.64 | 0.0 | 12649/3218 | 3/0/0 |
+| CIC DDoS–PortScan | XGB_continuous | proba/tree/margin | 100.0 | 61.9 ± 1.5 | 76.3 ± 1.1 | 0.983 ± 0.000 | 0.975 ± 0.001 | 0.750 ± 0.004 | 9.34 ± 0.58 | 11.99 ± 0.75 | 0.0 | 240/3218 | 3/0/0 |
+| CIC DoS–PortScan | TM_mc_single | clipped/single_mc/margin | 83.3 ± 23.4 | 65.2 ± 20.7 | 73.1 ± 22.2 | 0.917 ± 0.106 | 0.964 ± 0.034 | 0.844 ± 0.093 | 7.08 ± 1.93 | 7.88 ± 1.75 | 16.6 ± 23.5 | 9864/2912 | 3/0/0 |
+| CIC DoS–PortScan | TM_banks_single | unclipped/single_banks/relmargin | 100.0 | 70.2 ± 0.3 | 82.5 ± 0.2 | 0.966 ± 0.015 | 0.989 ± 0.000 | 0.909 ± 0.006 | 9.62 ± 0.13 | 9.86 ± 1.79 | 0.0 | 296/2912 | 3/0/0 |
+| CIC DoS–PortScan | OpenSATM_two_stage | clipped/two_stage/global | 37.7 ± 11.3 | 49.6 ± 0.4 | 41.8 ± 8.1 | 0.983 ± 0.000 | 0.465 ± 0.040 | 0.469 ± 0.084 | 0.16 ± 0.18 | 0.17 ± 0.22 | 62.3 ± 11.3 | 4111/2912 | 3/0/0 |
+| CIC DoS–PortScan | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 100.0 | 70.2 ± 0.3 | 82.5 ± 0.2 | 0.966 ± 0.015 | 0.989 ± 0.000 | 0.909 ± 0.006 | 9.62 ± 0.13 | 9.86 ± 1.79 | 0.0 | 296/2912 | 3/0/0 |
+| CIC DoS–PortScan | RF_boolean | proba/tree/margin | 99.8 ± 0.2 | 86.4 ± 9.5 | 92.3 ± 5.6 | 0.999 ± 0.002 | 0.996 ± 0.003 | 0.976 ± 0.016 | 3.90 ± 3.13 | 4.55 ± 3.64 | 0.2 ± 0.2 | 27985/2912 | 3/0/0 |
+| CIC DoS–PortScan | XGB_boolean | proba/tree/margin | 100.0 | 71.9 ± 2.3 | 83.6 ± 1.5 | 0.983 | 0.995 ± 0.000 | 0.973 ± 0.002 | 8.92 ± 0.97 | 10.39 ± 1.13 | 0.0 | 610/2912 | 3/0/0 |
+| CIC DoS–PortScan | RF_continuous | proba/tree/global | 100.0 | 77.7 ± 2.4 | 87.5 ± 1.5 | 0.983 ± 0.000 | 0.999 ± 0.000 | 0.992 ± 0.000 | 6.53 ± 0.92 | 7.57 ± 1.08 | 0.0 | 1438/2912 | 3/0/0 |
+| CIC DoS–PortScan | XGB_continuous | proba/tree/margin | 100.0 | 71.2 ± 1.7 | 83.2 ± 1.2 | 0.982 | 0.992 ± 0.000 | 0.945 ± 0.000 | 9.19 ± 0.76 | 10.70 ± 0.88 | 0.0 | 1008/2912 | 3/0/0 |
+| UNSW Analysis–DoS | TM_mc_single | range/single_mc/margin | 96.3 ± 2.2 | 12.0 ± 0.2 | 20.3 ± 0.3 | 0.292 ± 0.017 | 0.961 ± 0.002 | 0.169 ± 0.011 | 10.14 ± 0.02 | 2.65 ± 0.29 | 0.0 ± 0.0 | 1/4652 | 3/0/0 |
+| UNSW Analysis–DoS | TM_banks_single | range/single_banks/margin | 95.4 ± 2.0 | 12.1 ± 0.2 | 20.4 ± 0.3 | 0.310 ± 0.020 | 0.951 ± 0.005 | 0.136 ± 0.017 | 10.05 ± 0.02 | 3.08 ± 0.04 | 0.0 | 1/4652 | 3/0/0 |
+| UNSW Analysis–DoS | OpenSATM_two_stage | range/two_stage/margin | 96.8 ± 2.2 | 12.3 ± 0.1 | 20.7 ± 0.2 | 0.279 ± 0.034 | 0.944 ± 0.016 | 0.145 ± 0.019 | 9.97 ± 0.04 | 2.05 ± 0.11 | 1.2 ± 1.4 | 1/4652 | 3/0/0 |
+| UNSW Analysis–DoS | TM_banks_best_mechanism | range/two_stage/margin | 96.8 ± 2.2 | 12.3 ± 0.1 | 20.7 ± 0.2 | 0.279 ± 0.034 | 0.944 ± 0.016 | 0.145 ± 0.019 | 9.97 ± 0.04 | 2.05 ± 0.11 | 1.2 ± 1.4 | 1/4652 | 3/0/0 |
+| UNSW Analysis–DoS | RF_boolean | proba/tree/global | 97.4 ± 0.4 | 12.3 ± 0.2 | 20.7 ± 0.3 | 0.317 ± 0.021 | 0.961 ± 0.001 | 0.193 ± 0.001 | 9.97 ± 0.25 | 2.91 ± 0.07 | 0.0 | 191/4652 | 3/0/0 |
+| UNSW Analysis–DoS | XGB_boolean | proba/tree/global | 98.7 ± 0.2 | 12.3 ± 0.0 | 20.8 ± 0.0 | 0.297 ± 0.001 | 0.960 ± 0.001 | 0.152 ± 0.005 | 10.06 ± 0.01 | 2.77 ± 0.03 | 0.0 | 1/4652 | 3/0/0 |
+| UNSW Analysis–DoS | RF_continuous | proba/tree/global | 95.9 ± 0.1 | 13.2 ± 0.3 | 21.8 ± 0.4 | 0.468 ± 0.003 | 0.958 ± 0.001 | 0.193 ± 0.010 | 9.02 ± 0.22 | 3.19 ± 0.07 | 0.0 | 1045/4652 | 3/0/0 |
+| UNSW Analysis–DoS | XGB_continuous | proba/tree/global | 99.1 ± 0.1 | 12.3 ± 0.0 | 20.8 ± 0.0 | 0.386 ± 0.012 | 0.970 ± 0.001 | 0.186 ± 0.012 | 10.12 ± 0.02 | 2.80 ± 0.01 | 0.0 | 1/4652 | 3/0/0 |
+| UNSW Backdoor–Exploits | TM_mc_single | unclipped/single_mc/global | 88.4 ± 7.3 | 18.0 ± 1.4 | 26.5 ± 2.3 | 0.395 ± 0.026 | 0.932 ± 0.024 | 0.227 ± 0.028 | 9.78 ± 0.04 | 5.42 ± 2.90 | 0.0 ± 0.0 | 165/4518 | 3/0/0 |
+| UNSW Backdoor–Exploits | TM_banks_single | unclipped/single_banks/relmargin | 99.7 ± 0.1 | 20.2 ± 0.1 | 30.2 ± 0.1 | 0.211 ± 0.014 | 0.964 ± 0.001 | 0.262 ± 0.013 | 9.92 ± 0.05 | 3.30 ± 0.14 | 0.0 | 8/4518 | 3/0/0 |
+| UNSW Backdoor–Exploits | OpenSATM_two_stage | range/two_stage/global | 97.4 ± 0.6 | 19.6 ± 0.2 | 29.3 ± 0.3 | 0.206 ± 0.055 | 0.945 ± 0.007 | 0.257 ± 0.012 | 9.97 ± 0.04 | 1.56 ± 0.09 | 2.2 ± 0.9 | 22/4518 | 3/0/0 |
+| UNSW Backdoor–Exploits | TM_banks_best_mechanism | range/two_stage/global | 97.4 ± 0.6 | 19.6 ± 0.2 | 29.3 ± 0.3 | 0.206 ± 0.055 | 0.945 ± 0.007 | 0.257 ± 0.012 | 9.97 ± 0.04 | 1.56 ± 0.09 | 2.2 ± 0.9 | 22/4518 | 3/0/0 |
+| UNSW Backdoor–Exploits | RF_boolean | proba/tree/global | 99.2 ± 0.4 | 20.0 ± 0.1 | 30.0 ± 0.1 | 0.180 ± 0.008 | 0.965 ± 0.000 | 0.241 ± 0.002 | 9.95 ± 0.02 | 2.89 ± 0.14 | 0.0 | 2/4518 | 3/0/0 |
+| UNSW Backdoor–Exploits | XGB_boolean | proba/tree/global | 98.3 ± 0.2 | 19.8 ± 0.0 | 29.6 ± 0.1 | 0.165 ± 0.003 | 0.962 ± 0.000 | 0.222 ± 0.001 | 9.95 ± 0.01 | 2.80 ± 0.02 | 0.0 | 1/4518 | 3/0/0 |
+| UNSW Backdoor–Exploits | RF_continuous | proba/tree/global | 98.6 ± 0.2 | 20.0 ± 0.0 | 29.8 ± 0.1 | 0.423 ± 0.003 | 0.964 ± 0.001 | 0.231 ± 0.004 | 9.89 ± 0.02 | 3.83 ± 0.07 | 0.0 | 1/4518 | 3/0/0 |
+| UNSW Backdoor–Exploits | XGB_continuous | proba/tree/global | 99.7 ± 0.2 | 20.1 ± 0.0 | 30.1 ± 0.0 | 0.238 ± 0.011 | 0.964 ± 0.000 | 0.220 ± 0.003 | 9.99 ± 0.02 | 2.97 ± 0.02 | 0.0 | 1/4518 | 3/0/0 |
+| UNSW DoS–Fuzzers | TM_mc_single | unclipped/single_mc/global | 90.5 ± 0.6 | 20.4 ± 0.7 | 33.2 ± 0.9 | 0.344 ± 0.012 | 0.945 ± 0.005 | 0.329 ± 0.006 | 9.24 ± 0.35 | 5.73 ± 0.90 | 0.0 | 702/4560 | 3/0/0 |
+| UNSW DoS–Fuzzers | TM_banks_single | unclipped/single_banks/relmargin | 98.0 ± 0.1 | 20.4 ± 0.0 | 33.8 ± 0.0 | 0.216 ± 0.012 | 0.959 ± 0.001 | 0.264 ± 0.003 | 9.94 ± 0.02 | 3.57 ± 0.38 | 0.0 | 18/4560 | 3/0/0 |
+| UNSW DoS–Fuzzers | OpenSATM_two_stage | unclipped/two_stage/relmargin | 86.2 ± 6.4 | 18.4 ± 1.2 | 30.4 ± 2.0 | 0.159 ± 0.009 | 0.853 ± 0.057 | 0.229 ± 0.023 | 9.95 ± 0.04 | 1.16 ± 0.24 | 13.3 ± 6.6 | 7/4560 | 3/0/0 |
+| UNSW DoS–Fuzzers | TM_banks_best_mechanism | unclipped/single_banks/relmargin | 98.0 ± 0.1 | 20.4 ± 0.0 | 33.8 ± 0.0 | 0.216 ± 0.012 | 0.959 ± 0.001 | 0.264 ± 0.003 | 9.94 ± 0.02 | 3.57 ± 0.38 | 0.0 | 18/4560 | 3/0/0 |
+| UNSW DoS–Fuzzers | RF_boolean | proba/tree/global | 99.2 ± 0.1 | 20.6 ± 0.0 | 34.1 ± 0.0 | 0.210 ± 0.005 | 0.962 ± 0.000 | 0.281 ± 0.005 | 9.96 ± 0.01 | 2.72 ± 0.10 | 0.0 | 1/4560 | 3/0/0 |
+| UNSW DoS–Fuzzers | XGB_boolean | proba/tree/global | 98.4 ± 0.1 | 20.3 ± 0.0 | 33.6 ± 0.1 | 0.220 ± 0.002 | 0.962 ± 0.000 | 0.315 ± 0.006 | 10.08 ± 0.03 | 3.48 ± 0.04 | 0.0 | 1/4560 | 3/0/0 |
+| UNSW DoS–Fuzzers | RF_continuous | proba/tree/global | 98.6 ± 0.1 | 20.5 ± 0.1 | 34.0 ± 0.2 | 0.350 ± 0.014 | 0.962 ± 0.001 | 0.258 ± 0.015 | 9.94 ± 0.08 | 3.58 ± 0.24 | 0.0 | 70/4560 | 3/0/0 |
+| UNSW DoS–Fuzzers | XGB_continuous | proba/tree/global | 98.8 ± 0.1 | 20.4 ± 0.1 | 33.8 ± 0.1 | 0.271 ± 0.027 | 0.964 ± 0.000 | 0.299 ± 0.003 | 10.04 ± 0.03 | 3.68 ± 0.35 | 0.0 | 1/4560 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | TM_mc_single | range/single_mc/margin | 81.4 ± 7.8 | 7.3 ± 0.6 | 12.7 ± 1.0 | 0.301 ± 0.025 | 0.922 ± 0.008 | 0.084 ± 0.020 | 9.90 ± 0.18 | 5.55 ± 2.58 | 0.0 | 322/4696 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | TM_banks_single | unclipped/single_banks/global | 95.9 ± 3.1 | 8.5 ± 0.4 | 14.8 ± 0.7 | 0.309 ± 0.011 | 0.961 ± 0.010 | 0.143 ± 0.020 | 9.91 ± 0.03 | 4.50 ± 1.23 | 0.0 | 135/4696 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | OpenSATM_two_stage | clipped/two_stage/global | 97.4 ± 2.9 | 8.6 ± 0.4 | 15.0 ± 0.6 | 0.285 ± 0.018 | 0.967 ± 0.006 | 0.154 ± 0.029 | 9.96 ± 0.02 | 1.99 ± 0.02 | 0.0 | 21/4696 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | TM_banks_best_mechanism | clipped/two_stage/global | 97.4 ± 2.9 | 8.6 ± 0.4 | 15.0 ± 0.6 | 0.285 ± 0.018 | 0.967 ± 0.006 | 0.154 ± 0.029 | 9.96 ± 0.02 | 1.99 ± 0.02 | 0.0 | 21/4696 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | RF_boolean | proba/tree/global | 93.2 ± 1.0 | 8.7 ± 0.0 | 15.0 ± 0.0 | 0.330 ± 0.002 | 0.932 ± 0.002 | 0.081 ± 0.005 | 9.72 ± 0.02 | 2.34 ± 0.01 | 0.0 | 767/4696 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | XGB_boolean | proba/tree/global | 95.4 ± 0.1 | 8.5 ± 0.0 | 14.8 ± 0.0 | 0.299 ± 0.001 | 0.943 ± 0.001 | 0.075 ± 0.001 | 9.96 ± 0.01 | 2.55 | 0.0 | 2/4696 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | RF_continuous | proba/tree/global | 94.4 ± 2.2 | 8.5 ± 0.0 | 14.9 ± 0.1 | 0.363 ± 0.005 | 0.944 ± 0.005 | 0.086 ± 0.011 | 9.94 ± 0.03 | 2.58 ± 0.07 | 0.0 | 1/4696 | 3/0/0 |
+| UNSW Reconnaissance–Shellcode | XGB_continuous | proba/tree/global | 97.9 ± 0.1 | 8.9 ± 0.0 | 15.4 ± 0.0 | 0.338 ± 0.001 | 0.974 ± 0.001 | 0.237 ± 0.009 | 9.92 ± 0.01 | 2.59 ± 0.00 | 0.0 | 1/4696 | 3/0/0 |
 
 ## R2.7 Task 7: matched vs model-specific training data (5% budget)
 
@@ -791,7 +797,7 @@ Order: specificity s ∈ {2, 5, 10, 15} → weighted clauses → clauses × T (T
 
 | pair | system | closed F1 m | closed F1 p | unk. recall m % | unk. recall p % | precision m % | precision p % | AUROC m | AUROC p |
 |---|---|---|---|---|---|---|---|---|---|
-| CIC BruteForce–DDoS | TM_mc_single | 0.976 ± 0.008 | 0.937 ± 0.063 | 97.6 ± 1.4 | 75.6 ± 17.8 | 41.4 ± 0.0 | 29.9 ± 9.2 | 0.983 ± 0.002 | 0.947 ± 0.028 |
+| CIC BruteForce–DDoS | TM_mc_single | 0.959 ± 0.025 | 0.937 ± 0.063 | 92.7 ± 7.1 † | 75.6 ± 17.8 | 40.2 ± 1.7 † | 29.9 ± 9.2 | 0.984 ± 0.002 † | 0.947 ± 0.028 |
 | CIC BruteForce–DDoS | TM_banks_single | 0.986 ± 0.000 | 0.986 ± 0.000 | 100.0 ± 0.0 | 99.8 ± 0.3 | 40.3 ± 0.3 | 40.1 ± 0.3 | 0.993 ± 0.003 | 0.998 ± 0.001 |
 | CIC BruteForce–DDoS | OpenSATM_two_stage | 0.981 ± 0.005 | 0.985 ± 0.000 | 10.1 ± 3.5 | 0.0 ± 0.0 | 14.7 ± 4.0 | 1.8 ± 1.3 | 0.115 ± 0.048 | 0.161 ± 0.012 |
 | CIC BruteForce–DDoS | TM_banks_best_mechanism | 0.986 ± 0.000 | 0.986 ± 0.000 | 100.0 ± 0.0 | 99.8 ± 0.3 | 40.3 ± 0.3 | 40.1 ± 0.3 | 0.993 ± 0.003 | 0.998 ± 0.001 |
@@ -1051,14 +1057,14 @@ One bank model set (and one mc model) per pair; every mechanism calibrated joint
 
 Task 3 (perturbation), pooled over every pair and grid configuration: mean / maximum share of pseudo-unknown rows whose Unknown decision differs between the corrected code (A) and Phase 6's perturbed scores (B: corrected calibrators; C: legacy calibrators), the order dependence of C, and the share of validation rows with a class tie.
 
-| track | score | evaluations | class ties (val) % | closed class changed (val) % | Unknown changed A↔B % | Unknown changed A↔C % | order dependence of C % |
+| track | score | evaluations compared / total (rest: corrected calibration infeasible) | class ties (val) % | closed class changed (val) % | Unknown changed A↔B % | Unknown changed A↔C % | order dependence of C % |
 |---|---|---|---|---|---|---|---|
-| banks | clipped | 656 | 8.24 / 63.48 | 0.66 / 34.32 | 8.74 / 67.71 | 8.77 / 67.71 | 2.53 / 68.55 |
-| banks | unclipped | 653 | 2.09 / 47.93 | 0.62 / 34.32 | 1.86 / 57.19 | 1.90 / 57.19 | 2.03 / 68.55 |
-| banks | zcal | 672 | 0.00 / 0.00 | 0.23 / 29.92 | 0.13 / 19.15 | 0.13 / 19.15 | 1.34 / 50.20 |
-| mc | clipped | 164 | 1.05 / 12.21 | 0.55 / 6.14 | 5.82 / 70.68 | 5.82 / 70.68 | 2.41 / 63.22 |
-| mc | unclipped | 164 | 1.04 / 12.21 | 0.55 / 6.14 | 2.14 / 86.52 | 2.15 / 86.52 | 1.83 / 63.22 |
-| mc | zcal | 168 | 0.00 / 0.00 | 0.00 / 0.02 | 0.06 / 3.13 | 0.06 / 3.13 | 0.04 / 1.60 |
+| banks | clipped | 656/672 | 8.24 / 63.48 | 0.66 / 34.32 | 8.74 / 67.71 | 8.77 / 67.71 | 2.53 / 68.55 |
+| banks | unclipped | 653/672 | 2.09 / 47.93 | 0.62 / 34.32 | 1.86 / 57.19 | 1.90 / 57.19 | 2.03 / 68.55 |
+| banks | zcal | 672/672 | 0.00 / 0.00 | 0.23 / 29.92 | 0.13 / 19.15 | 0.13 / 19.15 | 1.34 / 50.20 |
+| mc | clipped | 164/168 | 1.05 / 12.21 | 0.55 / 6.14 | 5.82 / 70.68 | 5.82 / 70.68 | 2.41 / 63.22 |
+| mc | unclipped | 164/168 | 1.04 / 12.21 | 0.55 / 6.14 | 2.14 / 86.52 | 2.15 / 86.52 | 1.83 / 63.22 |
+| mc | zcal | 168/168 | 0.00 / 0.00 | 0.00 / 0.02 | 0.06 / 3.13 | 0.06 / 3.13 | 0.04 / 1.60 |
 
 Task 10, matched data, 5% budget: each system's result per pair (mean over 3 seeds) and the mean over pairs. 'rank' = mean rank over pairs by unknown recall (1 = best of the 8 systems).
 
@@ -1066,7 +1072,7 @@ Task 10, matched data, 5% budget: each system's result per pair (mean over 3 see
 
 | system | CIC BruteForce–DDoS | CIC DDoS–PortScan | CIC DoS–PortScan | UNSW Analysis–DoS | UNSW Backdoor–Exploits | UNSW DoS–Fuzzers | UNSW Reconnaissance–Shellcode | mean | rank |
 |---|---|---|---|---|---|---|---|---|---|
-| TM_mc_single | 97.6 | 74.4 | 82.1 | 69.2 | 72.0 | 76.2 | 45.1 | 73.8 | 4.7 |
+| TM_mc_single | 92.7 † | 74.4 | 82.1 | 69.2 | 72.0 | 76.2 | 45.1 | 73.1 | 4.7 |
 | TM_banks_single | 100.0 | 91.3 | 100.0 | 56.2 | 68.9 | 66.4 | 82.5 | 80.8 | 4.4 |
 | OpenSATM_two_stage | 10.1 | 40.9 | 37.7 | 60.2 | 75.9 | 64.4 | 86.6 | 53.7 | 5.9 |
 | TM_banks_best_mechanism | 100.0 | 91.8 | 100.0 | 60.2 | 75.9 | 66.4 | 86.6 | 83.0 | 3.9 |
@@ -1079,7 +1085,7 @@ Task 10, matched data, 5% budget: each system's result per pair (mean over 3 see
 
 | system | CIC BruteForce–DDoS | CIC DDoS–PortScan | CIC DoS–PortScan | UNSW Analysis–DoS | UNSW Backdoor–Exploits | UNSW DoS–Fuzzers | UNSW Reconnaissance–Shellcode | mean |
 |---|---|---|---|---|---|---|---|---|
-| TM_mc_single | 0.983 | 0.937 | 0.964 | 0.961 | 0.932 | 0.945 | 0.922 | 0.949 |
+| TM_mc_single | 0.984 † | 0.937 | 0.964 | 0.961 | 0.932 | 0.945 | 0.922 | 0.949 |
 | TM_banks_single | 0.993 | 0.979 | 0.989 | 0.951 | 0.964 | 0.959 | 0.961 | 0.971 |
 | OpenSATM_two_stage | 0.115 | 0.414 | 0.465 | 0.944 | 0.945 | 0.853 | 0.967 | 0.672 |
 | TM_banks_best_mechanism | 0.993 | 0.981 | 0.989 | 0.944 | 0.945 | 0.959 | 0.967 | 0.968 |
@@ -1092,7 +1098,7 @@ Task 10, matched data, 5% budget: each system's result per pair (mean over 3 see
 
 | system | CIC BruteForce–DDoS | CIC DDoS–PortScan | CIC DoS–PortScan | UNSW Analysis–DoS | UNSW Backdoor–Exploits | UNSW DoS–Fuzzers | UNSW Reconnaissance–Shellcode | mean |
 |---|---|---|---|---|---|---|---|---|
-| TM_mc_single | 0.940 | 0.965 | 0.989 | 0.473 | 0.455 | 0.400 | 0.339 | 0.652 |
+| TM_mc_single | 0.927 † | 0.965 | 0.989 | 0.473 | 0.455 | 0.400 | 0.339 | 0.650 |
 | TM_banks_single | 0.968 | 0.978 | 0.980 | 0.431 | 0.423 | 0.409 | 0.354 | 0.649 |
 | OpenSATM_two_stage | 0.721 | 0.881 | 0.983 | 0.421 | 0.433 | 0.406 | 0.348 | 0.599 |
 | TM_banks_best_mechanism | 0.968 | 0.976 | 0.980 | 0.421 | 0.433 | 0.409 | 0.348 | 0.648 |
@@ -1105,7 +1111,7 @@ Task 10, matched data, 5% budget: each system's result per pair (mean over 3 see
 
 | system | CIC BruteForce–DDoS | CIC DDoS–PortScan | CIC DoS–PortScan | UNSW Analysis–DoS | UNSW Backdoor–Exploits | UNSW DoS–Fuzzers | UNSW Reconnaissance–Shellcode | mean |
 |---|---|---|---|---|---|---|---|---|
-| TM_mc_single | 0.976 | 0.945 | 0.871 | 0.564 | 0.573 | 0.482 | 0.450 | 0.695 |
+| TM_mc_single | 0.959 | 0.945 | 0.871 | 0.564 | 0.573 | 0.482 | 0.450 | 0.692 |
 | TM_banks_single | 0.986 | 0.987 | 0.861 | 0.535 | 0.529 | 0.482 | 0.475 | 0.694 |
 | OpenSATM_two_stage | 0.981 | 0.980 | 0.935 | 0.534 | 0.545 | 0.485 | 0.469 | 0.704 |
 | TM_banks_best_mechanism | 0.986 | 0.998 | 0.861 | 0.534 | 0.545 | 0.482 | 0.469 | 0.696 |
