@@ -22,6 +22,7 @@ pass.
 import importlib.util
 import json
 import multiprocessing as mp
+import os
 import sys
 import time
 from pathlib import Path
@@ -40,7 +41,7 @@ UNK = 99
 BUDGETS = [0.01, 0.05, 0.10]
 SEL_BUDGET = 0.05
 CHUNK = 50000
-N_WORKERS = 7
+N_WORKERS = int(os.environ.get("DC_WORKERS", 7))   # worker processes; results do not depend on it
 
 
 def _load(name, file):
