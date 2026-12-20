@@ -1,0 +1,178 @@
+{
+ "unsw": {
+  "classes": {
+   "Backdoor": {
+    "fit": 1316,
+    "val": 311,
+    "test": 702
+   },
+   "DoS": {
+    "fit": 8627,
+    "val": 2565,
+    "test": 5161
+   },
+   "Exploits": {
+    "fit": 26433,
+    "val": 5242,
+    "test": 12850
+   },
+   "Fuzzers": {
+    "fit": 15349,
+    "val": 2186,
+    "test": 6711
+   },
+   "Generic": {
+    "fit": 113773,
+    "val": 33248,
+    "test": 68460
+   },
+   "Normal": {
+    "fit": 1652345,
+    "val": 157489,
+    "test": 408930
+   },
+   "Reconnaissance": {
+    "fit": 8114,
+    "val": 1809,
+    "test": 4064
+   },
+   "Shellcode": {
+    "fit": 914,
+    "val": 157,
+    "test": 440
+   },
+   "Worms": {
+    "fit": 103,
+    "val": 19,
+    "test": 52
+   },
+   "Analysis": {
+    "fit": 1659,
+    "val": 340,
+    "test": 678
+   }
+  },
+  "unknown_per_fold": {
+   "Analysis": {
+    "val_heldout": 340,
+    "test_unknown": 678
+   },
+   "Backdoor": {
+    "val_heldout": 311,
+    "test_unknown": 702
+   },
+   "DoS": {
+    "val_heldout": 2568,
+    "test_unknown": 5161
+   },
+   "Exploits": {
+    "val_heldout": 5286,
+    "test_unknown": 12850
+   },
+   "Fuzzers": {
+    "val_heldout": 2186,
+    "test_unknown": 6711
+   },
+   "Generic": {
+    "val_heldout": 33324,
+    "test_unknown": 68460
+   },
+   "Reconnaissance": {
+    "val_heldout": 1818,
+    "test_unknown": 4064
+   },
+   "Shellcode": {
+    "val_heldout": 157,
+    "test_unknown": 440
+   },
+   "Worms": {
+    "val_heldout": 19,
+    "test_unknown": 52
+   }
+  },
+  "n_literals": {
+   "Analysis": 425,
+   "Backdoor": 425,
+   "DoS": 425,
+   "Exploits": 425,
+   "Fuzzers": 425,
+   "Generic": 425,
+   "Reconnaissance": 425,
+   "Shellcode": 425,
+   "Worms": 425
+  }
+ },
+ "cic": {
+  "classes": {
+   "BruteForce": {
+    "fit": 5006,
+    "val": 556,
+    "test": 1391
+   },
+   "DDoS": {
+    "fit": 68488,
+    "val": 7610,
+    "test": 19025
+   },
+   "DoS": {
+    "fit": 123680,
+    "val": 13743,
+    "test": 34356
+   },
+   "Normal": {
+    "fit": 1193538,
+    "val": 132616,
+    "test": 331539
+   },
+   "PortScan": {
+    "fit": 114588,
+    "val": 12732,
+    "test": 31831
+   },
+   "WebAttack": {
+    "fit": 136,
+    "val": 16,
+    "test": 38
+   },
+   "Bot": {
+    "fit": 531,
+    "val": 59,
+    "test": 148
+   }
+  },
+  "unknown_per_fold": {
+   "Bot": {
+    "val_heldout": 59,
+    "test_unknown": 148
+   },
+   "BruteForce": {
+    "val_heldout": 556,
+    "test_unknown": 1391
+   },
+   "DDoS": {
+    "val_heldout": 7610,
+    "test_unknown": 19025
+   },
+   "DoS": {
+    "val_heldout": 13743,
+    "test_unknown": 34356
+   },
+   "PortScan": {
+    "val_heldout": 12732,
+    "test_unknown": 31831
+   },
+   "WebAttack": {
+    "val_heldout": 16,
+    "test_unknown": 38
+   }
+  },
+  "n_literals": {
+   "Bot": 443,
+   "BruteForce": 443,
+   "DDoS": 443,
+   "DoS": 443,
+   "PortScan": 443,
+   "WebAttack": 443
+  }
+ }
+}
