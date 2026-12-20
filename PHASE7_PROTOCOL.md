@@ -61,3 +61,27 @@ Runners: `scripts/p7_inner_run.sh`, `scripts/p7_rest_run.sh`.
 ## Deviations
 
 None yet.
+
+## Addendum (2026-12-20, 15:40): criteria for observations (i)–(vi)
+
+Fixed before any Phase 7 outer result exists (no outer JSON had been
+written). Implemented in `scripts/97_p7_observations.py`. Unit: held-out
+family (seed-averaged); paired Wilcoxon signed-rank test over families,
+two-sided, alpha 0.05 (descriptive; CICIDS2017 has only 6 families, so it
+cannot reach significance below p = 0.03). Default setting: rejection
+budget 5%, unrestricted size. Each observation is labelled **confirmed**
+(criterion holds on both datasets), **dataset-dependent** (holds on one),
+or **not supported** (holds on neither).
+
+| obs. | statement | comparison | criterion |
+|---|---|---|---|
+| (i) | TM banks competitive with conventional classifiers on unknown detection under matched Boolean representations | matched variant 'm': TM_banks_single vs each of RF_boolean, XGB_boolean; unknown recall and unknown F1 | mean family difference ≥ −5 points and not significantly worse, against both trees, on both metrics |
+| (ii) | conventional classifiers better at known-attack classification | model-specific 'p': best of the four trees vs best of the three TM systems (best = highest family-average); known-attack F1 | tree better on the family average and in ≥ 2/3 of families |
+| (iii) | Boolean representation contributes to differences | 'p': RF_continuous vs RF_boolean, XGB_continuous vs XGB_boolean; closed-set F1 and unknown recall | for at least one tree, \|mean difference\| ≥ 0.02 F1 or ≥ 5 points recall, with the same sign in ≥ 2/3 of families |
+| (iv) | two-stage effectiveness depends on dataset and family | 'p': OpenSATM_two_stage vs TM_banks_single; unknown recall | supported if the sign of the family-average difference differs between datasets, or within a dataset each sign occurs in ≥ 2 families |
+| (v) | saturation and rejection mechanisms influence open-set detection | (a) 'p', TM systems: Spearman correlation over (system, family) of unknown-row saturation vs unknown recall; (b) known rejection on test vs nominal 5% | \|rho\| ≥ 0.5 or test rejection off by ≥ 2 points on average; mechanism dependence also reported from R2.9 (not re-tested) |
+| (vi) | TM models offer meaningful performance–compactness trade-offs | 'p': J at 5% vs size budget | a TM system lies on the (size, J) Pareto front of the seven systems at some budget, and its J at that budget is within 0.05 of the best system's J at that budget |
+
+Each comparison reports n families, mean difference, wins/losses and p.
+Confirmed findings and plausible explanations are kept in separate lists in
+PHASE6_RESULTS.md.
