@@ -63,16 +63,34 @@ Runners: `scripts/p7_inner_run.sh`, `scripts/p7_rest_run.sh`.
 - Checkpoint 20 omitted from the epoch search (compute; decided before any
   Phase 7 result; see "Fixed choices").
 - Compute platform (2026-12-21, before any UNSW-NB15 outer result): to
-  finish in time, the UNSW-NB15 epoch retraining of 29 of the 36 inner pairs,
+  finish in time, the UNSW-NB15 epoch retraining of 26 of the 36 inner pairs (the other
+  10 ran on the laptop and their `epochs.json` were copied to the VM; the
+  epoch work was split between machines with lock directories, so each pair
+  was trained once),
   the UNSW-NB15 final selection and the UNSW-NB15 outer refit/evaluation ran
   on a Google Cloud n2-standard-32 VM (Ubuntu 22.04, x86-64) with the same
   code and the same pinned package versions (`scripts/vm_setup.sh`,
-  `scripts/vm_run.sh`); everything else ran on the Apple-silicon laptop.
+  `scripts/vm_run.sh`, `scripts/vm_tail.sh`, `scripts/p7_mac_ep.sh`); everything else ran on the Apple-silicon laptop.
   Check: training a TM with the pipeline's own code path (`np.random.seed`,
   `banks.make_tm`, 3 epochs) gives an identical extracted model and
   identical predictions on both platforms (`scripts/xplat_check.py`, hashes
   0a2819f9d8417904 / 7e79c8b778882da5 on both). Run times on the two
-  platforms are not comparable; UNSW-NB15 timings come from the VM.
+  platforms are not comparable; UNSW-NB15 timings come from the VM. The
+  number of worker processes (`DC_WORKERS`) differed between runs; it
+  changes only parallelism, not results.
+- Incident (2026-12-21, UNSW-NB15 outer): the first outer launch on the VM
+  stopped while loading data, before any model was trained, because the
+  `*_none` data folders contain absolute symlinks to the laptop's home
+  directory. `/Users/vikram` was linked to the VM home (all 36 link
+  targets verified present), the two partial outer folders were deleted,
+  and the outer stage was restarted from scratch (`scripts/vm_outer.sh`).
+  No outer result existed before the restart.
+  In that restart the Backdoor process lost all its pool workers in the
+  first minutes (no worker process remained and the parent made no
+  progress for two hours; a `multiprocessing.Pool` does not recover a lost
+  task). It was killed and Backdoor was rerun from scratch with 12
+  workers; no Backdoor result had been written. Seeds are set per model in
+  fresh processes, so the rerun is not affected by the failed attempt.
 
 ## Addendum (2026-12-20, 15:40): criteria for observations (i)–(vi)
 

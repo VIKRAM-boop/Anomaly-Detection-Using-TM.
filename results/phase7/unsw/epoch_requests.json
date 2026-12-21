@@ -1,0 +1,3386 @@
+{
+ "analysis__generic": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "analysis__backdoor": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "analysis__fuzzers": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 750,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "analysis__dos": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "analysis__exploits": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "analysis__reconnaissance": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "analysis__shellcode": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "backdoor__generic": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "backdoor__fuzzers": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 750,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "backdoor__dos": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "backdoor__exploits": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "backdoor__reconnaissance": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "backdoor__shellcode": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "dos__generic": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "dos__fuzzers": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 750,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "dos__exploits": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "dos__reconnaissance": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "dos__shellcode": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "exploits__generic": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "exploits__fuzzers": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 750,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "exploits__reconnaissance": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "exploits__shellcode": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "fuzzers__generic": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 750,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "fuzzers__reconnaissance": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 750,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "fuzzers__shellcode": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 750,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "generic__reconnaissance": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "generic__shellcode": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "reconnaissance__shellcode": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "analysis__worms": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "generic__worms": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "backdoor__worms": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "shellcode__worms": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "fuzzers__worms": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "dos__worms": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "exploits__worms": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "reconnaissance__worms": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ]
+}

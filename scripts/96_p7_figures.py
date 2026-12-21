@@ -113,11 +113,12 @@ for ax, ds in zip(axs[:, 0], dss):
         per = runs(R, ds, s, "unrestricted", "0.05", "pu_recall")
         m = [100 * np.mean(list(per[f].values())) if f in per else np.nan for f in fams]
         ax.bar(np.arange(len(fams)) + (i - 3) * w, m, w * 0.9, color=COLOR[s], label=LABEL[s])
-    ax.set_xticks(np.arange(len(fams)), fams)
+    ax.set_xticks(np.arange(len(fams)), fams, rotation=25 if len(fams) > 6 else 0, ha="right" if len(fams) > 6 else "center")
     ax.set_ylabel("unknown recall (%)")
     ax.set_ylim(0, 100)
     ax.set_title(f"{DSN[ds]}: held-out family", color=INK, fontsize=9, loc="left")
     grid(ax)
+fig.subplots_adjust(hspace=0.6)
 axs[0][0].legend(ncol=4, loc="lower left", bbox_to_anchor=(0, 1.12))
 save(fig, "fig5_families")
 

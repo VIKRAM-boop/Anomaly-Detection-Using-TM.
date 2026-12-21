@@ -1,6 +1,330 @@
 {
  "paired": [
   {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "RF_boolean",
+   "n": 9,
+   "mean_diff": -0.23549047048701244,
+   "p": 0.0078125
+  },
+  {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "XGB_boolean",
+   "n": 9,
+   "mean_diff": -0.1495113621954734,
+   "p": 0.12890625
+  },
+  {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "RF_continuous",
+   "n": 9,
+   "mean_diff": -0.2996740657167898,
+   "p": 0.00390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "XGB_continuous",
+   "n": 9,
+   "mean_diff": -0.31173692732571,
+   "p": 0.00390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "RF_boolean",
+   "n": 9,
+   "mean_diff": -0.2105284174546614,
+   "p": 0.01953125
+  },
+  {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "XGB_boolean",
+   "n": 9,
+   "mean_diff": -0.12454930916312233,
+   "p": 0.25
+  },
+  {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "RF_continuous",
+   "n": 9,
+   "mean_diff": -0.2747120126844387,
+   "p": 0.00390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "XGB_continuous",
+   "n": 9,
+   "mean_diff": -0.28677487429335896,
+   "p": 0.01171875
+  },
+  {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_boolean",
+   "n": 9,
+   "mean_diff": -0.13594727128650827,
+   "p": 0.07421875
+  },
+  {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_boolean",
+   "n": 9,
+   "mean_diff": -0.04996816299496919,
+   "p": 0.359375
+  },
+  {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_continuous",
+   "n": 9,
+   "mean_diff": -0.2001308665162856,
+   "p": 0.0078125
+  },
+  {
+   "scope": "unsw",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_continuous",
+   "n": 9,
+   "mean_diff": -0.21219372812520584,
+   "p": 0.02734375
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "RF_boolean",
+   "n": 9,
+   "mean_diff": -0.0010098293400623293,
+   "p": 0.91015625
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "XGB_boolean",
+   "n": 9,
+   "mean_diff": 0.04980213031590064,
+   "p": 0.01953125
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "RF_continuous",
+   "n": 9,
+   "mean_diff": -0.09458485657415329,
+   "p": 0.0078125
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "XGB_continuous",
+   "n": 9,
+   "mean_diff": -0.09042028680153529,
+   "p": 0.0078125
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "RF_boolean",
+   "n": 9,
+   "mean_diff": -0.004634932342916164,
+   "p": 0.359375
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "XGB_boolean",
+   "n": 9,
+   "mean_diff": 0.046177027313046806,
+   "p": 0.203125
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "RF_continuous",
+   "n": 9,
+   "mean_diff": -0.09820995957700712,
+   "p": 0.00390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "XGB_continuous",
+   "n": 9,
+   "mean_diff": -0.09404538980438912,
+   "p": 0.0078125
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_boolean",
+   "n": 9,
+   "mean_diff": -0.012763264120024974,
+   "p": 0.09765625
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_boolean",
+   "n": 9,
+   "mean_diff": 0.038048695535937996,
+   "p": 0.01953125
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_continuous",
+   "n": 9,
+   "mean_diff": -0.10633829135411593,
+   "p": 0.00390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_continuous",
+   "n": 9,
+   "mean_diff": -0.10217372158149793,
+   "p": 0.00390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "RF_boolean",
+   "n": 9,
+   "mean_diff": -0.14315963570268783,
+   "p": 0.00390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "XGB_boolean",
+   "n": 9,
+   "mean_diff": -0.14318406113911125,
+   "p": 0.00390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "RF_continuous",
+   "n": 9,
+   "mean_diff": -0.14605264134956894,
+   "p": 0.00390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "XGB_continuous",
+   "n": 9,
+   "mean_diff": -0.15151740051032642,
+   "p": 0.00390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "RF_boolean",
+   "n": 9,
+   "mean_diff": -0.11428952579541364,
+   "p": 0.0078125
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "XGB_boolean",
+   "n": 9,
+   "mean_diff": -0.11431395123183706,
+   "p": 0.00390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "RF_continuous",
+   "n": 9,
+   "mean_diff": -0.11718253144229474,
+   "p": 0.01953125
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "XGB_continuous",
+   "n": 9,
+   "mean_diff": -0.12264729060305221,
+   "p": 0.0078125
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_boolean",
+   "n": 9,
+   "mean_diff": -0.057881560065629264,
+   "p": 0.0390625
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_boolean",
+   "n": 9,
+   "mean_diff": -0.0579059855020527,
+   "p": 0.0078125
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_continuous",
+   "n": 9,
+   "mean_diff": -0.06077456571251039,
+   "p": 0.02734375
+  },
+  {
+   "scope": "unsw",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_continuous",
+   "n": 9,
+   "mean_diff": -0.06623932487326784,
+   "p": 0.00390625
+  },
+  {
    "scope": "cic",
    "metric": "pu_recall",
    "a": "TM_mc_single",
@@ -323,6 +647,330 @@
    "n": 6,
    "mean_diff": -0.3269306975451068,
    "p": 0.03125
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "RF_boolean",
+   "n": 15,
+   "mean_diff": -0.18494607519048933,
+   "p": 0.00537109375
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "XGB_boolean",
+   "n": 15,
+   "mean_diff": -0.04033542311309767,
+   "p": 0.27685546875
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "RF_continuous",
+   "n": 15,
+   "mean_diff": 0.04315439027777401,
+   "p": 0.846923828125
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "XGB_continuous",
+   "n": 15,
+   "mean_diff": -0.16389651507020114,
+   "p": 0.02557373046875
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "RF_boolean",
+   "n": 15,
+   "mean_diff": -0.18238023618254176,
+   "p": 0.01025390625
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "XGB_boolean",
+   "n": 15,
+   "mean_diff": -0.037769584105150085,
+   "p": 0.30279541015625
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "RF_continuous",
+   "n": 15,
+   "mean_diff": 0.04572022928572164,
+   "p": 0.93408203125
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "XGB_continuous",
+   "n": 15,
+   "mean_diff": -0.16133067606225357,
+   "p": 0.02154541015625
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_boolean",
+   "n": 15,
+   "mean_diff": -0.36138929382735374,
+   "p": 0.00115966796875
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_boolean",
+   "n": 15,
+   "mean_diff": -0.21677864174996203,
+   "p": 0.02154541015625
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_continuous",
+   "n": 15,
+   "mean_diff": -0.13328882835909034,
+   "p": 0.02557373046875
+  },
+  {
+   "scope": "pooled",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_continuous",
+   "n": 15,
+   "mean_diff": -0.3403397337070656,
+   "p": 0.0006103515625
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "RF_boolean",
+   "n": 15,
+   "mean_diff": 0.020978315643566618,
+   "p": 0.25238037109375
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "XGB_boolean",
+   "n": 15,
+   "mean_diff": 0.029373985417355718,
+   "p": 0.072998046875
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "RF_continuous",
+   "n": 15,
+   "mean_diff": -0.06233504689128421,
+   "p": 0.00152587890625
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "XGB_continuous",
+   "n": 15,
+   "mean_diff": -0.07605655217020013,
+   "p": 0.00152587890625
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "RF_boolean",
+   "n": 15,
+   "mean_diff": 0.0014682062739028168,
+   "p": 0.76153564453125
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "XGB_boolean",
+   "n": 15,
+   "mean_diff": 0.009863876047691919,
+   "p": 0.803955078125
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "RF_continuous",
+   "n": 15,
+   "mean_diff": -0.08184515626094803,
+   "p": 0.00115966796875
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "XGB_continuous",
+   "n": 15,
+   "mean_diff": -0.0955666615398639,
+   "p": 0.00030517578125
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_boolean",
+   "n": 15,
+   "mean_diff": -0.031969029536702546,
+   "p": 0.00537109375
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_boolean",
+   "n": 15,
+   "mean_diff": -0.02357335976291345,
+   "p": 0.5994873046875
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_continuous",
+   "n": 15,
+   "mean_diff": -0.11528239207155336,
+   "p": 6.103515625e-05
+  },
+  {
+   "scope": "pooled",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_continuous",
+   "n": 15,
+   "mean_diff": -0.1290038973504693,
+   "p": 6.103515625e-05
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "RF_boolean",
+   "n": 15,
+   "mean_diff": -0.10727015074574214,
+   "p": 0.00152587890625
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "XGB_boolean",
+   "n": 15,
+   "mean_diff": -0.08973757454602271,
+   "p": 0.00335693359375
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "RF_continuous",
+   "n": 15,
+   "mean_diff": -0.0911821152979674,
+   "p": 0.02154541015625
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "XGB_continuous",
+   "n": 15,
+   "mean_diff": -0.11953360171105169,
+   "p": 0.0008544921875
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "RF_boolean",
+   "n": 15,
+   "mean_diff": -0.088572378531537,
+   "p": 0.00201416015625
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "XGB_boolean",
+   "n": 15,
+   "mean_diff": -0.07103980233181757,
+   "p": 0.012451171875
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "RF_continuous",
+   "n": 15,
+   "mean_diff": -0.07248434308376224,
+   "p": 0.03533935546875
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "XGB_continuous",
+   "n": 15,
+   "mean_diff": -0.10083582949684654,
+   "p": 0.00030517578125
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_boolean",
+   "n": 15,
+   "mean_diff": -0.1582524229766939,
+   "p": 0.0006103515625
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_boolean",
+   "n": 15,
+   "mean_diff": -0.14071984677697447,
+   "p": 0.0001220703125
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_continuous",
+   "n": 15,
+   "mean_diff": -0.14216438752891916,
+   "p": 0.0067138671875
+  },
+  {
+   "scope": "pooled",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_continuous",
+   "n": 15,
+   "mean_diff": -0.17051587394200343,
+   "p": 6.103515625e-05
   }
  ]
 }

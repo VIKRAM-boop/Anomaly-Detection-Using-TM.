@@ -1,4 +1,4 @@
-# TM implementation audit (revision 3)
+# TM implementation audit (revision 4)
 
 Scope: the Tsetlin Machine (TM) code behind Phase 6 (nested open-set
 validation, `paper 3/`) on UNSW-NB15 and CICIDS2017.
@@ -14,6 +14,8 @@ validation, `paper 3/`) on UNSW-NB15 and CICIDS2017.
   aggregates (A12), and the early-stopping rule is replaced by a
   validation-based epoch selection (A13). Numbers in this document are
   updated accordingly.
+- Revision 4: the corrected code in the final five-seed evaluation
+  (Phase 7); what it confirms and qualifies is in "Revision 4" below.
 
 Where things are:
 
@@ -189,6 +191,52 @@ not isolate (plausible). Nothing here was tested on outer test data.
 | 0.5-point tolerance in 77 | replaced by exact row counts (A10) |
 | "Training is not what limits the TM"; "the gap is a representation effect" | narrowed: within the space explored (epochs 1–20, 12 configurations per track, matched data, seven pairs), the search gained at most 0.073 selection-half J, and the TM systems remain below the continuous trees on known-attack F1. On UNSW Analysis–DoS, 20 epochs beat the kept epoch by up to 0.049 J, so "training is not what limits the TM" is not established there. Boolean features lower tree accuracy on UNSW-NB15 (confirmed for the trees), but the TM is also below RF on the same Boolean features; "representation effect" is plausible for part of the gap, not shown |
 | "the gate caps OpenSATM" (G1) | holds on the three CICIDS2017 pairs; not on UNSW-NB15, where gate-first is the best bank mechanism on all four pairs |
+
+## Revision 4: the corrected code in the final evaluation (Phase 7)
+
+The five-seed nested LOAFO evaluation (Phase 7; protocol
+`PHASE7_PROTOCOL.md`, results in `PHASE6_RESULTS.md`, section "Phase 7",
+and `results/phase7/`) ran with every correction above (A1–A13) and
+`TM_LEGACY_DECISIONS` unset. It is the first outer-test evaluation with the
+corrected code. What it shows about the audit items:
+
+- **A1/A3 (inference, size format).** Native `tm.predict` equals the
+  argmax of the clipped votes on 100.00% of outer test rows for every
+  multi-class model (both datasets, five seeds; P7.2). Pipeline sizes are
+  measured from the serialised compact models and verified per seed
+  against the budgets; no budget was infeasible.
+- **A2/A5/A10 (budgets).** Calibration rejection never exceeds the floor
+  budget. On the outer test, known-row rejection at a nominal 5% is
+  4.2–5.0% on UNSW-NB15 and 0.7–7.8% on CICIDS2017 (the per-class split
+  makes validation and test periods differ there).
+- **A6 (perturbation).** Removed. Class ties are rare on the selected
+  scores of the single-stage TMs (≤ 0.3% of test rows) and frequent for
+  OpenSATM (CICIDS2017 13.4%, UNSW-NB15 12.9%), where they now go
+  deterministically to the lowest column. Threshold ties are kept; the
+  number of calibration rows tied at θ is reported for every system and
+  budget (P7.3).
+- **A12 (infeasible calibrations).** At 5% every family × seed run of every
+  system is primary. At 1% on CICIDS2017 the multi-class TM needed a
+  validation-selected fallback in 2 of 30 runs and OpenSATM in 1 of 30;
+  they are marked † in the tables, and no run failed.
+- **A13 (epochs).** Epochs were chosen from {1, 2, 5, 10} by the tolerance
+  rule; the selected epochs span the whole set (P7.1), so later epochs were
+  used where they helped on inner data.
+- **Effect of the corrections on the outer results** (P7.9): the
+  single-stage TM's CICIDS2017 unknown recall goes from 60.3% (original)
+  to 70.0% (retrospective, selection only) to 77.4% (Phase 7). On
+  UNSW-NB15 the single-stage TMs reach 58.1% and 60.6%, below the
+  original Phase 6 TM (67.3%); OpenSATM (68.1%) matches it. Which
+  correction accounts for the UNSW-NB15 difference was not isolated.
+
+Statements of this audit that Phase 7 qualifies:
+
+| audit statement | Phase 7 |
+|---|---|
+| Conclusions 7: the gate caps OpenSATM on CICIDS2017, not on UNSW-NB15 | confirmed on all families: CICIDS2017 18.4% (50.7% of unknowns passed as Normal); UNSW-NB15 OpenSATM is the best TM system (68.1%) |
+| Conclusions 8: no system dominates (seven diagnostic pairs) | on the outer test, the continuous trees lead on UNSW-NB15 and RF Boolean on CICIDS2017; the TM systems are second on CICIDS2017 only |
+| Plausible: Boolean features cost the trees closed-set accuracy on UNSW-NB15 | now confirmed on both datasets for both trees (observation iii); that this explains part of the TM's deficit remains plausible |
+| Plausible: the gate result depends on how separable Normal is from the unknown family | unchanged (plausible) |
 
 ## Corrected decision policies (`scripts/openset_core.py`)
 
@@ -740,7 +788,7 @@ Test ids refer to `tests/test_revision2.py` (R) or `tests/test_tm_audit.py`
   epoch as "best" on 17 of 21 tracks and a cheaper, equally good epoch on
   the other 4.
 - **Limitation:** for compute reasons the five-seed evaluation uses
-  checkpoints {1, 2, 5, 10} (see `PHASE7_RESULTS.md`). On the diagnostic
+  checkpoints {1, 2, 5, 10} (see `PHASE7_PROTOCOL.md`). On the diagnostic
   pairs, epoch 20 was the best checkpoint by more than 0.005 J only on UNSW
   Analysis–DoS (banks and OpenSATM).
 

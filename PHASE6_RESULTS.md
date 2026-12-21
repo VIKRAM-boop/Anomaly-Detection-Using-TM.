@@ -1,7 +1,8 @@
-# Phase 6 — results (revision 1)
+# Phase 6 and Phase 7 — results (revision 2)
 
-This document reports the three Phase 6 tasks after the corrections
-requested on the first results.
+This document reports the final, fully corrected evaluation (Phase 7,
+first section) and, unchanged below it, the three Phase 6 tasks after the
+corrections requested on the first results.
 
 - **Protocol.** The protocol, objective and grids were fixed in advance in
   `PHASE6_PROTOCOL.md`. The corrections (rules R1–R5) were added there
@@ -14,7 +15,249 @@ requested on the first results.
   over the outer folds at the 5% validation-held-out budget. It is given as
   mean ± sd over the five seeds 7, 42, 99, 1234 and 2024.
 
-## Summary
+## Phase 7: final corrected nested LOAFO evaluation
+
+Phase 7 is the final evaluation requested after the implementation audit.
+**It replaces the Phase 6 numbers as the principal results.** The Phase 6
+sections below are kept unchanged, as the record of the original run and
+its retrospective correction.
+
+- **Protocol.** `PHASE7_PROTOCOL.md`, written before any Phase 7 selection
+  or outer result. The criteria for observations (i)–(vi) were added to it
+  (addendum, 2026-12-20 15:40) before any outer result existed. Deviations
+  and incidents are listed there (checkpoint 20 omitted; UNSW-NB15 work
+  moved to a cloud VM, with a cross-platform determinism check; one
+  restarted outer stage, before any result had been written).
+- **Corrections in force.** All audit items A1–A13
+  (`TM_IMPLEMENTATION_AUDIT.md`): no score perturbation; floor budgets with
+  strict ties; enforced class-conditional budgets; zcal fitted on clean
+  scores with a one-vote floor; training configuration honoured;
+  infeasible calibrations reported, with validation-only fallbacks and
+  counts; epochs chosen from {1, 2, 5, 10} by the tolerance rule.
+  `TM_LEGACY_DECISIONS` is unset (asserted by the scripts).
+- **Design.** Nested LOAFO on every family evaluated in Phase 6
+  (UNSW-NB15 9, CICIDS2017 6).
+  - Inner loop: every unordered pair of training-period families as
+    pseudo-unknowns (both removed from training); configuration, epoch,
+    score, rule and architecture chosen by mean inner J at 5%.
+  - Outer: refit on all known classes; thresholds on known outer
+    validation rows; outer test scored once; five seeds (7, 42, 99, 1234,
+    2024).
+  - Seven systems, kept separate: multi-class TM (TM_mc_single),
+    single-stage TM banks (TM_banks_single), two-stage OpenSATM, and RF and
+    XGBoost on the same Boolean literals (`*_boolean`) and on continuous
+    features (`*_continuous`).
+  - Two training-data variants: model-specific recipe (p) and strictly
+    matched balanced sample (m, the unrestricted picks retrained on one
+    shared sample per fold).
+- **Sources.** Raw outer results per family, selections, gzipped inner
+  results and logs: `results/phase7/`. Tables:
+  `results/phase7/PHASE7_TABLES.md` (`scripts/93_p7_tables.py`).
+  Observation tests: `results/phase7/OBSERVATIONS.md`
+  (`scripts/97_p7_observations.py`). Figures: `manuscript/figures/fig4–7`
+  (`scripts/96_p7_figures.py`). Every number below comes from these files.
+- **Conventions.** As in Phase 6: family average over held-out families,
+  mean ± sd over five seeds; 5% rejection budget, unrestricted size, model-
+  specific training data (p) unless stated. Paired tests use the held-out
+  family as the unit (seed-averaged first); they are descriptive (with 6
+  families the smallest attainable two-sided p is 0.031).
+- **Completeness.** At the 5% budget every family × seed run of every
+  system is a primary run (UNSW-NB15 45/0/0, CICIDS2017 30/0/0 per
+  system). Fallbacks occur only at 1% on CICIDS2017 (multi-class TM 2 of
+  30, OpenSATM 1 of 30); no run failed; no size budget was infeasible.
+
+### P7 results at a glance (5%, unrestricted, p)
+
+| system | UNSW-NB15 unknown recall % | UNSW-NB15 known-attack F1 | CICIDS2017 unknown recall % | CICIDS2017 known-attack F1 |
+|---|---|---|---|---|
+| TM multi-class | 58.1 ± 6.6 | 0.351 ± 0.004 | 77.4 ± 8.1 | 0.799 ± 0.016 |
+| TM banks | 60.6 ± 5.6 | 0.348 ± 0.008 | 74.3 ± 4.5 | 0.756 ± 0.018 |
+| OpenSATM | 68.1 ± 4.4 | 0.340 ± 0.005 | 18.4 ± 7.1 | 0.684 ± 0.024 |
+| RF Boolean | 81.7 ± 3.0 | 0.352 ± 0.002 | 88.3 ± 7.2 | 0.745 ± 0.017 |
+| XGB Boolean | 73.1 ± 1.2 | 0.302 ± 0.003 | 65.1 ± 4.3 | 0.800 ± 0.004 |
+| RF continuous | 88.1 ± 1.1 | 0.446 ± 0.003 | 21.7 ± 10.0 | 0.813 ± 0.013 |
+| XGB continuous | 89.3 ± 0.3 | 0.442 ± 0.002 | 71.6 ± 7.1 | 0.853 ± 0.010 |
+
+1. **UNSW-NB15: the trees lead, and the continuous trees lead most.**
+   - XGBoost and RF on continuous features detect 89.3% and 88.1% of
+     unknown-family records, with known-attack F1 0.44; the TM systems
+     reach 58–68% with known-attack F1 0.34–0.35.
+   - On the same Boolean literals, RF (81.7%) and XGBoost (73.1%) are
+     also ahead of the TM systems in unknown recall, but not in known-attack
+     F1 (RF Boolean 0.352, XGB Boolean 0.302, TM 0.340–0.351).
+   - OpenSATM is the best TM system on UNSW-NB15 (68.1% vs 58.1% and
+     60.6%); its gate sends only 6.0% of unknown records to Normal on
+     average.
+   - No TM system leads on any single UNSW-NB15 family (P7.6). The Phase 6
+     exception, Reconnaissance, does not hold: TM banks 51.1%, OpenSATM
+     58.3%, RF Boolean 64.6%, RF continuous 72.8%.
+2. **CICIDS2017: the single-stage TMs are competitive, OpenSATM fails.**
+   - RF Boolean leads (88.3 ± 7.2%). The multi-class TM (77.4 ± 8.1%) and
+     the banks (74.3 ± 4.5%) are next, ahead of XGB continuous
+     (71.6 ± 7.1%) and XGB Boolean (65.1 ± 4.3%). Over families none of
+     these differences is significant (P7.8; e.g. TM multi-class − RF
+     Boolean −10.9 points, 2 families higher / 4 lower, p = 0.56).
+   - Known-attack F1: XGB continuous 0.853 is best; the multi-class TM
+     (0.799) equals XGB Boolean (0.800) and is above RF Boolean (0.745).
+   - OpenSATM reaches 18.4 ± 7.1%: its Normal gate passes 50.7% of the
+     unknown records as Normal (94% of Bot, 99% of BruteForce).
+   - RF on continuous features also fails (21.7%): it labels 67.3% of
+     unknown records Normal. On the Boolean literals the same RF reaches
+     88.3%.
+   - Bot and DDoS are the hard families for most systems (P7.6).
+3. **Size budgets hardly bind.** Every system is at or near its
+   unrestricted result at 128 KB (P7.4); the largest change is UNSW-NB15
+   RF continuous (84.6% at 128 KB, 88.1% unrestricted). As in Phase 6, size
+   does not separate the systems.
+4. **Matched vs model-specific training data changes little** (P7.5): at
+   most 1.6 points of unknown recall for any TM system, and the ranking of
+   systems is the same under both. The largest change is RF continuous on
+   CICIDS2017 (35.7% matched vs 21.7%).
+5. **Rejection budgets are met on test data on UNSW-NB15** (known-row
+   rejection 4.2–5.0% at a nominal 5%), **less well on CICIDS2017**
+   (0.7–7.8%), where the per-class split makes the outer validation and
+   test periods differ.
+6. **Cost.** TM pipelines are small (CICIDS2017 43–121 KB, UNSW-NB15
+   42–341 KB), comparable to XGBoost and smaller than RF on UNSW-NB15.
+   Per-row scoring latency in this implementation is 38–89 µs for the TM
+   systems vs 1–3 µs for the trees (UNSW-NB15 timings from the VM,
+   CICIDS2017 from the laptop; not comparable across datasets).
+
+### Observations (i)–(vi): tested
+
+Criteria fixed before any outer result (PHASE7_PROTOCOL.md, addendum).
+Full output: `results/phase7/OBSERVATIONS.md`. A verdict is
+**confirmed** if the criterion holds on both datasets,
+**dataset-dependent** if on one, **not supported** if on neither.
+
+| obs. | statement | UNSW-NB15 | CICIDS2017 | verdict |
+|---|---|---|---|---|
+| (i) | TM banks competitive with conventional classifiers on unknown detection under matched Boolean representations | no: −21.1 points recall vs RF Boolean (unknown F1 −1.3, 1/8 families, p = 0.039), −12.7 vs XGB Boolean | no: −11.5 vs RF Boolean (F1 −12.9, 1/5 families); holds vs XGB Boolean (+10.6) | **not supported** |
+| (ii) | conventional classifiers better at known-attack classification | holds: RF continuous − TM multi-class +0.095, 8/1 families, p = 0.008 | holds: XGB continuous − TM multi-class +0.055, 5/1, p = 0.22 | **confirmed** |
+| (iii) | Boolean representation contributes to the differences | holds: continuous − Boolean closed-set F1 +0.081 (RF) and +0.071 (XGB), 9/0; XGB recall +16.2 points, 7/2 | holds: closed-set F1 +0.041 (RF, 5/1), +0.100 (XGB, 6/0); RF recall −66.7 points (0/6) | **confirmed** |
+| (iv) | two-stage effectiveness depends on dataset and family | OpenSATM − TM banks +7.5 points, 4/5 families | −55.9 points, 0/6 | **supported** |
+| (v) | score saturation and rejection mechanisms influence open-set detection | no: ρ = −0.27, rejection off by 0.41 points | holds: ρ = 0.56 (see below); rejection off by 1.94 points | **dataset-dependent** |
+| (vi) | TM models offer meaningful performance–compactness trade-offs | no: TM banks on the Pareto front at 128 KB (41 KB, J 0.427) but 0.16 below the best J at that budget | no: no TM system on the front | **not supported** |
+
+#### Confirmed findings (shown directly by the Phase 7 tests)
+
+1. **Known-attack classification: the conventional classifiers are better
+   (ii).** The best tree beats the best TM system on known-attack F1 on
+   both datasets, in 8 of 9 UNSW-NB15 and 5 of 6 CICIDS2017 families.
+   On the same Boolean literals the gap is smaller and not consistent: the
+   multi-class TM equals XGB Boolean on CICIDS2017 (0.799 vs 0.800) and is
+   above it on UNSW-NB15 (0.351 vs 0.302).
+2. **The Boolean representation matters for the trees (iii).** On both
+   datasets, continuous features give the trees higher closed-set F1 than
+   the Boolean literals in every UNSW-NB15 family and in 5–6 of 6
+   CICIDS2017 families. Its effect on unknown recall has no fixed sign:
+   continuous XGB gains 16.2 points on UNSW-NB15, while continuous RF
+   loses 66.7 points on CICIDS2017 (it labels unseen attacks Normal).
+3. **The two-stage architecture's effect depends on the dataset (iv).**
+   OpenSATM is 7.5 points better than the single-stage banks on
+   UNSW-NB15 on average (better on 4 families, worse on 5) and 55.9
+   points worse on every CICIDS2017 family. On CICIDS2017 its gate passes
+   50.7% of unknown records as Normal; on UNSW-NB15 6.0%.
+4. **Under matched Boolean data the TM banks are not competitive with RF
+   on unknown detection (i, not supported).** They trail RF Boolean on
+   both datasets (−21.1 and −11.5 points of unknown recall). Against XGB
+   Boolean they are ahead on CICIDS2017 (+10.6) and behind on UNSW-NB15
+   (−12.7), so the criterion (competitive against both trees on both
+   datasets) fails.
+5. **No TM system offers a better size–performance trade-off (vi, not
+   supported).** On UNSW-NB15 the TM banks are on the (size, J) Pareto
+   front at 128 KB (41 KB, J 0.427), but their J is 0.16 below the best
+   system at that budget (RF continuous, 0.589 at 109 KB). On CICIDS2017
+   RF Boolean (22 KB, J 0.772) dominates every TM system; the multi-class TM (72 KB, J 0.747) is within 0.03 but larger.
+6. **Saturation is ubiquitous but does not explain the differences (v,
+   dataset-dependent).** The single-stage TMs have votes beyond ±T on 100%
+   of rows on both datasets, at every family, yet reach 74–77% unknown
+   recall on CICIDS2017. The CICIDS2017 correlation (ρ = 0.56 over 18
+   system × family points) comes from the difference between OpenSATM and
+   the single-stage systems: within the single-stage systems saturation is
+   constant, and within OpenSATM ρ = −0.35. On UNSW-NB15 ρ = −0.27. The
+   test-set rejection rate stays within 0.4 (UNSW-NB15) and 1.9
+   (CICIDS2017) points of the nominal 5% on average, below the 2-point
+   criterion; the CICIDS2017 criterion is met only through ρ.
+
+#### Plausible explanations (consistent with the results, not isolated)
+
+- **The gate's failure on CICIDS2017 is a property of the data.** The
+  held-out CICIDS2017 families (Bot, BruteForce, WebAttack in particular)
+  are scored as Normal by the Normal bank, while UNSW-NB15 families are
+  not. Combined with the diagnostic result that single-stage banks on the
+  same models reach 98.7–100% on the CICIDS2017 pairs (audit R2.9), this
+  points to Normal–attack overlap rather than to the bank models. Not
+  isolated.
+- **Continuous RF on CICIDS2017 is over-confident on Normal.** It assigns
+  unseen attacks to Normal with high probability (67% of unknown records),
+  whereas its Boolean counterpart rejects them. The quantile ladder may
+  remove the fine-grained cues that let a deep forest be confident; not
+  tested.
+- **The TM's known-attack deficit on UNSW-NB15 is partly the
+  representation.** The trees lose 0.07–0.08 closed-set F1 when moved
+  from continuous to Boolean inputs, which is of the same order as the
+  TM's gap to the continuous trees (0.08–0.14). On Boolean inputs the
+  TM is within 0.05 of RF Boolean on closed-set F1. A better Boolean
+  encoding might help all Boolean models; not tested.
+- **Ties at the threshold lower the rejection of coarse scores.** Tied
+  calibration rows at θ are numerous for the TM systems (e.g. 66,392
+  multi-class on UNSW-NB15), and ties are kept (never rejected). This
+  explains test rejections below the budget, but its effect on recall was
+  not separated.
+
+### Original vs retrospective vs fully corrected (P7.9)
+
+Unknown recall at 5%, unrestricted, family average. Phase 6 "TM" chose
+among all TM architectures and Phase 6 "RF"/"XGBoost" among both
+representations, so each is compared with the closest Phase 7 systems.
+
+| | Phase 6 (original) | retrospective (A10, selection only) | Phase 7 (fully corrected) |
+|---|---|---|---|
+| UNSW-NB15 TM | 67.3 ± 4.1 | unchanged | multi-class 58.1 ± 6.6, banks 60.6 ± 5.6 |
+| UNSW-NB15 OpenSATM | 66.3 ± 2.7 | unchanged | 68.1 ± 4.4 |
+| UNSW-NB15 RF | 87.8 ± 0.5 | unchanged | Boolean 81.7 ± 3.0, continuous 88.1 ± 1.1 |
+| UNSW-NB15 XGBoost | 89.3 ± 0.3 | unchanged | Boolean 73.1 ± 1.2, continuous 89.3 ± 0.3 |
+| CICIDS2017 TM | 60.3 ± 8.0 | 70.0 ± 5.4 | multi-class 77.4 ± 8.1, banks 74.3 ± 4.5 |
+| CICIDS2017 OpenSATM | 4.9 ± 4.2 | 0.8 ± 0.8 | 18.4 ± 7.1 |
+| CICIDS2017 RF | 87.6 ± 6.5 | unchanged | Boolean 88.3 ± 7.2, continuous 21.7 ± 10.0 |
+| CICIDS2017 XGBoost | 57.0 ± 4.7 | unchanged | Boolean 65.1 ± 4.3, continuous 71.6 ± 7.1 |
+
+- **CICIDS2017.** The corrections raise the single-stage TM in two steps:
+  60.3% → 70.0% (selection restricted to budget-feasible candidates) →
+  77.4% (all corrections, separate systems, epoch selection, more scores).
+  The TM is now second to RF Boolean rather than tied with XGBoost.
+- **UNSW-NB15.** The fully corrected single-stage TMs are about 7–9
+  points *below* the original Phase 6 TM (67.3%); the best Phase 7 TM
+  system, OpenSATM (68.1%), matches it. The Phase 6 TM was the best of
+  all TM architectures per fold, and its decisions were partly settled by
+  the tie-breaking perturbation (A6); Phase 7 selects each system
+  separately with deterministic ties. Which change accounts for the
+  difference was not isolated. The trees' ranking is unchanged, and the
+  gap between the TM systems and the best trees is 21–31 points, as in
+  Phase 6.
+- **The comparison is retrospective.** The audit and Phase 7 were done
+  after the Phase 6 outer results had been seen. Every Phase 7 choice was
+  made on inner validation data and the protocol and criteria were fixed
+  before any Phase 7 outer result, but the candidate grids, architectures
+  and questions were shaped by the earlier results. Phase 7 is therefore a
+  corrected re-evaluation, not a blind test.
+
+### What Phase 7 changes in the Phase 6 conclusions
+
+| Phase 6 conclusion | Phase 7 |
+|---|---|
+| UNSW-NB15: RF and XGBoost detect more unknown families than the TM at every size budget | holds; the margin is largest for the continuous trees; on Boolean literals XGBoost is closer (73.1% vs 68.1% for OpenSATM) |
+| UNSW-NB15: TM leads on Reconnaissance | no longer: RF (Boolean and continuous) is ahead; OpenSATM 58.3%, TM banks 51.1% |
+| CICIDS2017: RF best; TM and XGBoost not separable (retrospectively: TM ahead of XGBoost) | RF Boolean best; both single-stage TMs ahead of both XGBoost variants on the family average, not significantly |
+| CICIDS2017: OpenSATM fails because of its Normal gate | holds (18.4%; 50.7% of unknowns passed as Normal) |
+| size budgets hardly bind | holds |
+| score saturation is real but does not limit detection | holds; observation (v) is dataset-dependent and the CICIDS2017 correlation is a between-system effect |
+| efficiency: TM pipelines small, inference slower | holds |
+
+---
+
+## Phase 6 summary (original run; Phase 7 above supersedes it where they differ)
 
 1. **The corrections change little.**
    - **Five seeds.** UNSW-NB15 results move by at most 3.3 points of
@@ -876,6 +1119,13 @@ Everything is in this repository:
 
 | path | contents |
 |---|---|
+| `results/phase7/PHASE7_TABLES.md`, `results/phase7/phase7_summary.json` | Phase 7 tables P7.1–P7.9, regenerated by `scripts/93_p7_tables.py` from `results/phase7/` alone |
+| `results/phase7/OBSERVATIONS.md`, `observations.json` | Phase 7 tests of observations (i)–(vi) (`scripts/97_p7_observations.py`) |
+| `results/phase7/<ds>/outer/<family>.json` | Phase 7 outer results per family: per system, size budget, variant (p/m) and seed: metrics at 1/5/10%, status, thresholds, sizes, timings |
+| `results/phase7/<ds>/selection.json`, `selection_grid.json`, `epoch_requests.json`, `inner/` | Phase 7 inner selection, epoch requests and gzipped inner results per pair |
+| `results/phase7/logs/` | Phase 7 logs (laptop and VM) |
+| `manuscript/figures/fig4–fig7` | Phase 7 figures (`scripts/96_p7_figures.py`) |
+| `PHASE7_PROTOCOL.md` | Phase 7 protocol, observation criteria, deviations and incidents |
 | `PHASE6_TABLES.md` | every result table, regenerated by `scripts/58_phase6_tables.py` from `results/phase6/` alone |
 | `figures/phase6/pareto_{unsw,cic}.png` | Pareto curves: pipeline size vs unknown recall and known-attack F1, with seed sd |
 | `figures/phase6/score_distributions_{unsw,cic}.png` | Task 2 score distributions (redrawn from `results/phase6/task2/score_histograms_*.json`) |
