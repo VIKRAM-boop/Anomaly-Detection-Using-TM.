@@ -193,8 +193,11 @@ for ds in res:
              f"points: {v['spearman_sat_recall']:.2f}; mean |test known rejection − 5%| = "
              f"{v['mean_abs_rej_offset_points']:.2f} points")
     vi = r["vi"]
-    L.append(f"\n(vi) Pareto front (system, budget, size B, J): "
-             + "; ".join(f"{a} {b} {s:,.0f} {j:.3f}" for a, b, s, j in vi["pareto_front"]))
+    grp = {}
+    for a, b, s, j in vi["pareto_front"]:  # the same pipeline is often picked at several budgets
+        grp.setdefault((a, round(s), round(j, 3)), []).append(b)
+    L.append(f"\n(vi) Pareto front (system, size B, J, budgets): "
+             + "; ".join(f"{a} {s:,} {j:.3f} [{', '.join(bs)}]" for (a, s, j), bs in grp.items()))
     L.append(f"TM points qualifying: {vi['tm_qualifying'] or 'none'}")
     L.append(f"\nFailed seed runs in (i): {sum(r['failed_seed_runs'].values())}\n")
 OUT.mkdir(parents=True, exist_ok=True)

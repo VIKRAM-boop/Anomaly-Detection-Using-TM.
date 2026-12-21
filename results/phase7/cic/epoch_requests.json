@@ -1,0 +1,1139 @@
+{
+ "bot__bruteforce": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "bot__ddos": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "bot__portscan": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "bot__dos": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 250,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "bruteforce__ddos": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  }
+ ],
+ "bruteforce__portscan": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "bruteforce__dos": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "ddos__portscan": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "ddos__dos": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 150,
+    "clauses": 3000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "dos__portscan": [
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 75,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "bot__webattack": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "bruteforce__webattack": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "ddos__webattack": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "portscan__webattack": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ],
+ "dos__webattack": [
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 25,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "none",
+   "cfg": {
+    "T": 5,
+    "clauses": 100,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "banks",
+   "st": "smote",
+   "cfg": {
+    "T": 50,
+    "clauses": 1000,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "none",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  },
+  {
+   "track": "mc",
+   "st": "smote",
+   "cfg": {
+    "T": 15,
+    "clauses": 300,
+    "s": 5.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "paired": [
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "RF_boolean",
+   "n": 6,
+   "mean_diff": -0.10912948224570475,
+   "p": 0.5625
+  },
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "XGB_boolean",
+   "n": 6,
+   "mean_diff": 0.12342848551046587,
+   "p": 0.6875
+  },
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "RF_continuous",
+   "n": 6,
+   "mean_diff": 0.5573970742696198,
+   "p": 0.0625
+  },
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "TM_mc_single",
+   "b": "XGB_continuous",
+   "n": 6,
+   "mean_diff": 0.05786410331306202,
+   "p": 1.0
+  },
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "RF_boolean",
+   "n": 6,
+   "mean_diff": -0.14015796427436233,
+   "p": 0.5625
+  },
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "XGB_boolean",
+   "n": 6,
+   "mean_diff": 0.09240000348180828,
+   "p": 1.0
+  },
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "RF_continuous",
+   "n": 6,
+   "mean_diff": 0.5263685922409621,
+   "p": 0.0625
+  },
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "TM_banks_single",
+   "b": "XGB_continuous",
+   "n": 6,
+   "mean_diff": 0.026835621284404438,
+   "p": 1.0
+  },
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_boolean",
+   "n": 6,
+   "mean_diff": -0.6995523276386219,
+   "p": 0.03125
+  },
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_boolean",
+   "n": 6,
+   "mean_diff": -0.46699435988245125,
+   "p": 0.03125
+  },
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_continuous",
+   "n": 6,
+   "mean_diff": -0.033025771123297396,
+   "p": 0.6875
+  },
+  {
+   "scope": "cic",
+   "metric": "pu_recall",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_continuous",
+   "n": 6,
+   "mean_diff": -0.5325587420798551,
+   "p": 0.03125
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "RF_boolean",
+   "n": 6,
+   "mean_diff": 0.053960533119010036,
+   "p": 0.21875
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "XGB_boolean",
+   "n": 6,
+   "mean_diff": -0.0012682319304616607,
+   "p": 1.0
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "RF_continuous",
+   "n": 6,
+   "mean_diff": -0.013960332366980596,
+   "p": 0.3125
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "TM_mc_single",
+   "b": "XGB_continuous",
+   "n": 6,
+   "mean_diff": -0.05451095022319737,
+   "p": 0.21875
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "RF_boolean",
+   "n": 6,
+   "mean_diff": 0.010622914199131287,
+   "p": 0.84375
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "XGB_boolean",
+   "n": 6,
+   "mean_diff": -0.04460585085034041,
+   "p": 0.21875
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "RF_continuous",
+   "n": 6,
+   "mean_diff": -0.05729795128685935,
+   "p": 0.21875
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "TM_banks_single",
+   "b": "XGB_continuous",
+   "n": 6,
+   "mean_diff": -0.09784856914307612,
+   "p": 0.03125
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_boolean",
+   "n": 6,
+   "mean_diff": -0.06077767766171891,
+   "p": 0.0625
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_boolean",
+   "n": 6,
+   "mean_diff": -0.11600644271119061,
+   "p": 0.03125
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_continuous",
+   "n": 6,
+   "mean_diff": -0.12869854314770954,
+   "p": 0.03125
+  },
+  {
+   "scope": "cic",
+   "metric": "katk_f1",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_continuous",
+   "n": 6,
+   "mean_diff": -0.1692491610039263,
+   "p": 0.03125
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "RF_boolean",
+   "n": 6,
+   "mean_diff": -0.05343592331032363,
+   "p": 0.3125
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "XGB_boolean",
+   "n": 6,
+   "mean_diff": -0.009567844656389898,
+   "p": 0.6875
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "RF_continuous",
+   "n": 6,
+   "mean_diff": -0.008876326220565056,
+   "p": 1.0
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "TM_mc_single",
+   "b": "XGB_continuous",
+   "n": 6,
+   "mean_diff": -0.07155790351213957,
+   "p": 0.4375
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "RF_boolean",
+   "n": 6,
+   "mean_diff": -0.04999665763572205,
+   "p": 0.21875
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "XGB_boolean",
+   "n": 6,
+   "mean_diff": -0.006128578981788313,
+   "p": 0.5625
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "RF_continuous",
+   "n": 6,
+   "mean_diff": -0.005437060545963472,
+   "p": 0.84375
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "TM_banks_single",
+   "b": "XGB_continuous",
+   "n": 6,
+   "mean_diff": -0.06811863783753798,
+   "p": 0.0625
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_boolean",
+   "n": 6,
+   "mean_diff": -0.3088087173432909,
+   "p": 0.03125
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_boolean",
+   "n": 6,
+   "mean_diff": -0.26494063868935713,
+   "p": 0.03125
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "RF_continuous",
+   "n": 6,
+   "mean_diff": -0.26424912025353225,
+   "p": 0.15625
+  },
+  {
+   "scope": "cic",
+   "metric": "auroc",
+   "a": "OpenSATM_two_stage",
+   "b": "XGB_continuous",
+   "n": 6,
+   "mean_diff": -0.3269306975451068,
+   "p": 0.03125
+  }
+ ]
+}

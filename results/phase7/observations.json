@@ -1,0 +1,311 @@
+{
+ "summary": {
+  "i": "not supported",
+  "ii": "dataset-dependent",
+  "iii": "dataset-dependent",
+  "v": "dataset-dependent",
+  "vi": "not supported",
+  "iv": "not supported"
+ },
+ "per_dataset": {
+  "cic": {
+   "i": {
+    "holds": false,
+    "comparisons": {
+     "RF_boolean:pu_recall": {
+      "n": 6,
+      "mean_diff": -11.520331327526177,
+      "wins": 3,
+      "losses": 3,
+      "p": 0.84375,
+      "per_family": {
+       "Bot": 30.000000000000004,
+       "BruteForce": 3.781452192667134,
+       "DDoS": -81.0796320630749,
+       "DoS": -1.84014437070672,
+       "PortScan": 0.016336275957418156,
+       "WebAttack": -20.000000000000007
+      },
+      "holds": false
+     },
+     "RF_boolean:pu_f1": {
+      "n": 6,
+      "mean_diff": -12.851878613625116,
+      "wins": 1,
+      "losses": 5,
+      "p": 0.09375,
+      "per_family": {
+       "Bot": 0.9849118085787781,
+       "BruteForce": -8.68564634353308,
+       "DDoS": -43.39964083115755,
+       "DoS": -16.739004731850503,
+       "PortScan": -8.82880552569505,
+       "WebAttack": -0.44308605809329943
+      },
+      "holds": false
+     },
+     "XGB_boolean:pu_recall": {
+      "n": 6,
+      "mean_diff": 10.623730990037485,
+      "wins": 3,
+      "losses": 3,
+      "p": 1.0,
+      "per_family": {
+       "Bot": -5.540540540540528,
+       "BruteForce": 83.20632638389648,
+       "DDoS": 14.375821287779237,
+       "DoS": -1.4885318430550631,
+       "PortScan": 0.0314159153026905,
+       "WebAttack": -26.8421052631579
+      },
+      "holds": true
+     },
+     "XGB_boolean:pu_f1": {
+      "n": 6,
+      "mean_diff": 0.28384473030371526,
+      "wins": 3,
+      "losses": 3,
+      "p": 1.0,
+      "per_family": {
+       "Bot": 0.7960500625804662,
+       "BruteForce": 5.698025547330854,
+       "DDoS": 7.740345511112546,
+       "DoS": -4.171944414812634,
+       "PortScan": -8.268621820917677,
+       "WebAttack": -0.09078650347126385
+      },
+      "holds": true
+     }
+    }
+   },
+   "ii": {
+    "holds": true,
+    "best_tree": "XGB_continuous",
+    "best_tm": "TM_mc_single",
+    "comparison": {
+     "n": 6,
+     "mean_diff": 0.05451095022319737,
+     "wins": 5,
+     "losses": 1,
+     "p": 0.21875,
+     "per_family": {
+      "Bot": 0.05194508945200882,
+      "BruteForce": 0.037283871453721584,
+      "DDoS": 0.17125265759506425,
+      "DoS": 0.0868233753070643,
+      "PortScan": 0.04845322127121221,
+      "WebAttack": -0.06869251373988694
+     }
+    }
+   },
+   "iii": {
+    "holds": true,
+    "comparisons": {
+     "RF_continuous-RF_boolean:closed_f1": {
+      "n": 6,
+      "mean_diff": 0.041261684149455524,
+      "wins": 5,
+      "losses": 1,
+      "p": 0.0625,
+      "per_family": {
+       "Bot": 0.08023791000741431,
+       "BruteForce": 0.06540397357484329,
+       "DDoS": 0.07079038436832852,
+       "DoS": -0.004920811821337523,
+       "PortScan": 0.01100049110539092,
+       "WebAttack": 0.025058157662093627
+      },
+      "holds": true
+     },
+     "RF_continuous-RF_boolean:pu_recall": {
+      "n": 6,
+      "mean_diff": -66.65265565153246,
+      "wins": 0,
+      "losses": 6,
+      "p": 0.03125,
+      "per_family": {
+       "Bot": -43.648648648648646,
+       "BruteForce": -84.21279654924516,
+       "DDoS": -62.02470433639947,
+       "DoS": -72.61962975899407,
+       "PortScan": -45.304891458012634,
+       "WebAttack": -92.10526315789474
+      },
+      "holds": true
+     },
+     "XGB_continuous-XGB_boolean:closed_f1": {
+      "n": 6,
+      "mean_diff": 0.10025913981305375,
+      "wins": 6,
+      "losses": 0,
+      "p": 0.03125,
+      "per_family": {
+       "Bot": 0.02438003278075518,
+       "BruteForce": 0.09958891157394612,
+       "DDoS": 0.09088701211816452,
+       "DoS": 0.1724244953469649,
+       "PortScan": 0.04392806782412206,
+       "WebAttack": 0.17034631923436971
+      },
+      "holds": true
+     },
+     "XGB_continuous-XGB_boolean:pu_recall": {
+      "n": 6,
+      "mean_diff": 6.556438219740386,
+      "wins": 4,
+      "losses": 2,
+      "p": 0.6875,
+      "per_family": {
+       "Bot": -48.24324324324324,
+       "BruteForce": 84.34219985621854,
+       "DDoS": 19.56898817345598,
+       "DoS": -16.85877284899291,
+       "PortScan": 0.0031415915302757114,
+       "WebAttack": 0.5263157894736747
+      },
+      "holds": true
+     }
+    }
+   },
+   "iv_cmp": {
+    "n": 6,
+    "mean_diff": -55.939436336425956,
+    "wins": 0,
+    "losses": 6,
+    "p": 0.03125,
+    "per_family": {
+     "Bot": -29.45945945945946,
+     "BruteForce": -99.16606757728252,
+     "DDoS": -7.7844940867279915,
+     "DoS": -46.25858656421005,
+     "PortScan": -87.17853664666522,
+     "WebAttack": -65.78947368421052
+    }
+   },
+   "v": {
+    "holds": true,
+    "spearman_sat_recall": 0.5607598802760864,
+    "n_points": 18,
+    "known_rej_test": {
+     "TM_mc_single": 0.049573063348469615,
+     "TM_banks_single": 0.06707163131628609,
+     "OpenSATM_two_stage": 0.0238423975002062,
+     "RF_boolean": 0.07767029597679269,
+     "XGB_boolean": 0.0656222889374313,
+     "RF_continuous": 0.006458011645496384,
+     "XGB_continuous": 0.04436113711657832
+    },
+    "mean_abs_rej_offset_points": 1.9447086659965651
+   },
+   "vi": {
+    "holds": false,
+    "pareto_front": [
+     [
+      "RF_boolean",
+      "128KB",
+      22054.933333333334,
+      0.7718516870320586
+     ],
+     [
+      "XGB_boolean",
+      "128KB",
+      15242.4,
+      0.6432336420120882
+     ],
+     [
+      "XGB_continuous",
+      "128KB",
+      21168.4,
+      0.6791597552857431
+     ],
+     [
+      "RF_boolean",
+      "256KB",
+      22054.933333333334,
+      0.7718516870320586
+     ],
+     [
+      "XGB_boolean",
+      "256KB",
+      15242.4,
+      0.6432336420120882
+     ],
+     [
+      "XGB_continuous",
+      "256KB",
+      21168.4,
+      0.6791597552857431
+     ],
+     [
+      "RF_boolean",
+      "512KB",
+      22054.933333333334,
+      0.7718516870320586
+     ],
+     [
+      "XGB_boolean",
+      "512KB",
+      15242.4,
+      0.6432336420120882
+     ],
+     [
+      "XGB_continuous",
+      "512KB",
+      21168.4,
+      0.6791597552857431
+     ],
+     [
+      "RF_boolean",
+      "1MB",
+      22054.933333333334,
+      0.7718516870320586
+     ],
+     [
+      "XGB_boolean",
+      "1MB",
+      15242.4,
+      0.6432336420120882
+     ],
+     [
+      "XGB_continuous",
+      "1MB",
+      21168.4,
+      0.6791597552857431
+     ],
+     [
+      "RF_boolean",
+      "unrestricted",
+      22054.933333333334,
+      0.7718516870320586
+     ],
+     [
+      "XGB_boolean",
+      "unrestricted",
+      15242.4,
+      0.6432336420120882
+     ],
+     [
+      "XGB_continuous",
+      "unrestricted",
+      21168.4,
+      0.6791597552857431
+     ]
+    ],
+    "tm_qualifying": [],
+    "best_J_at_budget": {
+     "128KB": 0.7718516870320586,
+     "256KB": 0.7718516870320586,
+     "512KB": 0.7718516870320586,
+     "1MB": 0.7718516870320586,
+     "unrestricted": 0.7718516870320586
+    }
+   },
+   "failed_seed_runs": {
+    "i:RF_boolean:pu_recall": 0,
+    "i:RF_boolean:pu_f1": 0,
+    "i:XGB_boolean:pu_recall": 0,
+    "i:XGB_boolean:pu_f1": 0
+   }
+  }
+ }
+}
