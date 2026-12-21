@@ -14,3 +14,8 @@ __pycache__/
 # audit (revisions 1 and 2): index files, logs and test records are supplied outputs
 !results/audit/**/*.npy
 !results/audit/**/*.log
+
+# manuscript and LaTeX sources are shared directly, never committed (supervisor instruction)
+manuscript/
+*.tex
+*.bib

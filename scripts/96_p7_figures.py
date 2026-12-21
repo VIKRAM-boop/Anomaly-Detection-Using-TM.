@@ -1,5 +1,5 @@
 """
-Phase 7 result figures for the manuscript, from the outer results
+Phase 7 result figures, from the outer results
 (<root>/<ds>/outer/<family>.json, written by 92_p7_outer.py).
 
 Aggregation as 93_p7_tables.py: per seed, the metric is averaged over the
@@ -13,7 +13,7 @@ variant ('p') unless stated.
   fig6_budgets       unknown recall vs rejection budget, unrestricted
   fig7_size          J (5%) vs size budget
 
-Usage: 96_p7_figures.py [root] [out]   (default results/phase7, manuscript/figures)
+Usage: 96_p7_figures.py [root] [out]   (default results/phase7, results/phase7/figures)
 """
 import json
 import sys
@@ -27,7 +27,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "results" / "phase7"
-OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent / "manuscript" / "figures"
+OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent / "results" / "phase7" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 SYSTEMS = ["TM_mc_single", "TM_banks_single", "OpenSATM_two_stage", "RF_boolean", "XGB_boolean", "RF_continuous",
            "XGB_continuous"]
