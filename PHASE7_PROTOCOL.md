@@ -60,7 +60,19 @@ Runners: `scripts/p7_inner_run.sh`, `scripts/p7_rest_run.sh`.
 
 ## Deviations
 
-None yet.
+- Checkpoint 20 omitted from the epoch search (compute; decided before any
+  Phase 7 result; see "Fixed choices").
+- Compute platform (2026-12-21, before any UNSW-NB15 outer result): to
+  finish in time, the UNSW-NB15 epoch retraining of 29 of the 36 inner pairs,
+  the UNSW-NB15 final selection and the UNSW-NB15 outer refit/evaluation ran
+  on a Google Cloud n2-standard-32 VM (Ubuntu 22.04, x86-64) with the same
+  code and the same pinned package versions (`scripts/vm_setup.sh`,
+  `scripts/vm_run.sh`); everything else ran on the Apple-silicon laptop.
+  Check: training a TM with the pipeline's own code path (`np.random.seed`,
+  `banks.make_tm`, 3 epochs) gives an identical extracted model and
+  identical predictions on both platforms (`scripts/xplat_check.py`, hashes
+  0a2819f9d8417904 / 7e79c8b778882da5 on both). Run times on the two
+  platforms are not comparable; UNSW-NB15 timings come from the VM.
 
 ## Addendum (2026-12-20, 15:40): criteria for observations (i)–(vi)
 
