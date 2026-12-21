@@ -3,7 +3,8 @@
 set -e
 PY=/opt/anaconda3/bin/python3
 R=$HOME/tm_scratch/repo_clone; A=$HOME/tm_scratch/p7; O=$R/results/phase7
-for ds in cic unsw; do
+DSS="${@:-cic unsw}"
+for ds in $DSS; do
   mkdir -p $O/$ds/outer $O/$ds/inner
   cp $A/$ds/outer/*.json $O/$ds/outer/
   cp $A/$ds/selection.json $A/$ds/selection_grid.json $A/$ds/epoch_requests.json $O/$ds/ 2>/dev/null || true
