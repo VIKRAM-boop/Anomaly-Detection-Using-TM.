@@ -11,7 +11,7 @@ for ds in $DSS; do
   for d in $A/$ds/*/; do n=$(basename $d); [ "$n" = outer ] && continue
     mkdir -p $O/$ds/inner/$n; for j in $d/*.json; do gzip -9c "$j" > $O/$ds/inner/$n/$(basename $j).gz; done; done
 done
-mkdir -p $O/logs; cp $HOME/tm_scratch/logs/p7_*master.log $O/logs/; cp $HOME/tm_scratch/logs/p7/*_outer.log $HOME/tm_scratch/logs/p7/*select*.log $O/logs/ 2>/dev/null || true
+mkdir -p $O/logs; cp $HOME/tm_scratch/logs/p7_*master.log $O/logs/; cp $HOME/tm_scratch/logs/p7/*_outer*.log $HOME/tm_scratch/logs/p7/*select*.log $O/logs/ 2>/dev/null || true
 cd $R/scripts
 $PY -W ignore 93_p7_tables.py > $O/logs/93.log 2>&1
 $PY -W ignore 96_p7_figures.py > $O/logs/96.log 2>&1
