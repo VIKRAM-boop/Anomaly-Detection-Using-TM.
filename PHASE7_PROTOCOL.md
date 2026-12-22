@@ -115,3 +115,30 @@ or **not supported** (holds on neither).
 Each comparison reports n families, mean difference, wins/losses and p.
 Confirmed findings and plausible explanations are kept in separate lists in
 PHASE6_RESULTS.md.
+
+## Addendum (2026-12-22): size accounting of fallbacks and use of outer-test scores
+
+Added after the supervisor's review, after all Phase 7 results existed; it
+changes no result.
+
+- **Fallback sizes.** `92_p7_outer.py` recorded each seed's pipeline size
+  with the rejection state of the *primary* decision, also for a seed and
+  rejection budget at which an infeasible calibration made it use a
+  same-model fallback decision. `scripts/98_p7_size_check.py` recomputes
+  every evaluated case with the decision actually used (no retraining, no
+  test metric read): 9,450 cases checked, 15 used a fallback (all at the 1%
+  budget on CICIDS2017; Bot / OpenSATM and BruteForce / TM multi-class), and
+  in each the actual pipeline is 44 bytes smaller than recorded (a
+  class-conditional rule replaced by a global one). No size budget is
+  violated and no result changes (`results/phase7/size_check.json`). The
+  code now records `size_pipeline_used` per seed and rejection budget, and
+  skips a fallback whose own rejection state would exceed the size budget.
+- **Outer-test scores and selection.** `TMScored` computes the outer-test
+  votes when a trained model is loaded, which can happen before the size
+  check of a later candidate in the fallback order. These scores are not
+  read by any selection step: the size check uses serialised sizes only;
+  the feasibility of a decision (and hence any fallback) is decided by the
+  calibrator on the outer validation rows before `pred()` is applied to the
+  test scores; configurations, epochs, scores, rules and fallback orders
+  come from `91_p7_select.py`, which reads only the inner pair directories
+  (`grid.json`, `epochs.json`). No outer-test metric influences any choice.

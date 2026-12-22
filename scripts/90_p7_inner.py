@@ -11,7 +11,7 @@ No outer test row is read (data built by Phase 6's 51 pair code).
 Stages
   prep    builds the pair (diag_common.prep, Phase 6's partitions, windows,
           encoders fitted on fit rows only)
-  grid    Phase 6's pre-registered candidate grid, fully corrected:
+  grid    Phase 6's pre-specified candidate grid, fully corrected:
             TM banks  clauses {100,300,1000,3000} x T/clauses {0.05,0.25}, s=5,
                       sampling {smote, none}, 1 epoch
             TM mc     clauses {300,1000} x T/clauses {0.05,0.25}, s=5,

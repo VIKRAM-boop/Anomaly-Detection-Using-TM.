@@ -1,0 +1,362 @@
+{
+ "datasets": {
+  "unsw": {
+   "n_checked": 5670,
+   "fallback_rows": [],
+   "n_fallback": 0,
+   "n_violations": 0
+  },
+  "cic": {
+   "n_checked": 3780,
+   "fallback_rows": [
+    {
+     "outer": "Bot",
+     "system": "OpenSATM_two_stage",
+     "size_budget": "512KB",
+     "variant": "p",
+     "seed": "7",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "platt",
+      "two_stage",
+      "classcond"
+     ],
+     "used_decision": [
+      "clipped",
+      "two_stage",
+      "global"
+     ],
+     "recorded_bytes": 444300,
+     "actual_bytes": 444256,
+     "difference_bytes": -44,
+     "cap_bytes": 524288,
+     "within_cap": true
+    },
+    {
+     "outer": "Bot",
+     "system": "OpenSATM_two_stage",
+     "size_budget": "1MB",
+     "variant": "p",
+     "seed": "7",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "platt",
+      "two_stage",
+      "classcond"
+     ],
+     "used_decision": [
+      "clipped",
+      "two_stage",
+      "global"
+     ],
+     "recorded_bytes": 444300,
+     "actual_bytes": 444256,
+     "difference_bytes": -44,
+     "cap_bytes": 1048576,
+     "within_cap": true
+    },
+    {
+     "outer": "Bot",
+     "system": "OpenSATM_two_stage",
+     "size_budget": "unrestricted",
+     "variant": "p",
+     "seed": "7",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "platt",
+      "two_stage",
+      "classcond"
+     ],
+     "used_decision": [
+      "clipped",
+      "two_stage",
+      "global"
+     ],
+     "recorded_bytes": 444300,
+     "actual_bytes": 444256,
+     "difference_bytes": -44,
+     "cap_bytes": null,
+     "within_cap": true
+    },
+    {
+     "outer": "Bot",
+     "system": "OpenSATM_two_stage",
+     "size_budget": "unrestricted",
+     "variant": "m",
+     "seed": "99",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "platt",
+      "two_stage",
+      "classcond"
+     ],
+     "used_decision": [
+      "clipped",
+      "two_stage",
+      "global"
+     ],
+     "recorded_bytes": 420488,
+     "actual_bytes": 420444,
+     "difference_bytes": -44,
+     "cap_bytes": null,
+     "within_cap": true
+    },
+    {
+     "outer": "BruteForce",
+     "system": "TM_mc_single",
+     "size_budget": "128KB",
+     "variant": "p",
+     "seed": "99",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "range",
+      "single_mc",
+      "classcond"
+     ],
+     "used_decision": [
+      "range",
+      "single_mc",
+      "global"
+     ],
+     "recorded_bytes": 96016,
+     "actual_bytes": 95972,
+     "difference_bytes": -44,
+     "cap_bytes": 131072,
+     "within_cap": true
+    },
+    {
+     "outer": "BruteForce",
+     "system": "TM_mc_single",
+     "size_budget": "128KB",
+     "variant": "p",
+     "seed": "1234",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "range",
+      "single_mc",
+      "classcond"
+     ],
+     "used_decision": [
+      "range",
+      "single_mc",
+      "global"
+     ],
+     "recorded_bytes": 92656,
+     "actual_bytes": 92612,
+     "difference_bytes": -44,
+     "cap_bytes": 131072,
+     "within_cap": true
+    },
+    {
+     "outer": "BruteForce",
+     "system": "TM_mc_single",
+     "size_budget": "256KB",
+     "variant": "p",
+     "seed": "99",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "range",
+      "single_mc",
+      "classcond"
+     ],
+     "used_decision": [
+      "range",
+      "single_mc",
+      "global"
+     ],
+     "recorded_bytes": 96016,
+     "actual_bytes": 95972,
+     "difference_bytes": -44,
+     "cap_bytes": 262144,
+     "within_cap": true
+    },
+    {
+     "outer": "BruteForce",
+     "system": "TM_mc_single",
+     "size_budget": "256KB",
+     "variant": "p",
+     "seed": "1234",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "range",
+      "single_mc",
+      "classcond"
+     ],
+     "used_decision": [
+      "range",
+      "single_mc",
+      "global"
+     ],
+     "recorded_bytes": 92656,
+     "actual_bytes": 92612,
+     "difference_bytes": -44,
+     "cap_bytes": 262144,
+     "within_cap": true
+    },
+    {
+     "outer": "BruteForce",
+     "system": "TM_mc_single",
+     "size_budget": "512KB",
+     "variant": "p",
+     "seed": "99",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "range",
+      "single_mc",
+      "classcond"
+     ],
+     "used_decision": [
+      "range",
+      "single_mc",
+      "global"
+     ],
+     "recorded_bytes": 96016,
+     "actual_bytes": 95972,
+     "difference_bytes": -44,
+     "cap_bytes": 524288,
+     "within_cap": true
+    },
+    {
+     "outer": "BruteForce",
+     "system": "TM_mc_single",
+     "size_budget": "512KB",
+     "variant": "p",
+     "seed": "1234",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "range",
+      "single_mc",
+      "classcond"
+     ],
+     "used_decision": [
+      "range",
+      "single_mc",
+      "global"
+     ],
+     "recorded_bytes": 92656,
+     "actual_bytes": 92612,
+     "difference_bytes": -44,
+     "cap_bytes": 524288,
+     "within_cap": true
+    },
+    {
+     "outer": "BruteForce",
+     "system": "TM_mc_single",
+     "size_budget": "1MB",
+     "variant": "p",
+     "seed": "99",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "range",
+      "single_mc",
+      "classcond"
+     ],
+     "used_decision": [
+      "range",
+      "single_mc",
+      "global"
+     ],
+     "recorded_bytes": 96016,
+     "actual_bytes": 95972,
+     "difference_bytes": -44,
+     "cap_bytes": 1048576,
+     "within_cap": true
+    },
+    {
+     "outer": "BruteForce",
+     "system": "TM_mc_single",
+     "size_budget": "1MB",
+     "variant": "p",
+     "seed": "1234",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "range",
+      "single_mc",
+      "classcond"
+     ],
+     "used_decision": [
+      "range",
+      "single_mc",
+      "global"
+     ],
+     "recorded_bytes": 92656,
+     "actual_bytes": 92612,
+     "difference_bytes": -44,
+     "cap_bytes": 1048576,
+     "within_cap": true
+    },
+    {
+     "outer": "BruteForce",
+     "system": "TM_mc_single",
+     "size_budget": "unrestricted",
+     "variant": "p",
+     "seed": "99",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "range",
+      "single_mc",
+      "classcond"
+     ],
+     "used_decision": [
+      "range",
+      "single_mc",
+      "global"
+     ],
+     "recorded_bytes": 96016,
+     "actual_bytes": 95972,
+     "difference_bytes": -44,
+     "cap_bytes": null,
+     "within_cap": true
+    },
+    {
+     "outer": "BruteForce",
+     "system": "TM_mc_single",
+     "size_budget": "unrestricted",
+     "variant": "p",
+     "seed": "1234",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "range",
+      "single_mc",
+      "classcond"
+     ],
+     "used_decision": [
+      "range",
+      "single_mc",
+      "global"
+     ],
+     "recorded_bytes": 92656,
+     "actual_bytes": 92612,
+     "difference_bytes": -44,
+     "cap_bytes": null,
+     "within_cap": true
+    },
+    {
+     "outer": "BruteForce",
+     "system": "TM_mc_single",
+     "size_budget": "unrestricted",
+     "variant": "m",
+     "seed": "99",
+     "rejection_budget": "0.01",
+     "primary_decision": [
+      "range",
+      "single_mc",
+      "classcond"
+     ],
+     "used_decision": [
+      "range",
+      "single_mc",
+      "global"
+     ],
+     "recorded_bytes": 97372,
+     "actual_bytes": 97328,
+     "difference_bytes": -44,
+     "cap_bytes": null,
+     "within_cap": true
+    }
+   ],
+   "n_fallback": 15,
+   "n_violations": 0
+  }
+ }
+}

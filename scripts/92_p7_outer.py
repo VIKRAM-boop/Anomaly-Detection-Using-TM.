@@ -24,6 +24,18 @@ next candidate in the inner fallback order that uses the SAME trained model
 and is feasible on the outer validation rows is used instead (status
 'fallback', recorded); if none is, the seed is 'failed' and has no metrics.
 Only inner rankings and outer validation rows decide; no test row is used.
+Size of a fallback (review item 11): the pipeline size is recorded per seed
+AND rejection budget with the decision actually used (size_pipeline_used),
+and a fallback whose rejection state would exceed the size budget is skipped.
+(Results produced before this change recorded the primary's rejection state;
+98_p7_size_check.py recomputes them: all fallbacks were smaller, none broke
+a budget.)
+
+Order of operations: TMScored computes outer-test votes when a model is
+loaded, before the size check of the next candidate. Those votes are not read
+by any selection step: the size check uses serialised sizes only, and the
+feasibility of a decision is decided on the outer validation rows (calib)
+before pred() touches the test scores.
 
 Variants
   p  model-specific: each system with the training sample its own inner
@@ -367,7 +379,7 @@ def run_tm_head(F, heads, variant):
     return out
 
 
-def eval_tm_candidate(F, c, ranked, scored_by_seed):
+def eval_tm_candidate(F, c, ranked, scored_by_seed, cap=None):
     per_seed = {}
     for seed, sc in scored_by_seed.items():
         rep = {}
@@ -376,6 +388,10 @@ def eval_tm_candidate(F, c, ranked, scored_by_seed):
             used, status = None, "failed"
             for i, cand in enumerate([c] + same_model_alternatives(ranked, c)):
                 dec = tuple(cand["decision"])
+                # size of the pipeline with THIS decision's rejection state (review item 11):
+                # a fallback whose rejection state would break the size budget is not admissible
+                if cap is not None and pipe_bytes(F, cand, sc.size) > cap:
+                    continue
                 ok, m, thr = evaluate_decision(F, sc.scores(dec[0]), c["track"], sc.classes, dec, b)
                 if ok:
                     used, status = (dec, m, thr), ("primary" if i == 0 else "fallback")
@@ -386,6 +402,7 @@ def eval_tm_candidate(F, c, ranked, scored_by_seed):
             dec, m, thr = used
             m["latency_s_per_row"] = (sc.score_s + m.pop("decision_s")) / len(F.y_test)
             rep[bk] = {"status": status, "feasible": True, "decision": list(dec), **m,
+                       "size_pipeline_used": pipe_bytes(F, {"track": c["track"], "decision": list(dec)}, sc.size),
                        "sat_val": sc.sat["val"], "sat_test_known": sc.sat["test_known"],
                        "sat_test_unknown": sc.sat["test_unknown"], "threshold": thr}
         per_seed[str(seed)] = {"report": rep, "train_s": sc.train_s, "size_model": sc.size,
@@ -449,7 +466,7 @@ def run_fold(u, sel):
                     result["systems"].setdefault(k[0], {})[k[1]] = {"p": {"status": "infeasible_outer_size",
                                                                           "attempts": st["attempts"]}}
                 continue
-            per_seed = eval_tm_candidate(F, c, st["ranked"], scored) if c.get("track") else \
+            per_seed = eval_tm_candidate(F, c, st["ranked"], scored, st["cap"]) if c.get("track") else \
                 eval_tree_candidate(F, c, scored)
             st["done"] = True
             result["systems"].setdefault(k[0], {})[k[1]] = {"p": {

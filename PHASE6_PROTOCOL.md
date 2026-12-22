@@ -1,4 +1,4 @@
-# Phase 6 — pre-registered protocol
+# Phase 6 — pre-specified protocol (written before the Phase 6 runs; not a formal preregistration)
 
 Written 2026-11-28, before any Phase 6 selection or outer-test result was
 computed. Every choice below is fixed. If one changes, the change is listed

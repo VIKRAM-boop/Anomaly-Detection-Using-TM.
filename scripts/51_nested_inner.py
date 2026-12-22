@@ -34,7 +34,7 @@ Neither direction touches outer test data. Per pair:
               positives; multi-class TM on at most 10,000 rows per class;
               trees on the capped real rows (09's "none" rows).
 
-Candidates (pre-registered in PHASE6_PROTOCOL.md):
+Candidates (pre-specified in PHASE6_PROTOCOL.md):
 
   TM banks  clauses {100, 300, 1000, 3000} x T/clauses {0.05, 0.25},
             s = 5, 1 epoch, resampling {smote, none};
