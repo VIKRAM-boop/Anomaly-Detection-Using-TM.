@@ -115,8 +115,9 @@ its retrospective correction.
    CICIDS2017 (35.7% matched vs 21.7%).
 5. **Rejection budgets are met on test data on UNSW-NB15** (known-row
    rejection 4.2–5.0% at a nominal 5%), **less well on CICIDS2017**
-   (0.7–7.8%), where the per-class split makes the outer validation and
-   test periods differ.
+   (0.6–7.8%); distributional differences between the outer validation
+   and test periods introduced by the per-class split may contribute
+   (not tested).
 6. **Cost.** TM pipelines are small (CICIDS2017 43–121 KB, UNSW-NB15
    42–341 KB), comparable to XGBoost and smaller than RF on UNSW-NB15.
    Per-row scoring latency in this implementation is 38–89 µs for the TM

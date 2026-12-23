@@ -142,3 +142,12 @@ changes no result.
   test scores; configurations, epochs, scores, rules and fallback orders
   come from `91_p7_select.py`, which reads only the inner pair directories
   (`grid.json`, `epochs.json`). No outer-test metric influences any choice.
+- **Raw verification output (2026-12-23).** `98_p7_size_check.py` also
+  writes `results/phase7/size_check_records.csv`: one row for each of the
+  9,450 evaluated records (9,435 primary, 15 fallback) with the recorded
+  pipeline size, its decomposition into model bytes, rejection-state bytes
+  of the primary decision and the remaining encoder bytes, the
+  rejection-state bytes of the decision actually used, the actual pipeline
+  size, the size budget and whether it is met. All 9,450 records are within
+  their size budget; the derived encoder size is identical for every system
+  and record of a fold, as expected for a shared encoder.

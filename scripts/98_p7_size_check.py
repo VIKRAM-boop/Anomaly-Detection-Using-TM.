@@ -13,10 +13,18 @@ every evaluated (system, size budget, variant, seed, rejection budget) with
 the decision that was actually used, and checks it against the size budget.
 No model is retrained and no test metric is read.
 
-Writes results/phase7/size_check.json and prints a summary.
+Writes results/phase7/size_check.json (summary and the fallback records)
+and results/phase7/size_check_records.csv (raw output: one row for every
+one of the evaluated records, primary and fallback). For every record the
+CSV gives the recorded pipeline size, its decomposition into the model
+bytes, the rejection-state bytes of the primary decision and the remaining
+(encoder) bytes, the rejection-state bytes of the decision actually used,
+the actual pipeline size (encoder + model + used rejection state), the size
+budget and whether the actual size is within it.
 Usage: 98_p7_size_check.py
 """
 import importlib.util
+import csv
 import json
 from pathlib import Path
 
@@ -37,6 +45,7 @@ def rej(kind, dec, n_cls):
 
 def main():
     out = {"datasets": {}}
+    allrows = []
     for ds in ("unsw", "cic"):
         n_cls = len(s54.FAMS[ds])          # Normal + (K-1) known families
         rows, n_checked = [], 0
@@ -57,10 +66,22 @@ def main():
                                     continue
                                 n_checked += 1
                                 used = tuple(r["decision"])
+                                rp, ru = rej(kind, prim, n_cls), rej(kind, used, n_cls)
+                                d = ru - rp
+                                actual = ps["size_pipeline"] + d
+                                allrows.append({"dataset": ds, "outer": R["outer"], "system": system,
+                                                "size_budget": bname, "variant": v, "seed": seed,
+                                                "rejection_budget": bk, "status": r["status"],
+                                                "primary_decision": "/".join(prim), "used_decision": "/".join(used),
+                                                "recorded_pipeline_bytes": ps["size_pipeline"],
+                                                "model_bytes": ps["size_model"],
+                                                "encoder_bytes": ps["size_pipeline"] - ps["size_model"] - rp,
+                                                "rejection_bytes_primary": rp, "rejection_bytes_used": ru,
+                                                "actual_pipeline_bytes": actual, "difference_bytes": d,
+                                                "cap_bytes": "" if cap is None else cap,
+                                                "within_cap": cap is None or actual <= cap})
                                 if used == prim:
                                     continue
-                                d = rej(kind, used, n_cls) - rej(kind, prim, n_cls)
-                                actual = ps["size_pipeline"] + d
                                 rows.append({"outer": R["outer"], "system": system, "size_budget": bname,
                                              "variant": v, "seed": seed, "rejection_budget": bk,
                                              "primary_decision": list(prim), "used_decision": list(used),
@@ -76,7 +97,16 @@ def main():
             print(f"  {r['outer']:<12} {r['system']:<20} {r['size_budget']:<12} {r['variant']} seed {r['seed']:>4} "
                   f"b={r['rejection_budget']} {r['primary_decision']} -> {r['used_decision']}: "
                   f"{r['recorded_bytes']} -> {r['actual_bytes']} B (cap {r['cap_bytes']})")
+    out["n_records"] = len(allrows)
+    out["n_records_within_cap"] = sum(r["within_cap"] for r in allrows)
     json.dump(out, open(ROOT / "size_check.json", "w"), indent=1)
+    with open(ROOT / "size_check_records.csv", "w", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=list(allrows[0]))
+        wr.writeheader()
+        wr.writerows(allrows)
+    print(f"all records: {len(allrows)}; within their size budget: {out['n_records_within_cap']}; "
+          f"negative encoder bytes: {sum(r['encoder_bytes'] < 0 for r in allrows)}")
+    print("wrote", ROOT / "size_check_records.csv")
     print("wrote", ROOT / "size_check.json")
 
 

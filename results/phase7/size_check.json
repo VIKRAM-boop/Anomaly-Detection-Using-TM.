@@ -358,5 +358,7 @@
    "n_fallback": 15,
    "n_violations": 0
   }
- }
+ },
+ "n_records": 9450,
+ "n_records_within_cap": 9450
 }
